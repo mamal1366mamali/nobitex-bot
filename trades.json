@@ -193,7 +193,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "GUA_USDT",
@@ -652,7 +652,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "BIGTIME_USDT",
@@ -787,7 +787,7 @@
             "cat_entry_num": 6,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "HAEDAL_USDT",
@@ -812,7 +812,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 12,
             "coin_trade_num": 2,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "COOKIE_USDT",
@@ -945,7 +945,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 2,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "PORTAL_USDT",
@@ -1076,7 +1076,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 5,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "ROBO_USDT",
@@ -1100,7 +1100,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "TAG_USDT",
@@ -1151,7 +1151,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "CFG_USDT",
@@ -1176,7 +1176,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 11,
             "coin_trade_num": 2,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "TAG_USDT",
@@ -1200,7 +1200,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 12,
             "coin_trade_num": 2,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "EVAA_USDT",
@@ -1279,7 +1279,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 15,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "IDOL_USDT",
@@ -1303,7 +1303,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 16,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "BTW_USDT",
@@ -1327,7 +1327,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 17,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907737
         },
         {
             "symbol": "O1_USDT",
@@ -1340,25 +1340,51 @@
             "tp": 0.8737,
             "stop": 1.2053,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/07",
             "open_timestamp": 1795900838,
             "open_date_str": "1405 09 07 ساعت 21 : 20 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/07",
+            "close_price": 0.8737,
+            "pnl": 102.02,
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 18,
             "coin_trade_num": 1,
-            "last_seen_ts": 1795907443
+            "last_seen_ts": 1795907443,
+            "close_timestamp": 1795907737,
+            "close_date_str": "1405 09 07 ساعت 23 : 15 دقیقه",
+            "duration_str": "1 ساعت و 54 دقیقه"
+        },
+        {
+            "symbol": "O1_USDT",
+            "category_id": "80_90",
+            "growth": 97.1192105681999,
+            "low": 0.6283,
+            "high": 1.2385,
+            "entry": 0.9174,
+            "tp": 0.7614,
+            "stop": 1.0504,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/07",
+            "open_timestamp": 1795907737,
+            "open_date_str": "1405 09 07 ساعت 23 : 15 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "leg": "tp",
+            "cat_entry_num": 4,
+            "global_entry_num": 19,
+            "coin_trade_num": 2
         }
     ],
     "market_state": {
-        "up": 224,
-        "down": 562,
-        "ts": 1795888239.451911,
+        "up": 154,
+        "down": 628,
+        "ts": 1795895138.859487,
         "total": 787,
-        "counted": 786
+        "counted": 782
     }
 }
