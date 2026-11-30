@@ -193,7 +193,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "GUA_USDT",
@@ -652,7 +652,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "BIGTIME_USDT",
@@ -1086,7 +1086,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 5,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "ROBO_USDT",
@@ -1193,7 +1193,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 11,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "TAG_USDT",
@@ -1300,7 +1300,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 15,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "IDOL_USDT",
@@ -1434,7 +1434,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 20,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "LAB_USDT",
@@ -1458,7 +1458,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "PARTI_USDT",
@@ -1511,7 +1511,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "O1_USDT",
@@ -1563,7 +1563,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796033137
         },
         {
             "symbol": "EVAA_USDT",
@@ -1660,25 +1660,51 @@
             "tp": 0.00927,
             "stop": 0.01514,
             "neg_pct": 25,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/09",
             "open_timestamp": 1796030443,
             "open_date_str": "1405 09 09 ساعت 09 : 20 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/09",
+            "close_price": 0.00927,
+            "pnl": 100.0,
             "leverage": 4,
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796032854
+            "last_seen_ts": 1796032854,
+            "close_timestamp": 1796033137,
+            "close_date_str": "1405 09 09 ساعت 10 : 05 دقیقه",
+            "duration_str": "44 دقیقه"
+        },
+        {
+            "symbol": "FIGHT_USDT",
+            "category_id": "100_plus",
+            "growth": 459.78260869565224,
+            "low": 0.002944,
+            "high": 0.01648,
+            "entry": 0.009734,
+            "tp": 0.0073,
+            "stop": 0.01192,
+            "neg_pct": 25,
+            "status": "OPEN",
+            "open_time": "1405/09/09",
+            "open_timestamp": 1796033137,
+            "open_date_str": "1405 09 09 ساعت 10 : 05 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "leg": "tp",
+            "cat_entry_num": 3,
+            "global_entry_num": 5,
+            "coin_trade_num": 2
         }
     ],
     "market_state": {
-        "up": 610,
-        "down": 174,
-        "ts": 1796019653.596701,
+        "up": 628,
+        "down": 155,
+        "ts": 1796020540.9614592,
         "total": 787,
-        "counted": 784
+        "counted": 783
     }
 }
