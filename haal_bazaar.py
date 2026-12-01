@@ -23,6 +23,8 @@ ROSHD_BOT_TOKEN = os.environ.get("ROSHD_BOT_TOKEN") or BOT_TOKEN
 ROSHD_CHANNEL_ID = "-1003961062602"
 
 PERSONAL_ID = "114669886"
+ADMIN_IDS = {str(PERSONAL_ID)}
+ADMIN_USERNAMES = {"brighteningeyes"}
 CHANNEL_EXIT_MAIN = "-1004415777827"
 CHANNEL_SELL_MAIN = "-1004290922830"
 DATA_FILE = "haal_data.json"
@@ -685,6 +687,20 @@ def close_all_open_trades(prices, stats_data):
     save_trades_data(t_data)
     return closed_count
 
+def notify_owner_partner_action(action_title, username="", extra_line=""):
+    now_iran = datetime.utcnow() + timedelta(hours=3, minutes=30)
+    shamsi_now = jdatetime.datetime.fromgregorian(datetime=now_iran).strftime('%Y/%m/%d')
+    time_now = now_iran.strftime('%H:%M')
+    who = f"@{username}" if username else "شریک شما"
+    msg = (
+        f"🔔 اطلاع‌رسانی مدیریت ربات\n"
+        f"شریک شما ({who}) گزینه «{action_title}» را تایید و اجرا کرد."
+    )
+    if extra_line:
+        msg += f"\n{extra_line}"
+    msg += f"\nزمان: {shamsi_now} ساعت {time_now}"
+    send_message(PERSONAL_ID, msg)
+
 def main():
     current_stage = "بخش بارگذاری اولیه اطلاعات (load data)"
     try:
@@ -713,12 +729,13 @@ def main():
             
             message = update.get("message", {})
             chat_id = message.get("chat", {}).get("id")
+            username = str(message.get("from", {}).get("username") or message.get("chat", {}).get("username") or "").strip().lower().lstrip("@")
             text = message.get("text", "").strip().lower()
             
             if not text or not chat_id:
                 continue
 
-            is_admin = (str(chat_id) == str(PERSONAL_ID))
+            is_admin = (str(chat_id) in ADMIN_IDS) or (username in ADMIN_USERNAMES)
             kb_rows = [
                 [{"text": "قیمت لحظه ای 💰"}],
                 [{"text": "حال بازار 📊"}],
@@ -751,6 +768,8 @@ def main():
                     t_data["bot_paused"] = True
                     save_trades_data(t_data)
                     send_message(chat_id, "ربات متوقف شد. معاملات باز تا رسیدن به تی‌پی یا استاپ مدیریت می‌شوند.", keyboard)
+                    if str(chat_id) != str(PERSONAL_ID):
+                        notify_owner_partner_action("توقف ربات", username)
                     continue
 
                 elif text == "شروع مجدد":
@@ -763,6 +782,8 @@ def main():
                     t_data["bot_paused"] = False
                     save_trades_data(t_data)
                     send_message(chat_id, "ربات فعال شد و چرخه معاملات به حالت عادی برگشت.", keyboard)
+                    if str(chat_id) != str(PERSONAL_ID):
+                        notify_owner_partner_action("شروع مجدد", username)
                     continue
 
                 elif text == "بستن تمام معاملات":
@@ -773,6 +794,8 @@ def main():
                 elif text == "تایید بستن تمام معاملات":
                     closed_n = close_all_open_trades(prices, stats_data)
                     send_message(chat_id, f"تمام معاملات باز بسته شد. تعداد: {closed_n}", keyboard)
+                    if str(chat_id) != str(PERSONAL_ID):
+                        notify_owner_partner_action("بستن تمام معاملات", username, f"تعداد معاملات بسته‌شده: {closed_n}")
                     continue
 
                 elif text == "انصراف":
