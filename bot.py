@@ -512,7 +512,7 @@ def coin_is_z(trades, symbol, current_ts, today_str):
         o_time = str(t.get('open_time') or '').replace(' ', '/')
         if o_time == t_day:
             tag = t.get('release_entry')
-            if tag in ('x', 'y', 'z'):
+            if tag in ('x', 'y', 'z', 'w'):
                 return tag
             if tag is True:
                 return 'z'
@@ -532,7 +532,7 @@ def generate_entry_message(trade_type, symbol, cat_name, growth, neg_percent, lo
         parts.append(str(int(coin_num)))
     if release_flag:
         tag = str(release_flag).strip().lower()
-        if tag in ('x', 'y', 'z'):
+        if tag in ('x', 'y', 'z', 'w'):
             parts.append(tag)
         elif tag == 'true':
             parts.append("z")
@@ -594,7 +594,7 @@ def generate_exit_message(exit_type, symbol, cat_name, growth, neg_percent, low,
         parts.append(str(int(coin_num)))
     if release_flag:
         tag = str(release_flag).strip().lower()
-        if tag in ('x', 'y', 'z'):
+        if tag in ('x', 'y', 'z', 'w'):
             parts.append(tag)
         elif tag == 'true':
             parts.append("z")
@@ -867,6 +867,28 @@ def is_bottom_to_top_move(df):
     except Exception:
         return False
 
+def is_w_sudden_drop(df, max_pre_growth=10.0, min_drop=15.0):
+    """تشخیص دسته w: ارزی که بدون رشد قبلی (رشد قبل از قله کمتر از ۱۰٪) از بالا به پایین حداقل ۱۵٪ ریخته باشد."""
+    try:
+        if df is None or len(df) < 2:
+            return False
+        low_idx = int(df['low'].astype(float).idxmin())
+        high_idx = int(df['high'].astype(float).idxmax())
+        if low_idx <= high_idx:
+            return False
+        high_val = float(df.loc[high_idx, 'high'])
+        low_val = float(df.loc[low_idx, 'low'])
+        if high_val <= 0 or low_val <= 0:
+            return False
+        drop_pct = ((high_val - low_val) / high_val) * 100.0
+        if drop_pct < min_drop:
+            return False
+        pre_low = float(df.loc[:high_idx, 'low'].min())
+        pre_growth = ((high_val - pre_low) / pre_low) * 100.0 if pre_low > 0 else 0.0
+        return pre_growth < max_pre_growth
+    except Exception:
+        return False
+
 def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None, df=None):
     """وضعیت قفل و دسته‌بندی‌های بعد از استاپ (y / z / x):
     خروجی: (locked, only_100plus, equality_required, release_tag, base_floor)
@@ -982,7 +1004,6 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     is_x_mode = (
         last_stop_trade.get('release_entry') in ('y', 'z', 'x')
         or prev_stop_within_24h
-        or was_100plus_stop
     )
 
     # ---------- حالت ۳: دسته x (استاپ مجدد پس از y یا z یا x) ----------
@@ -1007,8 +1028,9 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     if age >= 24 * 3600:
         return False, False, False, '', 0.0
 
-    # اگر در همان ۲۴ ساعت بالای ۱۰۰٪ رشد کند (و حرکت از پایین به بالا باشد): دسته y (فقط 100_plus، اهرم ۴، تی‌پی ۲۵٪، استاپ ۲۵٪، سقف ۲ تی‌پی)
-    if cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
+    # اگر استاپ اول روی دسته زیر ۱۰۰٪ بوده و در همان ۲۴ ساعت بالای ۱۰۰٪ رشد کند: دسته y
+    # اما اگر استاپ اول خودِ دسته ۱۰۰+ بوده، وارد دسته y نمی‌شود و با شرط قله جدید وارد دسته z می‌شود
+    if (not was_100plus_stop) and cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
         return False, True, True, 'y', 0.0
 
     # اگر زیر ۱۰۰٪ باشد: قفل می‌ماند مگر اینکه در همان روز قله جدیدی بالاتر از قله قبلی بزند → دسته z
@@ -2314,9 +2336,10 @@ def process_markets(app_data):
         if is_paused:
             continue
 
-        # شرط حرکت از پایین به بالا برای تمام دسته‌ها (۳۰٪ تا +۱۰۰٪ و دسته y):
-        # اگر ارز از بالا به پایین ریخته و کف جدید زده باشد، ورود جدید انجام نمی‌شود
-        if not is_bottom_to_top_move(df):
+        # تفکیک حرکت از پایین به بالا (معاملات عادی) از ریزش ناگهانی بدون رشد قبلی (دسته w)
+        is_up_move = is_bottom_to_top_move(df)
+        is_w_mode = (not is_up_move) and is_w_sudden_drop(df, max_pre_growth=10.0, min_drop=15.0)
+        if not is_up_move and not is_w_mode:
             continue
 
         # قانون قفل بعد از استاپ:
@@ -2353,7 +2376,8 @@ def process_markets(app_data):
         if has_open_any:
             continue
 
-        for cat_id in valid_cats:
+        active_cats = (['30_40'] if (is_w_mode and not valid_cats) else valid_cats)
+        for cat_id in active_cats:
             cascade_src = None
             # در مدت قفلِ بعد از استاپِ ورود اول، فقط دستهٔ ۱۰۰+ اجازهٔ ورود دارد
             if only_100plus and cat_id != '100_plus':
@@ -2588,6 +2612,15 @@ def process_markets(app_data):
                     stop_price = round_price(entry_price * (1 - cat_info['stop_drop']))
                     neg_pct = round(cat_info['entry_drop'] * 100, 1) if (cat_info['entry_drop'] * 100) % 1 != 0 else int(cat_info['entry_drop'] * 100)
                     should_enter = (current_close >= entry_price and current_close < tp_price)
+
+            if is_w_mode:
+                entry_price = round_price(current_close)
+                tp_price = round_price(entry_price * (1 - cat_info['tp_drop']))
+                stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
+                neg_pct = 15
+                should_enter = (entry_price > 0)
+                if not release_tag:
+                    release_tag = 'w'
 
             # شرط ارزی که اخیراً استاپ خورده (باگ تی‌پی الکی):
             # قیمت محاسبه‌شدهٔ ورود باید با قیمت لحظهٔ بازار (کلوز) یکی باشد؛
