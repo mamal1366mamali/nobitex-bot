@@ -502,8 +502,45 @@ def is_release_entry(trades, symbol, current_ts, lock_hours=24, window_hours=48)
     age = current_ts - last_stop
     return lock_hours * 3600 <= age <= window_hours * 3600
 
+def parse_release_tags(val):
+    """استخراج مجموعه برچسب‌های آزادسازی/دسته (مثل w، y، z، x، wz، wx)"""
+    if not val:
+        return set()
+    if val is True:
+        return {'z'}
+    s = str(val).strip().lower()
+    tags = set()
+    for token in s.split():
+        if token in ('w', 'x', 'y', 'z'):
+            tags.add(token)
+        elif token in ('wz', 'wx', 'wy'):
+            tags.add('w')
+            tags.add(token[1])
+        else:
+            tags.add(token)
+    return tags
+
+def format_head_line(daily_count, word, coin_num=1, release_flag=False):
+    """ساخت خط اول پیام با فرمت یکپارچه: مثل '3w tp'، '3w tp 2'، '3w فروش 2'، '3w y فروش 2'"""
+    prefix = str(int(daily_count)) if (daily_count and int(daily_count) >= 1) else ""
+    tag = ""
+    if release_flag:
+        rf = str(release_flag).strip().lower()
+        if rf == 'true':
+            tag = 'z'
+        elif rf:
+            tag = rf
+    first_token = f"{prefix}{tag}" if (prefix or tag) else ""
+    parts = []
+    if first_token:
+        parts.append(first_token)
+    parts.append(str(word))
+    if coin_num and int(coin_num) > 1:
+        parts.append(str(int(coin_num)))
+    return " ".join(parts)
+
 def coin_is_z(trades, symbol, current_ts, today_str):
-    """برچسب آزادسازی این ارز برای امروز ('x' یا 'y' یا 'z' یا '')"""
+    """برچسب آزادسازی این ارز برای امروز ('x'، 'y'، 'z'، 'w' یا ترکیبی مثل 'w y' و 'w z')"""
     sym = symbol.upper()
     t_day = str(today_str).replace(' ', '/')
     for t in reversed(trades):
@@ -512,39 +549,23 @@ def coin_is_z(trades, symbol, current_ts, today_str):
         o_time = str(t.get('open_time') or '').replace(' ', '/')
         if o_time == t_day:
             tag = t.get('release_entry')
-            if tag in ('x', 'y', 'z', 'w'):
-                return tag
             if tag is True:
                 return 'z'
+            if isinstance(tag, str) and tag.strip():
+                return tag.strip().lower()
     return ''
 
 def generate_entry_message(trade_type, symbol, cat_name, growth, neg_percent, low, high, entry, tp, stop, vol, date_str, coin_num=1, daily_count=0, release_flag=False):
     name = clean_symbol(symbol).lower()
     type_str = "فروش" if trade_type == 'short' else "خرید"
-    
-    parts = []
-    # ترتیب شمارش پیام‌های امروز (۱، ۲، ۳، ...) قبل از کلمه می‌آید
-    if daily_count and int(daily_count) >= 1:
-        parts.append(str(int(daily_count)))
-    parts.append(type_str)
-    # برای این ارز: معامله اول بدون عدد است و از معامله دوم به بعد عدد بعد از کلمه می‌آید (مثل: فروش 2)
-    if coin_num and int(coin_num) > 1:
-        parts.append(str(int(coin_num)))
-    if release_flag:
-        tag = str(release_flag).strip().lower()
-        if tag in ('x', 'y', 'z', 'w'):
-            parts.append(tag)
-        elif tag == 'true':
-            parts.append("z")
-    head = " ".join(parts)
+    head = format_head_line(daily_count, type_str, coin_num=coin_num, release_flag=release_flag)
     return (
         f"{head}\n"
         f"نام: {name}\n"
         f"دسته بندی رشد: {cat_name}  میزان رشد: +{growth:.2f} %\n"
         f"تاریخ: {date_str}\n"
         f"{market_state_block()}"
-        f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop: {fmt_price(stop)}\n"
-        f"low: {fmt_price(low)} hi: {fmt_price(high)}\n"
+        f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop  {fmt_price(stop)} low: {fmt_price(low)} hi: {fmt_price(high)}\n"
         f"حجم: {vol}"
     )
 
@@ -583,21 +604,7 @@ def format_shamsi_from_timestamp(ts):
 def generate_exit_message(exit_type, symbol, cat_name, growth, neg_percent, low, high, entry, tp, stop, vol, start_date_str, end_date_str, duration_str, daily_count, trade_type, coin_num=1, release_flag=False, daily_tp_count=None, daily_stop_count=None):
     name = clean_symbol(symbol).lower()
     status_fa = str(exit_type)
-    
-    parts = []
-    # ترتیب شمارش پیام‌های امروز (۱، ۲، ۳، ...) قبل از کلمه می‌آید
-    if daily_count and int(daily_count) >= 1:
-        parts.append(str(int(daily_count)))
-    parts.append(status_fa)
-    # برای این ارز: خروج اول بدون عدد است و از خروج دوم به بعد عدد بعد از کلمه می‌آید (مثل: tp 2)
-    if coin_num and int(coin_num) > 1:
-        parts.append(str(int(coin_num)))
-    if release_flag:
-        tag = str(release_flag).strip().lower()
-        if tag in ('x', 'y', 'z', 'w'):
-            parts.append(tag)
-        elif tag == 'true':
-            parts.append("z")
+    head = format_head_line(daily_count, status_fa, coin_num=coin_num, release_flag=release_flag)
     status_line = ""
     if daily_tp_count is not None and daily_stop_count is not None:
         tp_c = int(daily_tp_count)
@@ -610,17 +617,13 @@ def generate_exit_message(exit_type, symbol, cat_name, growth, neg_percent, low,
         else:
             eq_str = "0"
         status_line = f"وضعیت {tp_c}  tp  {st_c} stop  خروجی {eq_str}\n"
-    msg = f"{' '.join(parts)}\n"
+    msg = f"{head}\n"
     msg += f"نام: {name}\n"
     msg += f"دسته بندی رشد: {cat_name} میزان رشد: +{growth:.2f} %\n"
-    entry_line = f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop  {fmt_price(stop)}\n"
-    msg += f"شروع: {start_date_str}\n"
-    msg += f"پایان: {end_date_str}\n"
-    msg += f"مدت {duration_str}\n"
+    msg += f"شروع: {start_date_str} پایان: {end_date_str} مدت {duration_str}\n"
     msg += market_state_block()
     msg += status_line
-    msg += entry_line
-    msg += f"low: {fmt_price(low)} hi: {fmt_price(high)}\n"
+    msg += f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop  {fmt_price(stop)} low: {fmt_price(low)} hi: {fmt_price(high)}\n"
     msg += f"حجم: {vol}"
     return msg
 
@@ -642,13 +645,10 @@ def generate_critical_exit_message(symbol, cat_name, growth, low, high, entry, t
     msg = f"{int(critical_num)} tp بحرانی  سود {pnl_int} ٪\n"
     msg += f"نام: {name}\n"
     msg += f"دسته بندی رشد: {cat_name} میزان رشد: +{growth:.2f} %\n"
-    msg += f"شروع: {start_date_str}\n"
-    msg += f"پایان: {end_date_str}\n"
-    msg += f"مدت {duration_str}\n"
+    msg += f"شروع: {start_date_str} پایان: {end_date_str} مدت {duration_str}\n"
     msg += market_state_block()
     msg += status_line
-    msg += f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop  {fmt_price(stop)}\n"
-    msg += f"low: {fmt_price(low)} hi: {fmt_price(high)}\n"
+    msg += f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop  {fmt_price(stop)} low: {fmt_price(low)} hi: {fmt_price(high)}\n"
     msg += f"حجم: {vol}"
     return msg
 
@@ -815,11 +815,12 @@ def cascade_bump(start_cat, step):
 
 def chain_cap_reached(trades, symbol, trade):
     """آیا زنجیرهٔ این ارز به سقف tp خود رسیده است؟"""
-    # معاملات دسته x بعد از تی‌پی یا استاپ تا روز بعد (۲۴ ساعت) معامله نمی‌شوند (بدون پشتبند)
-    if trade.get('release_entry') == 'x':
+    # معاملات دسته x (و w x) بعد از تی‌پی یا استاپ تا روز بعد (۲۴ ساعت) معامله نمی‌شوند (بدون پشتبند)
+    tags = parse_release_tags(trade.get('release_entry'))
+    if 'x' in tags:
         return True
     n, start_cat = get_chain_info(trades, symbol, trade)
-    if trade.get('release_entry') == 'y':
+    if 'y' in tags:
         return n >= 2
     cap = CATEGORY_TP_CAP.get(start_cat)
     if cap is None:
@@ -867,8 +868,36 @@ def is_bottom_to_top_move(df):
     except Exception:
         return False
 
-def is_w_sudden_drop(df, max_pre_growth=10.0, min_drop=15.0):
-    """تشخیص دسته w: ارزی که بدون رشد قبلی (رشد قبل از قله کمتر از ۱۰٪) از بالا به پایین حداقل ۱۵٪ ریخته باشد."""
+def has_normal_pumped_trade_24h(trades, symbol, current_ts):
+    """آیا این ارز در ۲۴ ساعت اخیر (یا امروز) به عنوان ارز رشد کرده عادی (۳۰٪ تا ۱۰۰٪ به بالا، غیر w) معامله شده است؟"""
+    sym = symbol.upper()
+    t_day = str(today_str).replace(' ', '/')
+    for t in trades:
+        if (t.get('symbol') or '').upper() != sym:
+            continue
+        if t.get('category_id') not in CAT_ORDER:
+            continue
+        if 'w' in parse_release_tags(t.get('release_entry')):
+            continue
+        try:
+            ref_ts = float(t.get('open_timestamp') or t.get('close_timestamp') or 0)
+        except Exception:
+            ref_ts = 0.0
+        if ref_ts > 0:
+            recent = (current_ts - ref_ts) < (24 * 3600)
+        else:
+            o_time = str(t.get('open_time') or '').replace(' ', '/')
+            c_time = str(t.get('close_time') or '').replace(' ', '/')
+            recent = (o_time == t_day or c_time == t_day)
+        if recent:
+            return True
+    return False
+
+def is_w_sudden_drop(df, max_pre_range=10.0, min_drop=15.0):
+    """تشخیص دسته w (ریزش فاندامنتالی):
+    ۱) حرکت از سقف به سمت پایین باشد (قله قبل از کف شکل گرفته باشد)
+    ۲) اختلاف کمترین و بیشترین قیمت قبل از ریزش کمتر از ۱۰٪ بوده باشد (رنج/بدون پامپ قبلی)
+    ۳) ریزش از سقف حداقل ۱۵٪ باشد."""
     try:
         if df is None or len(df) < 2:
             return False
@@ -884,8 +913,8 @@ def is_w_sudden_drop(df, max_pre_growth=10.0, min_drop=15.0):
         if drop_pct < min_drop:
             return False
         pre_low = float(df.loc[:high_idx, 'low'].min())
-        pre_growth = ((high_val - pre_low) / pre_low) * 100.0 if pre_low > 0 else 0.0
-        return pre_growth < max_pre_growth
+        pre_range = ((high_val - pre_low) / pre_low) * 100.0 if pre_low > 0 else 0.0
+        return pre_range < max_pre_range
     except Exception:
         return False
 
@@ -943,7 +972,7 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     for t in trades:
         if t.get('symbol', '').upper() != sym:
             continue
-        if t.get('release_entry') == 'x' and str(t.get('status', '')).lower() in ('tp', 'stop'):
+        if 'x' in parse_release_tags(t.get('release_entry')) and str(t.get('status', '')).lower() in ('tp', 'stop'):
             try:
                 cts = float(t.get('close_timestamp') or t.get('open_timestamp') or 0)
             except Exception:
@@ -993,8 +1022,16 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     except Exception:
         last_high = 0.0
 
-    # تشخیص حالت دسته x:
-    # آخرین استاپ روی معامله‌ای با برچسب y یا z یا x بوده باشد،
+    last_stop_tags = parse_release_tags(last_stop_trade.get('release_entry'))
+    has_w_origin = ('w' in last_stop_tags)
+
+    def _tag_with_origin(base_tag):
+        if has_w_origin and base_tag:
+            return f"w{base_tag}"
+        return base_tag
+
+    # تشخیص حالت دسته x (یا wx):
+    # آخرین استاپ روی معامله‌ای با برچسب y یا z یا x (یا wz / wx) بوده باشد،
     # یا دو استاپ در فاصله کمتر از ۲۴ ساعت خورده باشد
     prev_stop_within_24h = (len(stop_trades) >= 2 and (last_ts - stop_trades[-2][0]) <= 24 * 3600)
     was_100plus_stop = (
@@ -1002,15 +1039,15 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
         or float(last_stop_trade.get('growth') or 0) >= 100
     )
     is_x_mode = (
-        last_stop_trade.get('release_entry') in ('y', 'z', 'x')
+        bool(last_stop_tags & {'y', 'z', 'x'})
         or prev_stop_within_24h
     )
 
-    # ---------- حالت ۳: دسته x (استاپ مجدد پس از y یا z یا x) ----------
+    # ---------- حالت ۳: دسته x / wx (استاپ مجدد پس از y یا z یا x یا wz) ----------
     if is_x_mode:
         # تا ۱ روز (۲۴ ساعت) بعد از استاپ کاملاً قفل است و هیچ حق معامله‌ای ندارد
         if age < 24 * 3600:
-            return True, False, True, 'x', 0.0
+            return True, False, True, _tag_with_origin('x'), 0.0
 
         # اگر ۲۴ ساعت پس از پایان قفل x (جمعاً ۴۸ ساعت از آخرین استاپ) استاپ جدیدی نخورد، به حالت عادی برمی‌گردد
         if age >= 48 * 3600:
@@ -1020,13 +1057,17 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
         ref_high = max(last_high, last_x_high)
         has_new_peak = (ref_high <= 0) or (cur_high > ref_high * 1.0001) or post_lock_new_peak(df, max(last_ts, last_x_close_ts), ref_high, min_rise=0.001)
         if not has_new_peak:
-            return True, False, True, 'x', 0.0
+            return True, False, True, _tag_with_origin('x'), 0.0
 
-        return False, False, True, 'x', 0.0
+        return False, False, True, _tag_with_origin('x'), 0.0
 
     # ---------- حالت ۱ و ۲: بعد از استاپ اول (فقط در بازه ۲۴ ساعته، نه ۴۸ ساعته) ----------
     if age >= 24 * 3600:
         return False, False, False, '', 0.0
+
+    # ارز دسته w اصلاً وارد دسته ۱۰۰٪ و y نمی‌شود؛ بعد از استاپ اول فقط وارد wz می‌شود
+    if has_w_origin:
+        return False, False, True, 'wz', 0.0
 
     # اگر استاپ اول روی دسته زیر ۱۰۰٪ بوده و در همان ۲۴ ساعت بالای ۱۰۰٪ رشد کند: دسته y
     # اما اگر استاپ اول خودِ دسته ۱۰۰+ بوده، وارد دسته y نمی‌شود و با شرط قله جدید وارد دسته z می‌شود
@@ -1988,12 +2029,12 @@ def process_markets(app_data):
     for symbol in symbols:
         ticker = market_overview[symbol]
         
-        # Fast pre-filter: skip coins with <18% 24h change unless they already have an open trade
+        # Fast pre-filter: skip coins with <15% 24h change unless they already have an open trade
         if symbol not in open_symbols:
             try:
                 t_high = float(ticker.get('high24Price', 0))
                 t_low = float(ticker.get('lower24Price', 0))
-                if t_low <= 0 or (((t_high - t_low) / t_low) * 100) < 18.0:
+                if t_low <= 0 or (((t_high - t_low) / t_low) * 100) < 15.0:
                     continue
             except Exception:
                 continue
@@ -2336,9 +2377,14 @@ def process_markets(app_data):
         if is_paused:
             continue
 
-        # تفکیک حرکت از پایین به بالا (معاملات عادی) از ریزش ناگهانی بدون رشد قبلی (دسته w)
+        # تفکیک حرکت از پایین به بالا (معاملات عادی) از ریزش فاندامنتالی (دسته w)
+        # ارزهایی که قبلاً در ۲۴ ساعت اخیر به عنوان ارز رشد کرده (۳۰٪ تا ۱۰۰٪ به بالا) معامله شده‌اند، وارد w نمی‌شوند
         is_up_move = is_bottom_to_top_move(df)
-        is_w_mode = (not is_up_move) and is_w_sudden_drop(df, max_pre_growth=10.0, min_drop=15.0)
+        is_w_mode = (
+            (not is_up_move)
+            and (not has_normal_pumped_trade_24h(trades, symbol, current_ts))
+            and is_w_sudden_drop(df, max_pre_range=10.0, min_drop=15.0)
+        )
         if not is_up_move and not is_w_mode:
             continue
 
@@ -2376,7 +2422,7 @@ def process_markets(app_data):
         if has_open_any:
             continue
 
-        active_cats = (['30_40'] if (is_w_mode and not valid_cats) else valid_cats)
+        active_cats = (['30_40'] if is_w_mode else valid_cats)
         for cat_id in active_cats:
             cascade_src = None
             # در مدت قفلِ بعد از استاپِ ورود اول، فقط دستهٔ ۱۰۰+ اجازهٔ ورود دارد
@@ -2409,20 +2455,34 @@ def process_markets(app_data):
                 continue
             trade_type = cat_info.get('trade_type', 'short')
             
+            rel_tags = parse_release_tags(release_tag)
             is_fixed = cat_info.get('is_fixed', False)
-            if is_fixed:
+            if is_w_mode:
+                # دسته w (و wz / wx): ورود ۱۵٪ پایین‌تر از سقف (در wz بیست درصد)، تی‌پی ۱۷٪، استاپ ۱۴.۵٪، اهرم ۶
+                w_entry_drop = 0.20 if ('z' in rel_tags) else 0.15
+                w_tp_drop = cat_info['tp_drop']
+                w_stop_rise = cat_info['stop_rise']
+                entry_price = round_price(high_24h * (1 - w_entry_drop))
+                tp_price = round_price(entry_price * (1 - w_tp_drop))
+                stop_price = round_price(entry_price * (1 + w_stop_rise))
+                neg_pct = drop_to_percent(w_entry_drop)
+                should_enter = (entry_price > 0 and current_close <= entry_price and current_close > tp_price)
+                if not release_tag:
+                    release_tag = 'w'
+                    rel_tags = {'w'}
+            elif is_fixed:
                 target_ratio = 1.0 + cat_info['fixed_growth_target']
                 entry_price = round_price(low_24h * target_ratio)
                 tp_price = round_price(entry_price * (1 - cat_info['tp_drop']))
                 stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
                 should_enter = (current_close >= entry_price)
             else:
-                # در دسته z (زیر ۱۰۰٪ بعد از استاپ)، نقطه ورود منفی ۲۰ درصد است و تی‌پی ۱۵٪ و استاپ ۱۴٪
-                entry_drop = 0.20 if (release_tag == 'z' and cat_id != '100_plus') else cat_info['entry_drop']
+                # در دسته z (یا w z) زیر ۱۰۰٪ بعد از استاپ، نقطه ورود منفی ۲۰ درصد است
+                entry_drop = 0.20 if ('z' in rel_tags and cat_id != '100_plus') else cat_info['entry_drop']
                 if trade_type == 'short':
                     cat_order = ["100_plus", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
 
-                    active_growth = eff_growth if (release_tag == 'y') else growth
+                    active_growth = eff_growth if ('y' in rel_tags) else growth
                     if active_growth >= 100:
                         drop_price_25 = round_price(high_24h * (1 - 0.25))
                         drop_growth = ((drop_price_25 - low_24h) / low_24h) * 100 if low_24h > 0 else 0
@@ -2452,7 +2512,7 @@ def process_markets(app_data):
                                     )
                                     and (not release_tag or t.get('release_entry') == release_tag)
                                 ]
-                                tp_cap_100 = 1 if release_tag == 'x' else CATEGORY_TP_CAP.get('100_plus', 2)
+                                tp_cap_100 = 1 if ('x' in rel_tags) else CATEGORY_TP_CAP.get('100_plus', 2)
                                 if len(prev_tps) >= tp_cap_100:
                                     should_enter = False
                                 elif prev_tps:
@@ -2613,14 +2673,7 @@ def process_markets(app_data):
                     neg_pct = round(cat_info['entry_drop'] * 100, 1) if (cat_info['entry_drop'] * 100) % 1 != 0 else int(cat_info['entry_drop'] * 100)
                     should_enter = (current_close >= entry_price and current_close < tp_price)
 
-            if is_w_mode:
-                entry_price = round_price(current_close)
-                tp_price = round_price(entry_price * (1 - cat_info['tp_drop']))
-                stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
-                neg_pct = 15
-                should_enter = (entry_price > 0)
-                if not release_tag:
-                    release_tag = 'w'
+
 
             # شرط ارزی که اخیراً استاپ خورده (باگ تی‌پی الکی):
             # قیمت محاسبه‌شدهٔ ورود باید با قیمت لحظهٔ بازار (کلوز) یکی باشد؛
@@ -2640,7 +2693,7 @@ def process_markets(app_data):
                 if CRITICAL_CLOSE_ENABLED and count_open_trades(trades) >= CRITICAL_OPEN_LIMIT:
                     handle_critical_open_trades(trades, market_overview, current_ts)
 
-                entry_leverage = (4 if (release_tag == 'y' or cat_id == '100_plus') else cat_info.get('leverage', 6))
+                entry_leverage = (cat_info.get('leverage', 6) if ('w' in rel_tags) else (4 if ('y' in rel_tags or cat_id == '100_plus') else cat_info.get('leverage', 6)))
 
                 # ---------- مدیریت سرمایه و بررسی حداقل سفارش (فعلاً غیرفعال) ----------
                 cap_size = None
