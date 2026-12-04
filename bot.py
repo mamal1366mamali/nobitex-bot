@@ -113,6 +113,46 @@ CATEGORIES = {
         "trade_type": "short",
         "leverage": 6
     },
+    "100_200": {
+        "name_fa": "+100 الی 200 %",
+        "entry_channel": "-1004290922830",
+        "report_channel": "-1004458729980",
+        "entry_drop": 0.25,
+        "tp_drop": 0.25,
+        "stop_rise": 0.225,
+        "trade_type": "short",
+        "leverage": 4
+    },
+    "200_300": {
+        "name_fa": "+200 الی 300 %",
+        "entry_channel": "-1004290922830",
+        "report_channel": "-1004458729980",
+        "entry_drop": 0.25,
+        "tp_drop": 0.25,
+        "stop_rise": 0.225,
+        "trade_type": "short",
+        "leverage": 4
+    },
+    "300_400": {
+        "name_fa": "+300 الی 400 %",
+        "entry_channel": "-1004290922830",
+        "report_channel": "-1004458729980",
+        "entry_drop": 0.25,
+        "tp_drop": 0.25,
+        "stop_rise": 0.225,
+        "trade_type": "short",
+        "leverage": 4
+    },
+    "400_plus": {
+        "name_fa": "+400 % به بالا",
+        "entry_channel": "-1004290922830",
+        "report_channel": "-1004458729980",
+        "entry_drop": 0.25,
+        "tp_drop": 0.25,
+        "stop_rise": 0.225,
+        "trade_type": "short",
+        "leverage": 4
+    },
     "100_plus": {
         "name_fa": "+100 % به بالا",
         "entry_channel": "-1004290922830",
@@ -176,8 +216,9 @@ def load_data():
                     deduped.append(t)
             deduped.reverse()
             data['trades'] = deduped
+            data.setdefault('pending_cascades', {})
             return data
-    return {"last_report_date": "", "trades": []}
+    return {"last_report_date": "", "trades": [], "pending_cascades": {}}
 
 # معاملات بازی که باید یک‌بار حذف شوند: (نماد، تاریخ ورود، قیمت ورود)
 BAD_OPEN_TRADES = []
@@ -555,14 +596,27 @@ def coin_is_z(trades, symbol, current_ts, today_str):
                 return tag.strip().lower()
     return ''
 
+def format_growth_or_drop_line(cat_name, growth, low, high, release_flag=False):
+    tags = parse_release_tags(release_flag)
+    if 'w' in tags:
+        try:
+            hi = float(high or 0)
+            lo = float(low or 0)
+            drop_pct = ((hi - lo) / hi) * 100.0 if hi > 0 else float(growth or 0)
+        except Exception:
+            drop_pct = float(growth or 0)
+        return f"دسته بندی ریزش: {cat_name} میزان ریزش: -{drop_pct:.2f} %"
+    return f"دسته بندی رشد: {cat_name} میزان رشد: +{growth:.2f} %"
+
 def generate_entry_message(trade_type, symbol, cat_name, growth, neg_percent, low, high, entry, tp, stop, vol, date_str, coin_num=1, daily_count=0, release_flag=False):
     name = clean_symbol(symbol).lower()
     type_str = "فروش" if trade_type == 'short' else "خرید"
     head = format_head_line(daily_count, type_str, coin_num=coin_num, release_flag=release_flag)
+    growth_line = format_growth_or_drop_line(cat_name, growth, low, high, release_flag=release_flag)
     return (
         f"{head}\n"
         f"نام: {name}\n"
-        f"دسته بندی رشد: {cat_name}  میزان رشد: +{growth:.2f} %\n"
+        f"{growth_line}\n"
         f"تاریخ: {date_str}\n"
         f"{market_state_block()}"
         f"Entri: {fmt_price(entry)} tp: {fmt_price(tp)} stop  {fmt_price(stop)} low: {fmt_price(low)} hi: {fmt_price(high)}\n"
@@ -605,6 +659,7 @@ def generate_exit_message(exit_type, symbol, cat_name, growth, neg_percent, low,
     name = clean_symbol(symbol).lower()
     status_fa = str(exit_type)
     head = format_head_line(daily_count, status_fa, coin_num=coin_num, release_flag=release_flag)
+    growth_line = format_growth_or_drop_line(cat_name, growth, low, high, release_flag=release_flag)
     status_line = ""
     if daily_tp_count is not None and daily_stop_count is not None:
         tp_c = int(daily_tp_count)
@@ -619,7 +674,7 @@ def generate_exit_message(exit_type, symbol, cat_name, growth, neg_percent, low,
         status_line = f"وضعیت {tp_c}  tp  {st_c} stop  خروجی {eq_str}\n"
     msg = f"{head}\n"
     msg += f"نام: {name}\n"
-    msg += f"دسته بندی رشد: {cat_name} میزان رشد: +{growth:.2f} %\n"
+    msg += f"{growth_line}\n"
     msg += f"شروع: {start_date_str} پایان: {end_date_str} مدت {duration_str}\n"
     msg += market_state_block()
     msg += status_line
@@ -627,9 +682,10 @@ def generate_exit_message(exit_type, symbol, cat_name, growth, neg_percent, low,
     msg += f"حجم: {vol}"
     return msg
 
-def generate_critical_exit_message(symbol, cat_name, growth, low, high, entry, tp, stop, vol, start_date_str, end_date_str, duration_str, critical_num, pnl_val, daily_tp_count=None, daily_stop_count=None):
+def generate_critical_exit_message(symbol, cat_name, growth, low, high, entry, tp, stop, vol, start_date_str, end_date_str, duration_str, critical_num, pnl_val, daily_tp_count=None, daily_stop_count=None, release_flag=False):
     name = clean_symbol(symbol).lower()
     pnl_int = int(round(float(pnl_val or 0)))
+    growth_line = format_growth_or_drop_line(cat_name, growth, low, high, release_flag=release_flag)
     status_line = ""
     if daily_tp_count is not None and daily_stop_count is not None:
         tp_c = int(daily_tp_count)
@@ -644,7 +700,7 @@ def generate_critical_exit_message(symbol, cat_name, growth, low, high, entry, t
         status_line = f"وضعیت {tp_c}  tp  {st_c} stop  خروجی {eq_str}\n"
     msg = f"{int(critical_num)} tp بحرانی  سود {pnl_int} ٪\n"
     msg += f"نام: {name}\n"
-    msg += f"دسته بندی رشد: {cat_name} میزان رشد: +{growth:.2f} %\n"
+    msg += f"{growth_line}\n"
     msg += f"شروع: {start_date_str} پایان: {end_date_str} مدت {duration_str}\n"
     msg += market_state_block()
     msg += status_line
@@ -652,10 +708,31 @@ def generate_critical_exit_message(symbol, cat_name, growth, low, high, entry, t
     msg += f"حجم: {vol}"
     return msg
 
+PLUS_100_CATS = {"100_plus", "100_200", "200_300", "300_400", "400_plus"}
+CASCADE_TIMEOUT_SECONDS = 12 * 3600  # فیلتر تایم ۱۲ ساعته برای فعال شدن تی‌پی بعدی
+
+def is_plus_100_cat(cat_id):
+    return cat_id in PLUS_100_CATS
+
+def get_100plus_cat(growth):
+    if growth >= 400:
+        return "400_plus"
+    elif growth >= 300:
+        return "300_400"
+    elif growth >= 200:
+        return "200_300"
+    return "100_200"
+
 def get_valid_categories(growth):
     cats = []
-    if growth >= 100:
-        cats = ["100_plus", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+    if growth >= 400:
+        cats = ["400_plus", "300_400", "200_300", "100_200", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+    elif growth >= 300:
+        cats = ["300_400", "200_300", "100_200", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+    elif growth >= 200:
+        cats = ["200_300", "100_200", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+    elif growth >= 100:
+        cats = ["100_200", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
     elif 90 <= growth < 100:
         cats = ["90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
     elif 80 < growth <= 90:
@@ -674,7 +751,15 @@ def get_valid_categories(growth):
     return cats
 
 def get_category_for_growth(growth_val):
-    if growth_val >= 90:
+    if growth_val >= 400:
+        return "400_plus"
+    elif growth_val >= 300:
+        return "300_400"
+    elif growth_val >= 200:
+        return "200_300"
+    elif growth_val >= 100:
+        return "100_200"
+    elif growth_val >= 90:
         return "90_100"
     elif growth_val >= 80:
         return "80_90"
@@ -691,7 +776,7 @@ def get_category_for_growth(growth_val):
     else:
         return "30_40"
 
-CAT_ORDER = ["100_plus", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+CAT_ORDER = ["400_plus", "300_400", "200_300", "100_200", "100_plus", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
 
 def get_tp_blocked_categories(trades, symbol, current_ts):
     """دسته‌هایی که برای این ارز در ۲۴ ساعت اخیر تی‌پی داشته‌اند و نباید در همان دسته ورود تکراری اولیه باز شود."""
@@ -731,7 +816,7 @@ def get_tp_blocked_categories(trades, symbol, current_ts):
         if not in_24h:
             continue
         # فقط همان دسته مسدود می‌شود تا در همان روز دوباره ورود اولیه تکراری نزند (استثنا: 100_plus)
-        if cat != '100_plus':
+        if not is_plus_100_cat(cat):
             blocked.add(cat)
     return blocked
 
@@ -741,11 +826,27 @@ def entry_level_cat_name(entry_price, low_24h, cat_id):
 
 # حداکثر تعداد tp هر زنجیره، بر اساس دستهٔ شروع زنجیره
 CATEGORY_TP_CAP = {
-    '30_40': 1, '40_50': 1,
-    '50_60': 2, '60_70': 2,
-    '70_80': 3, '80_90': 3, '90_100': 3,
-    '100_plus': 2,
+    '30_40': 2,
+    '40_50': 2,
+    '50_60': 3,
+    '60_70': 3,
+    '70_80': 3,
+    '80_90': 3,
+    '90_100': 3,
+    '100_plus': 3,
+    '100_200': 3,
+    '200_300': 4,
+    '300_400': 5,
+    '400_plus': 6,
 }
+
+def get_chain_tp_cap(start_cat, release_flag=None):
+    """سقف تعداد تی‌پی برای هر دسته (و دسته w با ۳ تی‌پی).
+    دسته‌های z، y و x نیز دقیقاً از همین قانون تبعیت می‌کنند."""
+    tags = parse_release_tags(release_flag)
+    if 'w' in tags:
+        return 3
+    return CATEGORY_TP_CAP.get(start_cat, 3)
 
 def is_cascade_trade(trades, trade):
     """آیا این معامله در «پشتبند» معاملهٔ قبلی باز شده (نه ورود اول)؟
@@ -782,7 +883,11 @@ def is_cascade_trade(trades, trade):
                 level = float(t.get(key) or 0)
             except Exception:
                 level = 0.0
-            if level > 0 and (abs(entry - level) / level <= 0.005 or abs(entry - level * 1.05) / (level * 1.05) <= 0.005):
+            if level > 0 and (
+                abs(entry - level) / level <= 0.005
+                or abs(entry - level * 1.05) / (level * 1.05) <= 0.005
+                or abs(entry - level * 1.10) / (level * 1.10) <= 0.005
+            ):
                 return True
     return False
 
@@ -808,21 +913,20 @@ def get_chain_info(trades, symbol, trade):
         j -= 1
     return i - j + 1, lst[j].get('category_id')
 
-def cascade_bump(start_cat, step):
-    """ضریب بالاتر بودن نقطهٔ ورود پشتبند از tp معاملهٔ قبلی.
-    در تمامی دسته‌ها و تمامی مراحل پشتبند (ورود دوم و سوم)، نقطهٔ ورود ۵٪ بالاتر از tp قبلی است."""
+def cascade_bump(start_cat, step, release_flag=None):
+    """ضریب بالاتر بودن نقطهٔ ورود پشتبند از tp معاملهٔ قبلی:
+    - برای آخرین تی‌پی هر دسته‌بندی (step >= cap): ۱۰٪ بالاتر از تی‌پی قبلی (1.10)
+    - برای سایر پله‌های میانی: ۵٪ بالاتر از تی‌پی قبلی (1.05)"""
+    cap = get_chain_tp_cap(start_cat, release_flag)
+    if cap is not None and int(step) >= int(cap):
+        return 1.10
     return 1.05
 
 def chain_cap_reached(trades, symbol, trade):
-    """آیا زنجیرهٔ این ارز به سقف tp خود رسیده است؟"""
-    # معاملات دسته x (و w x) بعد از تی‌پی یا استاپ تا روز بعد (۲۴ ساعت) معامله نمی‌شوند (بدون پشتبند)
-    tags = parse_release_tags(trade.get('release_entry'))
-    if 'x' in tags:
-        return True
+    """آیا زنجیرهٔ این ارز به سقف tp خود رسیده است؟
+    دسته‌های w، z، y و x نیز دقیقاً همان سقف تی‌پی دسته خود را دارند."""
     n, start_cat = get_chain_info(trades, symbol, trade)
-    if 'y' in tags:
-        return n >= 2
-    cap = CATEGORY_TP_CAP.get(start_cat)
+    cap = get_chain_tp_cap(start_cat, trade.get('release_entry'))
     if cap is None:
         return False
     return n >= cap
@@ -989,9 +1093,21 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
                 except Exception:
                     last_x_high = 0.0
 
-    # اگر معامله دسته x تی‌پی یا استاپ خورده باشد، تا ۲۴ ساعت بعد از بسته شدنش کاملاً قفل است
+    # اگر معامله دسته x استاپ خورده باشد یا زنجیره تی‌پی آن کامل/منقضی شده باشد، تا ۲۴ ساعت قفل است
+    last_x_trade = None
+    for t in reversed(trades):
+        if t.get('symbol', '').upper() == sym and 'x' in parse_release_tags(t.get('release_entry')) and str(t.get('status', '')).lower() in ('tp', 'stop'):
+            last_x_trade = t
+            break
     if last_x_close_ts > 0 and (current_ts - last_x_close_ts) < 24 * 3600:
-        return True, False, True, 'x', 0.0
+        x_still_cascading = (
+            last_x_trade is not None
+            and str(last_x_trade.get('status', '')).lower() == 'tp'
+            and not chain_cap_reached(trades, sym, last_x_trade)
+            and (current_ts - last_x_close_ts) <= CASCADE_TIMEOUT_SECONDS
+        )
+        if not x_still_cascading:
+            return True, False, True, 'x', 0.0
 
     cur_growth = 0.0
     try:
@@ -1035,7 +1151,7 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     # یا دو استاپ در فاصله کمتر از ۲۴ ساعت خورده باشد
     prev_stop_within_24h = (len(stop_trades) >= 2 and (last_ts - stop_trades[-2][0]) <= 24 * 3600)
     was_100plus_stop = (
-        last_stop_trade.get('category_id') == '100_plus'
+        is_plus_100_cat(last_stop_trade.get('category_id'))
         or float(last_stop_trade.get('growth') or 0) >= 100
     )
     is_x_mode = (
@@ -1104,7 +1220,7 @@ def count_recent_sub_trades(trades, symbol, current_ts, hours=24):
     for t in trades:
         if t.get('symbol', '').upper() != symbol.upper():
             continue
-        if t.get('category_id') == '100_plus':
+        if is_plus_100_cat(t.get('category_id')):
             continue
         try:
             ref_ts = float(t.get('open_timestamp') or 0)
@@ -1979,6 +2095,7 @@ def handle_critical_open_trades(trades, market_overview, current_ts):
             pnl,
             daily_tp_count=daily_tp_count,
             daily_stop_count=daily_stop_count,
+            release_flag=t.get('release_entry'),
         )
         send_telegram_message(get_exit_token(), [PERSONAL_ID, CHANNEL_EXIT_MAIN], msg_crit)
         send_telegram_message(get_exit_token(), [cat_info['report_channel']], msg_crit)
@@ -1997,6 +2114,15 @@ def process_markets(app_data):
     symbols = list(market_overview.keys())
     
     current_ts = iran_time.timestamp()
+    pending_cascades = app_data.setdefault('pending_cascades', {})
+    # پاک‌سازی خودکار پشتبندهایی که از مهلت ۱۲ ساعته آن‌ها گذشته است
+    for _pk in list(pending_cascades.keys()):
+        try:
+            _exp = float(pending_cascades[_pk].get('expires_ts') or 0)
+        except Exception:
+            _exp = 0.0
+        if _exp <= 0 or current_ts > _exp:
+            pending_cascades.pop(_pk, None)
     open_symbols = set([t['symbol'] for t in trades if t['status'] == 'OPEN'])
 
     # پایش اعلانات حذف ارز در صرافی (هر ۶ ساعت)
@@ -2029,8 +2155,8 @@ def process_markets(app_data):
     for symbol in symbols:
         ticker = market_overview[symbol]
         
-        # Fast pre-filter: skip coins with <15% 24h change unless they already have an open trade
-        if symbol not in open_symbols:
+        # Fast pre-filter: skip coins with <15% 24h change unless they have an open trade or pending cascade
+        if symbol not in open_symbols and symbol.upper() not in pending_cascades:
             try:
                 t_high = float(ticker.get('high24Price', 0))
                 t_low = float(ticker.get('lower24Price', 0))
@@ -2246,38 +2372,38 @@ def process_markets(app_data):
                 send_telegram_message(get_exit_token(), [PERSONAL_ID, CHANNEL_EXIT_MAIN], msg_main)
                 send_telegram_message(get_exit_token(), [cat_info['report_channel']], msg_cat)
 
-                # اگر خروج با TP بود و معامله short بود: سریعاً همان لحظه (پشتبندش) معامله دسته بعدی باز شود
+                # در صورت استاپ، هر پشتبند در انتظار برای این ارز لغو می‌شود
+                if exit_type == 'stop':
+                    pending_cascades.pop(symbol.upper(), None)
+
+                # اگر خروج با TP بود و معامله short بود: پشتبند با فیلتر تایم ۱۲ ساعته ثبت می‌شود
+                # تا فقط در صورت فعال شدن نقطه ورود ظرف ۱۲ ساعت وارد معامله بعدی شود
                 if exit_type == 'tp' and trade_type == 'short' and not is_paused:
-                    cat_order = ["100_plus", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+                    cat_order = CAT_ORDER
                     if cat_id in cat_order:
-                        # ارز +۱۰۰٪: اگر رشد هنوز بالای ۱۰۰ باشد → پشتبند در خود دسته ۱۰۰+
-                        # (ورود دوم ۵٪ بالاتر از tp قبلی، tp و stop هر دو ۲۵٪، اهرم ۴)
-                        # وگرنه دسته‌ای که رشد الان در آن است (۱۵٪ / ۱۴٪)
-                        if cat_id == '100_plus':
-                            next_cat_id = '100_plus' if growth >= 100 else get_category_for_growth(growth)
+                        t_tags = parse_release_tags(trade.get('release_entry'))
+                        if is_plus_100_cat(cat_id):
+                            # دسته‌های ۱۰۰٪ به بالا در همان دسته خود ادامه می‌دهند و خروجی‌ها در کانال +۱۰۰٪ می‌آید
+                            next_cat_id = cat_id
+                        elif 'w' in t_tags:
+                            next_cat_id = '30_40'
                         else:
                             curr_idx = cat_order.index(cat_id)
                             next_idx = curr_idx + 1
-                            next_cat_id = cat_order[next_idx] if next_idx < len(cat_order) else None
+                            next_cat_id = cat_order[next_idx] if next_idx < len(cat_order) else '30_40'
 
                         if next_cat_id:
-                            
-                            # بررسی اینکه هیچ معامله باز همزمانی برای این ارز وجود نداشته باشد
                             next_already_traded = any(
                                 t.get('symbol', '').upper() == symbol.upper()
                                 and t.get('status') == 'OPEN'
                                 for t in trades
                             )
-                            
-                            # اگر دستهٔ بعدی غیرفعال باشد، پشتبند هم باز نمی‌شود
                             next_cat_info = CATEGORIES[next_cat_id]
                             next_cat_enabled = next_cat_info.get('enabled', True)
 
-                            # درصدهای tp و stop همان درصدهای خود دسته هستند (۱۵٪ / ۱۴٪)
-                            # اگر ارز بعد از استاپ بالای ۱۰۰٪ است → همهٔ دسته‌ها با شرایط ۱۰۰+ (۲۵٪/۲۵٪/اهرم ۴)
                             _c_locked, _c_only, _c_eq, _c_blow, *_ = get_symbol_stop_state(
                                 trades, symbol, current_ts, high_24h=high_24h, growth=growth, df=df)
-                            c_plus100 = bool((_c_eq and growth >= 100) or next_cat_id == '100_plus')
+                            c_plus100 = bool((_c_eq and growth >= 100) or is_plus_100_cat(next_cat_id))
                             if c_plus100:
                                 c_tp_drop = 0.25
                                 c_stop_rise = 0.225
@@ -2285,90 +2411,33 @@ def process_markets(app_data):
                                 c_tp_drop = next_cat_info['tp_drop']
                                 c_stop_rise = next_cat_info['stop_rise']
 
-                            # در پشتبند تی‌پی، محدودیت‌های استاپ و بلاک ۲۴ ساعته مانع نمی‌شوند و تنها شرط، سقف تی‌پی همان دسته است
                             if (not next_already_traded and next_cat_enabled
                                     and not chain_cap_reached(trades, symbol, trade)):
-                                # نقطهٔ ورودِ پشتبند: ۵٪ بالاتر از نقطهٔ تی‌پی معاملهٔ قبلی
-                                # tp و stop مثل همیشه از خودِ نقطهٔ ورود حساب می‌شوند
                                 _chain_n, _chain_cat = get_chain_info(trades, symbol, trade)
-                                _bump = cascade_bump(_chain_cat, _chain_n + 1)
+                                _bump = cascade_bump(_chain_cat, _chain_n + 1, trade.get('release_entry'))
                                 next_entry = round_price(exit_price * _bump)
                                 next_tp = round_price(next_entry * (1 - c_tp_drop))
                                 next_stop = round_price(next_entry * (1 + c_stop_rise))
                                 next_neg_pct = drop_to_percent(next_cat_info['entry_drop'])
                                 c_leverage = (4 if c_plus100 else next_cat_info.get('leverage', 6))
 
-                                # ---------- قانون معاملات بحرانی در پشتبند تی‌پی (مرز ۴۸ معامله باز) ----------
-                                if CRITICAL_CLOSE_ENABLED and count_open_trades(trades) >= CRITICAL_OPEN_LIMIT:
-                                    handle_critical_open_trades(trades, market_overview, current_ts)
-
-                                # ---------- مدیریت سرمایه و بررسی حداقل سفارش در پشتبند تی‌پی ----------
-                                c_cap_ok = True
-                                c_cap_size = None
-                                if CAPITAL_MANAGEMENT_ENABLED:
-                                    c_cap_ok, _c_cap_reason, c_cap_size = capital_check(
-                                        symbol, next_entry, trades, leverage=c_leverage, app_data=app_data)
-
-                                if c_cap_ok:
-                                    cascade_trade = {
-                                        'symbol': symbol,
-                                        'category_id': next_cat_id,
-                                        # کف/سقف/رشد همان معاملهٔ اول زنجیره حفظ می‌شود
-                                        # (کف ۲۴ ساعتهٔ لحظه‌ای ملاک نیست)
-                                        'growth': trade.get('growth', growth),
-                                        'low': trade.get('low', low_24h),
-                                        'high': trade.get('high', high_24h),
-                                        'entry': next_entry,
-                                        'tp': next_tp,
-                                        'stop': next_stop,
-                                        'neg_pct': next_neg_pct,
-                                        'status': 'OPEN',
-                                        'open_time': today_str,
-                                        'open_timestamp': int(current_ts),
-                                        'open_date_str': current_date_str,
-                                        'close_time': '',
-                                        'close_price': 0.0,
-                                        'pnl': 0.0,
-                                        'leverage': c_leverage,
-                                        'leg': 'tp'
-                                    }
-                                    trades.append(cascade_trade)
-
-                                    if CAPITAL_MANAGEMENT_ENABLED and c_cap_size:
-                                        cascade_trade['cap_contracts'] = c_cap_size['contracts']
-                                        cascade_trade['cap_margin'] = round(c_cap_size['margin_used'], 4)
-                                        cascade_trade['cap_notional'] = round(c_cap_size['notional'], 4)
-                                    
-                                    c_tag = trade.get('release_entry') or ''
-                                    if c_tag:
-                                        cascade_trade['release_entry'] = c_tag
-                                    
-                                    today_trades = [t for t in trades if (t.get('open_time') or '').replace(' ', '/') == today_str.replace(' ', '/')]
-                                    existing_global = [int(t['global_entry_num']) for t in today_trades if t.get('global_entry_num') is not None]
-                                    global_entry_count = (max(existing_global) + 1) if existing_global else len(today_trades)
-                                    
-                                    existing_cat = [int(t['cat_entry_num']) for t in today_trades if t.get('category_id') == next_cat_id and t.get('cat_entry_num') is not None]
-                                    cat_entry_count = (max(existing_cat) + 1) if existing_cat else 1
-
-                                    cascade_trade['cat_entry_num'] = cat_entry_count
-                                    cascade_trade['global_entry_num'] = global_entry_count
-                                    
-                                    c_coin_num = get_coin_day_number(trades, cascade_trade, today_str)
-                                    cascade_trade['coin_trade_num'] = c_coin_num
-                                    c_zflag = cascade_trade.get('release_entry')
-                                    c_msg_main = generate_entry_message(
-                                        'short', symbol, entry_level_cat_name(next_entry, cascade_trade['low'], next_cat_id), cascade_trade['growth'], next_neg_pct,
-                                        low_24h, high_24h, next_entry, next_tp, next_stop, vol_str, current_date_str,
-                                        coin_num=c_coin_num, daily_count=global_entry_count, release_flag=c_zflag
-                                    )
-                                    c_msg_cat = generate_entry_message(
-                                        'short', symbol, entry_level_cat_name(next_entry, cascade_trade['low'], next_cat_id), cascade_trade['growth'], next_neg_pct,
-                                        low_24h, high_24h, next_entry, next_tp, next_stop, vol_str, current_date_str,
-                                        coin_num=c_coin_num, daily_count=global_entry_count, release_flag=c_zflag
-                                    )
-                                    
-                                    send_telegram_message(SELL_BOT_TOKEN, [PERSONAL_ID, next_cat_info['entry_channel']], c_msg_main)
-                                    send_telegram_message(SELL_BOT_TOKEN, [next_cat_info['report_channel']], c_msg_cat)
+                                pending_cascades[symbol.upper()] = {
+                                    'symbol': symbol,
+                                    'category_id': next_cat_id,
+                                    'start_cat': _chain_cat,
+                                    'step': _chain_n + 1,
+                                    'growth': trade.get('growth', growth),
+                                    'low': trade.get('low', low_24h),
+                                    'high': trade.get('high', high_24h),
+                                    'entry': next_entry,
+                                    'tp': next_tp,
+                                    'stop': next_stop,
+                                    'neg_pct': next_neg_pct,
+                                    'leverage': c_leverage,
+                                    'release_entry': trade.get('release_entry') or '',
+                                    'tp_close_ts': int(current_ts),
+                                    'expires_ts': int(current_ts) + CASCADE_TIMEOUT_SECONDS,
+                                }
 
             # آخرین زمانی که این معاملهٔ باز چک شد (برای تشخیص ترتیب tp/stop بعد از خوابِ ربات)
             if trade.get('status') == 'OPEN':
@@ -2376,6 +2445,105 @@ def process_markets(app_data):
 
         if is_paused:
             continue
+
+        # ---------- بررسی پشتبند در انتظار (فیلتر تایم ۱۲ ساعته) ----------
+        p_key = symbol.upper()
+        if p_key in pending_cascades:
+            p_item = pending_cascades[p_key]
+            p_exp = float(p_item.get('expires_ts') or 0)
+            if current_ts > p_exp:
+                # بیش از ۱۲ ساعت گذشته و تی‌پی بعدی فعال نشده → دیگر وارد این معامله نمی‌شود
+                pending_cascades.pop(p_key, None)
+            else:
+                has_open_now = any(
+                    t.get('symbol', '').upper() == p_key and t.get('status') == 'OPEN'
+                    for t in trades
+                )
+                if not has_open_now and p_key not in delist_symbols:
+                    p_entry = float(p_item['entry'])
+                    p_tp = float(p_item['tp'])
+                    p_stop = float(p_item['stop'])
+                    p_tp_close_utc = float(p_item.get('tp_close_ts') or 0) - 12600
+                    p_reached = (current_close >= p_entry) or price_returned_to_level(df, p_tp_close_utc, p_entry)
+                    if p_reached and (p_tp < current_close < p_stop):
+                        p_cat_id = p_item['category_id']
+                        p_cat_info = CATEGORIES.get(p_cat_id, CATEGORIES['30_40'])
+                        p_lev = p_item.get('leverage') or p_cat_info.get('leverage', 6)
+
+                        if CRITICAL_CLOSE_ENABLED and count_open_trades(trades) >= CRITICAL_OPEN_LIMIT:
+                            handle_critical_open_trades(trades, market_overview, current_ts)
+
+                        p_cap_ok = True
+                        p_cap_size = None
+                        if CAPITAL_MANAGEMENT_ENABLED:
+                            p_cap_ok, _p_cap_reason, p_cap_size = capital_check(
+                                symbol, p_entry, trades, leverage=p_lev, app_data=app_data)
+
+                        if p_cap_ok:
+                            cascade_trade = {
+                                'symbol': symbol,
+                                'category_id': p_cat_id,
+                                'growth': p_item.get('growth', growth),
+                                'low': p_item.get('low', low_24h),
+                                'high': p_item.get('high', high_24h),
+                                'entry': p_entry,
+                                'tp': p_tp,
+                                'stop': p_stop,
+                                'neg_pct': p_item.get('neg_pct', drop_to_percent(p_cat_info['entry_drop'])),
+                                'status': 'OPEN',
+                                'open_time': today_str,
+                                'open_timestamp': int(current_ts),
+                                'open_date_str': current_date_str,
+                                'close_time': '',
+                                'close_price': 0.0,
+                                'pnl': 0.0,
+                                'leverage': p_lev,
+                                'leg': 'tp'
+                            }
+                            trades.append(cascade_trade)
+
+                            if CAPITAL_MANAGEMENT_ENABLED and p_cap_size:
+                                cascade_trade['cap_contracts'] = p_cap_size['contracts']
+                                cascade_trade['cap_margin'] = round(p_cap_size['margin_used'], 4)
+                                cascade_trade['cap_notional'] = round(p_cap_size['notional'], 4)
+
+                            c_tag = p_item.get('release_entry') or ''
+                            if c_tag:
+                                cascade_trade['release_entry'] = c_tag
+
+                            today_trades = [t for t in trades if (t.get('open_time') or '').replace(' ', '/') == today_str.replace(' ', '/')]
+                            existing_global = [int(t['global_entry_num']) for t in today_trades if t.get('global_entry_num') is not None]
+                            global_entry_count = (max(existing_global) + 1) if existing_global else len(today_trades)
+
+                            existing_cat = [int(t['cat_entry_num']) for t in today_trades if t.get('category_id') == p_cat_id and t.get('cat_entry_num') is not None]
+                            cat_entry_count = (max(existing_cat) + 1) if existing_cat else 1
+
+                            cascade_trade['cat_entry_num'] = cat_entry_count
+                            cascade_trade['global_entry_num'] = global_entry_count
+
+                            c_coin_num = get_coin_day_number(trades, cascade_trade, today_str)
+                            cascade_trade['coin_trade_num'] = c_coin_num
+                            c_zflag = cascade_trade.get('release_entry')
+                            c_msg_main = generate_entry_message(
+                                'short', symbol, entry_level_cat_name(p_entry, cascade_trade['low'], p_cat_id),
+                                cascade_trade['growth'], cascade_trade['neg_pct'],
+                                low_24h, high_24h, p_entry, p_tp, p_stop, vol_str, current_date_str,
+                                coin_num=c_coin_num, daily_count=global_entry_count, release_flag=c_zflag
+                            )
+                            c_msg_cat = generate_entry_message(
+                                'short', symbol, entry_level_cat_name(p_entry, cascade_trade['low'], p_cat_id),
+                                cascade_trade['growth'], cascade_trade['neg_pct'],
+                                low_24h, high_24h, p_entry, p_tp, p_stop, vol_str, current_date_str,
+                                coin_num=c_coin_num, daily_count=global_entry_count, release_flag=c_zflag
+                            )
+
+                            send_telegram_message(SELL_BOT_TOKEN, [PERSONAL_ID, p_cat_info['entry_channel']], c_msg_main)
+                            send_telegram_message(SELL_BOT_TOKEN, [p_cat_info['report_channel']], c_msg_cat)
+                            pending_cascades.pop(p_key, None)
+                            continue
+                # تا زمانی که پشتبند در مهلت ۱۲ ساعته منتظر فعال شدن است، ورود عادی جدید باز نمی‌شود
+                if p_key in pending_cascades:
+                    continue
 
         # تفکیک حرکت از پایین به بالا (معاملات عادی) از ریزش فاندامنتالی (دسته w)
         # ارزهایی که قبلاً در ۲۴ ساعت اخیر به عنوان ارز رشد کرده (۳۰٪ تا ۱۰۰٪ به بالا) معامله شده‌اند، وارد w نمی‌شوند
@@ -2426,7 +2594,7 @@ def process_markets(app_data):
         for cat_id in active_cats:
             cascade_src = None
             # در مدت قفلِ بعد از استاپِ ورود اول، فقط دستهٔ ۱۰۰+ اجازهٔ ورود دارد
-            if only_100plus and cat_id != '100_plus':
+            if only_100plus and not is_plus_100_cat(cat_id):
                 continue
             # ۲. فقط اگر همین دسته در همین لحظه معامله‌ی باز داشته باشد، دوباره باز نمی‌شود.
             #    کول‌داون استاپ (کل ارز، ۲۴ ساعت) در بالای همین حلقه اعمال می‌شود.
@@ -2478,33 +2646,36 @@ def process_markets(app_data):
                 should_enter = (current_close >= entry_price)
             else:
                 # در دسته z (یا w z) زیر ۱۰۰٪ بعد از استاپ، نقطه ورود منفی ۲۰ درصد است
-                entry_drop = 0.20 if ('z' in rel_tags and cat_id != '100_plus') else cat_info['entry_drop']
+                entry_drop = 0.20 if ('z' in rel_tags and not is_plus_100_cat(cat_id)) else cat_info['entry_drop']
                 if trade_type == 'short':
-                    cat_order = ["100_plus", "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+                    cat_order = CAT_ORDER
 
                     active_growth = eff_growth if ('y' in rel_tags) else growth
                     if active_growth >= 100:
+                        target_100_cat = get_100plus_cat(active_growth)
                         drop_price_25 = round_price(high_24h * (1 - 0.25))
                         drop_growth = ((drop_price_25 - low_24h) / low_24h) * 100 if low_24h > 0 else 0
-                        drop_cat = "100_plus" if drop_growth >= 100 else get_category_for_growth(drop_growth)
+                        drop_cat = get_100plus_cat(drop_growth) if drop_growth >= 100 else get_category_for_growth(drop_growth)
                         drop_cat_idx = cat_order.index(drop_cat)
                         current_cat_idx = cat_order.index(cat_id) if cat_id in cat_order else 999
 
-                        if cat_id == "100_plus":
-                            # ورود اولیه مثبت ۱۰۰ به بالا: منفی ۲۵ درصد سقف، تی‌پی منفی ۲۵ درصد ورود، استاپ مثبت ۲۵ درصد ورود
+                        if is_plus_100_cat(cat_id):
+                            # فقط دسته دقیق متناظر با میزان رشد بالای ۱۰۰٪ (100_200, 200_300, 300_400, 400_plus)
+                            if cat_id != target_100_cat:
+                                continue
+                            # ورود اولیه مثبت ۱۰۰ به بالا: منفی ۲۵ درصد سقف، تی‌پی منفی ۲۵ درصد ورود، استاپ مثبت ۲۲.۵ درصد ورود
                             entry_price = drop_price_25
                             tp_price = round_price(entry_price * (1 - 0.25))
                             stop_price = round_price(entry_price * (1 + 0.225))
                             neg_pct = 25
                             should_enter = (current_close <= entry_price and current_close > tp_price)
 
-                            # اگر قبلاً در همین دسته tp خورده، ورود مجدد فقط وقتی مجاز است که
-                            # قیمت بعد از آن tp دوباره به همین نقطه ورود برگشته باشد (مشروط به نرسیدن به سقف tp دسته)
+                            # اگر قبلاً در دسته‌های بالای ۱۰۰٪ tp خورده، ورود مجدد فقط در مهلت ۱۲ ساعته و مشروط به نرسیدن به سقف tp
                             if should_enter:
                                 prev_tps = [
                                     t for t in trades
                                     if t.get('symbol', '').upper() == symbol.upper()
-                                    and t.get('category_id') == '100_plus'
+                                    and is_plus_100_cat(t.get('category_id'))
                                     and str(t.get('status', '')).lower() == 'tp'
                                     and (
                                         t.get('open_time') == today_str or t.get('close_time') == today_str or
@@ -2512,15 +2683,18 @@ def process_markets(app_data):
                                     )
                                     and (not release_tag or t.get('release_entry') == release_tag)
                                 ]
-                                tp_cap_100 = 1 if ('x' in rel_tags) else CATEGORY_TP_CAP.get('100_plus', 2)
+                                tp_cap_100 = get_chain_tp_cap(cat_id, release_tag)
                                 if len(prev_tps) >= tp_cap_100:
                                     should_enter = False
                                 elif prev_tps:
                                     last_tp = max(prev_tps, key=lambda t: float(t.get('close_timestamp') or 0))
                                     tp_ts = float(last_tp.get('close_timestamp') or 0)
-                                    tp_ts_utc = (tp_ts - 12600) if tp_ts > 0 else 0
-                                    if not price_returned_to_level(df, tp_ts_utc, entry_price):
+                                    if tp_ts > 0 and (current_ts - tp_ts) > CASCADE_TIMEOUT_SECONDS:
                                         should_enter = False
+                                    else:
+                                        tp_ts_utc = (tp_ts - 12600) if tp_ts > 0 else 0
+                                        if not price_returned_to_level(df, tp_ts_utc, entry_price):
+                                            should_enter = False
                         else:
                             # دسته‌های زیر ۱۰۰ درصد برای ارز با رشد بالای ۱۰۰:
                             # اگر ارز بعد از استاپ در بازهٔ قفل/z باشد → همهٔ دسته‌ها با شرایط ۱۰۰+
@@ -2542,7 +2716,7 @@ def process_markets(app_data):
                             # بررسی معاملات قبلی آبشاری زیر ۱۰۰ درصد برای این ارز در چرخه اخیر (امروز یا ۲۴ ساعت گذشته)
                             prev_sub_trades = [
                                 t for t in trades 
-                                if t.get('symbol', '').upper() == symbol.upper() and t.get('category_id') in cat_order and t.get('category_id') != '100_plus' and (
+                                if t.get('symbol', '').upper() == symbol.upper() and t.get('category_id') in cat_order and not is_plus_100_cat(t.get('category_id')) and (
                                     t.get('open_time') == today_str or t.get('close_time') == today_str or
                                     (current_ts - float(t.get('open_timestamp') or 0)) < (24 * 3600)
                                 )
@@ -2581,23 +2755,28 @@ def process_markets(app_data):
                                     # سقف tp زنجیره بر اساس دستهٔ شروع
                                     if chain_cap_reached(trades, symbol, last_sub):
                                         continue
+                                    _last_tp_ts = float(last_sub.get('close_timestamp') or last_sub.get('open_timestamp') or 0)
+                                    if _last_tp_ts > 0 and (current_ts - _last_tp_ts) > CASCADE_TIMEOUT_SECONDS:
+                                        continue
                                     cascade_src = last_sub
                                     last_cat = last_sub.get('category_id')
-                                    if last_cat == '100_plus':
+                                    if is_plus_100_cat(last_cat):
                                         if cat_id != get_category_for_growth(growth):
                                             continue
                                     else:
                                         last_cat_idx = cat_order.index(last_cat)
-                                        if current_cat_idx != last_cat_idx + 1:
+                                        expected_idx = min(last_cat_idx + 1, len(cat_order) - 1)
+                                        if current_cat_idx != expected_idx:
                                             continue
-                                    # ورود پشتبند: ۵٪ بالاتر از tp معامله قبلی
+                                    # ورود پشتبند: آخرین تی‌پی ۱۰٪ و سایر پله‌ها ۵٪ بالاتر از tp قبلی
                                     _cn2, _start_cat = get_chain_info(trades, symbol, last_sub)
-                                    _bump2 = cascade_bump(_start_cat, _cn2 + 1)
+                                    _bump2 = cascade_bump(_start_cat, _cn2 + 1, last_sub.get('release_entry'))
                                     entry_price = round_price(float(last_sub['tp']) * _bump2)
                                     tp_price = round_price(entry_price * (1 - sub_tp_drop))
                                     stop_price = round_price(entry_price * (1 + sub_stop_rise))
                                     neg_pct = drop_to_percent(sub_entry_drop)
-                                    should_enter = (current_close <= entry_price and current_close > tp_price)
+                                    _reached2 = (current_close >= entry_price) or price_returned_to_level(df, _last_tp_ts - 12600, entry_price)
+                                    should_enter = (_reached2 and tp_price < current_close < stop_price)
                                 else:
                                     continue
                     else:
@@ -2645,25 +2824,28 @@ def process_markets(app_data):
                                 # سقف tp زنجیره بر اساس دستهٔ شروع
                                 if chain_cap_reached(trades, symbol, last_sub):
                                     continue
+                                _last_tp_ts = float(last_sub.get('close_timestamp') or last_sub.get('open_timestamp') or 0)
+                                if _last_tp_ts > 0 and (current_ts - _last_tp_ts) > CASCADE_TIMEOUT_SECONDS:
+                                    continue
                                 cascade_src = last_sub
                                 last_cat = last_sub.get('category_id')
-                                if last_cat == '100_plus':
-                                    # زنجیرهٔ ارز +۱۰۰٪: دسته جدید = دسته‌ای که رشد الان در آن است
-                                    # و نقطه ورود = tp همان معامله ۱۰۰+ (tp ۱۵٪ و stop ۱۴٪ و اهرم ۷)
+                                if is_plus_100_cat(last_cat):
                                     if cat_id != get_category_for_growth(growth):
                                         continue
                                 else:
                                     last_cat_idx = cat_order.index(last_cat)
-                                    if current_cat_idx != last_cat_idx + 1:
+                                    expected_idx = min(last_cat_idx + 1, len(cat_order) - 1)
+                                    if current_cat_idx != expected_idx:
                                         continue
-                                # ورود پشتبند: ۵٪ بالاتر از tp معامله قبلی
+                                # ورود پشتبند: آخرین تی‌پی ۱۰٪ و سایر پله‌ها ۵٪ بالاتر از tp قبلی
                                 _cn2, _start_cat = get_chain_info(trades, symbol, last_sub)
-                                _bump2 = cascade_bump(_start_cat, _cn2 + 1)
+                                _bump2 = cascade_bump(_start_cat, _cn2 + 1, last_sub.get('release_entry'))
                                 entry_price = round_price(float(last_sub['tp']) * _bump2)
                                 tp_price = round_price(entry_price * (1 - cat_info['tp_drop']))
                                 stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
                                 neg_pct = drop_to_percent(cat_info['entry_drop'])
-                                should_enter = (current_close <= entry_price and current_close > tp_price)
+                                _reached2 = (current_close >= entry_price) or price_returned_to_level(df, _last_tp_ts - 12600, entry_price)
+                                should_enter = (_reached2 and tp_price < current_close < stop_price)
                             else:
                                 continue
                 else: # long
@@ -2693,7 +2875,7 @@ def process_markets(app_data):
                 if CRITICAL_CLOSE_ENABLED and count_open_trades(trades) >= CRITICAL_OPEN_LIMIT:
                     handle_critical_open_trades(trades, market_overview, current_ts)
 
-                entry_leverage = (cat_info.get('leverage', 6) if ('w' in rel_tags) else (4 if ('y' in rel_tags or cat_id == '100_plus') else cat_info.get('leverage', 6)))
+                entry_leverage = (cat_info.get('leverage', 6) if ('w' in rel_tags) else (4 if ('y' in rel_tags or is_plus_100_cat(cat_id)) else cat_info.get('leverage', 6)))
 
                 # ---------- مدیریت سرمایه و بررسی حداقل سفارش (فعلاً غیرفعال) ----------
                 cap_size = None
