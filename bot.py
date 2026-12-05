@@ -605,12 +605,7 @@ def format_growth_or_drop_line(cat_name, growth, low, high, release_flag=False, 
             if exit_price is not None and float(exit_price) > 0 and hi > 0:
                 total_drop = ((hi - float(exit_price)) / hi) * 100.0
                 d_sign = "-" if total_drop >= 0 else "+"
-                e_str = ""
-                if entry is not None and float(entry) > 0:
-                    e_drop = ((float(entry) - float(exit_price)) / float(entry)) * 100.0
-                    e_sign = "-" if e_drop >= 0 else "+"
-                    e_str = f" | ورود تا خروج: {e_sign}{abs(e_drop):.2f} %"
-                return f"دسته بندی ریزش: {cat_name} میزان ریزش: {d_sign}{abs(total_drop):.2f} %{e_str}"
+                return f"دسته بندی ریزش: {cat_name} میزان ریزش: {d_sign}{abs(total_drop):.2f} %"
             if tp is not None and float(tp) > 0 and hi > 0:
                 drop_pct = ((hi - float(tp)) / hi) * 100.0
             else:
@@ -1693,7 +1688,7 @@ def check_delist_announcements(app_data, trades, current_ts):
 CAPITAL_MANAGEMENT_ENABLED = False
 
 # قانون معاملات بحرانی: با رسیدن معاملات باز به ۴۸، ۳ معامله قدیمی پرسود بسته می‌شود
-CRITICAL_CLOSE_ENABLED = True
+CRITICAL_CLOSE_ENABLED = False
 CRITICAL_OPEN_LIMIT = 48
 CRITICAL_CLOSE_COUNT = 3
 
