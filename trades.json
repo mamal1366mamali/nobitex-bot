@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796918140
+            "last_seen_ts": 1796918454
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796918140
+            "last_seen_ts": 1796918454
         },
         {
             "symbol": "POWER_USDT",
@@ -126,7 +126,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796918140
+            "last_seen_ts": 1796918454
         },
         {
             "symbol": "EDEN_USDT",
