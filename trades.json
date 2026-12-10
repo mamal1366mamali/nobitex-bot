@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796907658
+            "last_seen_ts": 1796907941
         },
         {
             "symbol": "SKYAI_USDT",
@@ -74,7 +74,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796907658
+            "last_seen_ts": 1796907941
         },
         {
             "symbol": "NOM_USDT",
@@ -98,7 +98,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796907658
+            "last_seen_ts": 1796907941
         },
         {
             "symbol": "POWER_USDT",
@@ -122,7 +122,30 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796907658
+            "last_seen_ts": 1796907941
+        },
+        {
+            "symbol": "EDEN_USDT",
+            "category_id": "50_60",
+            "growth": 59.78835978835979,
+            "low": 0.09828,
+            "high": 0.15704,
+            "leg": null,
+            "entry": 0.1335,
+            "tp": 0.1108,
+            "stop": 0.1529,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/19",
+            "open_timestamp": 1796907941,
+            "open_date_str": "1405 09 19 ساعت 13 : 05 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 1,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -145,10 +168,10 @@
         }
     },
     "market_state": {
-        "up": 490,
-        "down": 301,
-        "ts": 1796891746.900529,
+        "up": 453,
+        "down": 332,
+        "ts": 1796895347.492499,
         "total": 792,
-        "counted": 791
+        "counted": 785
     }
 }
