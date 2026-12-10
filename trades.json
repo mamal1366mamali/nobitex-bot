@@ -22,7 +22,8 @@
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 1,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1796895059
         },
         {
             "symbol": "WET_USDT",
@@ -45,7 +46,8 @@
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 2,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1796895059
         }
     ],
     "pending_cascades": {},
