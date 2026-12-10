@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796922052
+            "last_seen_ts": 1796922342
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796922052
+            "last_seen_ts": 1796922342
         },
         {
             "symbol": "POWER_USDT",
@@ -180,7 +180,8 @@
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 7,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1796922342
         }
     ],
     "pending_cascades": {
