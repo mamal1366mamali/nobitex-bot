@@ -23,7 +23,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796896854
+            "last_seen_ts": 1796897136
         },
         {
             "symbol": "WET_USDT",
@@ -47,7 +47,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796896854
+            "last_seen_ts": 1796897136
         }
     ],
     "pending_cascades": {},
