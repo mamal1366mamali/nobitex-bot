@@ -23,7 +23,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796898048
+            "last_seen_ts": 1796898335
         },
         {
             "symbol": "WET_USDT",
@@ -47,14 +47,37 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796898048
+            "last_seen_ts": 1796898335
+        },
+        {
+            "symbol": "SKYAI_USDT",
+            "category_id": "40_50",
+            "growth": 46.527777777777786,
+            "low": 0.03312,
+            "high": 0.04853,
+            "leg": null,
+            "entry": 0.04125,
+            "tp": 0.03424,
+            "stop": 0.04723,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/19",
+            "open_timestamp": 1796898335,
+            "open_date_str": "1405 09 19 ساعت 10 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 1,
+            "global_entry_num": 3,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 569,
-        "down": 219,
-        "ts": 1796882153.6874669,
+        "up": 574,
+        "down": 214,
+        "ts": 1796885739.8149104,
         "total": 792,
         "counted": 788
     }
