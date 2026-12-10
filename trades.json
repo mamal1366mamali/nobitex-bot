@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796904052
+            "last_seen_ts": 1796904340
         },
         {
             "symbol": "SKYAI_USDT",
@@ -74,7 +74,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796904052
+            "last_seen_ts": 1796904340
         },
         {
             "symbol": "NOM_USDT",
@@ -98,7 +98,30 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796904052
+            "last_seen_ts": 1796904340
+        },
+        {
+            "symbol": "POWER_USDT",
+            "category_id": "40_50",
+            "growth": 49.2264017033357,
+            "low": 0.07045,
+            "high": 0.10513,
+            "leg": null,
+            "entry": 0.08936,
+            "tp": 0.07417,
+            "stop": 0.1023,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/19",
+            "open_timestamp": 1796904340,
+            "open_date_str": "1405 09 19 ساعت 12 : 05 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 2,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -121,9 +144,9 @@
         }
     },
     "market_state": {
-        "up": 535,
-        "down": 256,
-        "ts": 1796891155.7659194,
+        "up": 490,
+        "down": 301,
+        "ts": 1796891746.900529,
         "total": 792,
         "counted": 791
     }
