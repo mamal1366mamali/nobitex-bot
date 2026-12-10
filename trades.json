@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796920542
+            "last_seen_ts": 1796920847
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796920542
+            "last_seen_ts": 1796920847
         },
         {
             "symbol": "POWER_USDT",
@@ -115,18 +115,21 @@
             "tp": 0.07417,
             "stop": 0.1023,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/19",
             "open_timestamp": 1796904340,
             "open_date_str": "1405 09 19 ساعت 12 : 05 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/19",
+            "close_price": 0.07417,
+            "pnl": 101.99,
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796920542
+            "last_seen_ts": 1796920542,
+            "close_timestamp": 1796920847,
+            "close_date_str": "1405 09 19 ساعت 16 : 40 دقیقه",
+            "duration_str": "4 ساعت و 35 دقیقه"
         },
         {
             "symbol": "EDEN_USDT",
@@ -174,13 +177,30 @@
             "release_entry": "",
             "tp_close_ts": 1796899842,
             "expires_ts": 1796943042
+        },
+        "POWER_USDT": {
+            "symbol": "POWER_USDT",
+            "category_id": "30_40",
+            "start_cat": "40_50",
+            "step": 2,
+            "growth": 49.2264017033357,
+            "low": 0.07045,
+            "high": 0.10513,
+            "entry": 0.08159,
+            "tp": 0.06772,
+            "stop": 0.09342,
+            "neg_pct": 15,
+            "leverage": 6,
+            "release_entry": "",
+            "tp_close_ts": 1796920847,
+            "expires_ts": 1796964047
         }
     },
     "market_state": {
-        "up": 508,
-        "down": 282,
-        "ts": 1796905255.6184897,
+        "up": 412,
+        "down": 375,
+        "ts": 1796908254.352323,
         "total": 791,
-        "counted": 790
+        "counted": 787
     }
 }
