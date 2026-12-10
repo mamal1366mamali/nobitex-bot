@@ -250,7 +250,29 @@ def remove_bad_open_trades(trades):
         out.append(t)
     return out
 
+TRADES_RETENTION_DAYS = 60
+
+def prune_old_trades(trades, retention_days=TRADES_RETENTION_DAYS):
+    """حذف خودکار معاملات بسته‌شده قدیمی‌تر از retention_days روز (معاملات باز هرگز حذف نمی‌شوند)."""
+    if not trades or not retention_days or retention_days <= 0:
+        return trades
+    cutoff_ts = iran_time.timestamp() - (retention_days * 86400)
+    kept = []
+    for t in trades:
+        if t.get('status') == 'OPEN':
+            kept.append(t)
+            continue
+        try:
+            ref_ts = float(t.get('close_timestamp') or t.get('open_timestamp') or 0)
+        except Exception:
+            ref_ts = 0.0
+        if ref_ts <= 0 or ref_ts >= cutoff_ts:
+            kept.append(t)
+    return kept
+
 def save_data(data):
+    if isinstance(data, dict) and isinstance(data.get('trades'), list):
+        data['trades'] = prune_old_trades(data['trades'])
     with open(TRADES_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
@@ -1689,6 +1711,7 @@ CAPITAL_MANAGEMENT_ENABLED = False
 
 # قانون معاملات بحرانی: با رسیدن معاملات باز به ۴۸، ۳ معامله قدیمی پرسود بسته می‌شود
 CRITICAL_CLOSE_ENABLED = False
+W_CATEGORY_ENABLED = False
 CRITICAL_OPEN_LIMIT = 48
 CRITICAL_CLOSE_COUNT = 3
 
@@ -2419,7 +2442,9 @@ def process_markets(app_data):
                             # دسته‌های ۱۰۰٪ به بالا در همان دسته خود ادامه می‌دهند و خروجی‌ها در کانال +۱۰۰٪ می‌آید
                             next_cat_id = cat_id
                         elif 'w' in t_tags:
-                            if cat_id == '30_40':
+                            if not W_CATEGORY_ENABLED:
+                                next_cat_id = None
+                            elif cat_id == '30_40':
                                 next_cat_id = '40_50'
                             elif cat_id == '40_50':
                                 next_cat_id = '50_60'
@@ -2507,6 +2532,9 @@ def process_markets(app_data):
                     p_tp_close_utc = float(p_item.get('tp_close_ts') or 0) - 12600
                     p_tags = parse_release_tags(p_item.get('release_entry'))
                     if 'w' in p_tags:
+                        if not W_CATEGORY_ENABLED:
+                            pending_cascades.pop(p_key, None)
+                            continue
                         p_gap = abs(current_close - p_entry) / p_entry if p_entry > 0 else 999.0
                         p_reached = (p_entry > 0 and p_gap <= ENTRY_MATCH_TOL)
                     else:
@@ -2595,7 +2623,8 @@ def process_markets(app_data):
         # ارزهایی که قبلاً در ۲۴ ساعت اخیر به عنوان ارز رشد کرده (۳۰٪ تا ۱۰۰٪ به بالا) معامله شده‌اند، وارد w نمی‌شوند
         is_up_move = is_bottom_to_top_move(df)
         is_w_mode = (
-            (not is_up_move)
+            W_CATEGORY_ENABLED
+            and (not is_up_move)
             and (not has_normal_pumped_trade_24h(trades, symbol, current_ts))
             and is_w_sudden_drop(df, max_pre_range=10.0, min_drop=15.0)
         )
