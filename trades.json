@@ -1,5 +1,59 @@
 {
     "last_report_date": "",
-    "trades": [],
-    "pending_cascades": {}
+    "trades": [
+        {
+            "symbol": "ALLO_USDT",
+            "category_id": "70_80",
+            "growth": 79.14042237865874,
+            "low": 0.10796,
+            "high": 0.1934,
+            "leg": null,
+            "entry": 0.1644,
+            "tp": 0.1365,
+            "stop": 0.1882,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/19",
+            "open_timestamp": 1796894738,
+            "open_date_str": "1405 09 19 ساعت 09 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 1,
+            "global_entry_num": 1,
+            "coin_trade_num": 1
+        },
+        {
+            "symbol": "WET_USDT",
+            "category_id": "30_40",
+            "growth": 39.92887164565147,
+            "low": 0.03093,
+            "high": 0.04328,
+            "leg": null,
+            "entry": 0.03679,
+            "tp": 0.03054,
+            "stop": 0.04212,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/19",
+            "open_timestamp": 1796894738,
+            "open_date_str": "1405 09 19 ساعت 09 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 1,
+            "global_entry_num": 2,
+            "coin_trade_num": 1
+        }
+    ],
+    "pending_cascades": {},
+    "market_state": {
+        "up": 569,
+        "down": 219,
+        "ts": 1796882153.6874669,
+        "total": 792,
+        "counted": 788
+    }
 }
