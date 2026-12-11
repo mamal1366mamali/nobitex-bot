@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "POWER_USDT",
@@ -208,7 +208,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "EDEN_USDT",
@@ -399,7 +399,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "SHELL_USDT",
@@ -423,7 +423,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "FIGHT_USDT",
@@ -475,7 +475,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "TAG_USDT",
@@ -499,7 +499,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796993143
         },
         {
             "symbol": "POWER_USDT",
@@ -512,19 +512,23 @@
             "tp": 0.07958,
             "stop": 0.13,
             "neg_pct": 25,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/09/20",
             "open_timestamp": 1796992541,
             "open_date_str": "1405 09 20 ساعت 12 : 35 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/20",
+            "close_price": 0.13,
+            "pnl": -90.1,
             "leverage": 4,
             "release_entry": "y",
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992849
+            "last_seen_ts": 1796992849,
+            "close_timestamp": 1796993143,
+            "close_date_str": "1405 09 20 ساعت 12 : 45 دقیقه",
+            "stop_high": 0.14146,
+            "duration_str": "10 دقیقه"
         },
         {
             "symbol": "BABY_USDT",
@@ -547,14 +551,15 @@
             "leverage": 6,
             "cat_entry_num": 3,
             "global_entry_num": 10,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1796993143
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 156,
-        "down": 634,
-        "ts": 1796980250.6761868,
+        "up": 155,
+        "down": 635,
+        "ts": 1796980553.7834105,
         "total": 791,
         "counted": 790
     }
