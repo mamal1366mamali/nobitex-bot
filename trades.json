@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "POWER_USDT",
@@ -208,7 +208,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "EDEN_USDT",
@@ -399,7 +399,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "SHELL_USDT",
@@ -506,7 +506,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "POWER_USDT",
@@ -559,7 +559,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "BARD_USDT",
@@ -583,7 +583,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "SHELL_USDT",
@@ -607,7 +607,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 12,
             "coin_trade_num": 2,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "WOO_USDT",
@@ -649,18 +649,21 @@
             "tp": 0.7632,
             "stop": 1.0528,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/20",
             "open_timestamp": 1797002447,
             "open_date_str": "1405 09 20 ساعت 15 : 20 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/20",
+            "close_price": 0.7632,
+            "pnl": 101.99,
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 14,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015048,
+            "close_timestamp": 1797015343,
+            "close_date_str": "1405 09 20 ساعت 18 : 55 دقیقه",
+            "duration_str": "3 ساعت و 34 دقیقه"
         },
         {
             "symbol": "ZKC_USDT",
@@ -684,7 +687,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 15,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
         },
         {
             "symbol": "TRUST_USDT",
@@ -708,15 +711,38 @@
             "cat_entry_num": 2,
             "global_entry_num": 16,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797015048
+            "last_seen_ts": 1797015343
+        },
+        {
+            "symbol": "PHAROS_USDT",
+            "category_id": "70_80",
+            "growth": 80.81230152097609,
+            "low": 0.5983,
+            "high": 1.0818,
+            "entry": 0.7632,
+            "tp": 0.6335,
+            "stop": 0.8739,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/20",
+            "open_timestamp": 1797015343,
+            "open_date_str": "1405 09 20 ساعت 18 : 55 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "leg": "tp",
+            "cat_entry_num": 1,
+            "global_entry_num": 17,
+            "coin_trade_num": 2
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 211,
-        "down": 576,
-        "ts": 1797002147.9992263,
+        "up": 249,
+        "down": 540,
+        "ts": 1797002765.593994,
         "total": 790,
-        "counted": 787
+        "counted": 789
     }
 }
