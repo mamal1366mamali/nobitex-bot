@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         },
         {
             "symbol": "POWER_USDT",
@@ -208,7 +208,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         },
         {
             "symbol": "EDEN_USDT",
@@ -316,7 +316,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         },
         {
             "symbol": "EDEN_USDT",
@@ -396,7 +396,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         },
         {
             "symbol": "SHELL_USDT",
@@ -420,7 +420,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         },
         {
             "symbol": "FIGHT_USDT",
@@ -433,18 +433,22 @@
             "tp": 0.02802,
             "stop": 0.03866,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/09/20",
             "open_timestamp": 1796984450,
             "open_date_str": "1405 09 20 ساعت 10 : 20 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/20",
+            "close_price": 0.03866,
+            "pnl": -87.09,
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988335,
+            "close_timestamp": 1796988662,
+            "close_date_str": "1405 09 20 ساعت 11 : 31 دقیقه",
+            "stop_high": 0.039719,
+            "duration_str": "1 ساعت و 10 دقیقه"
         },
         {
             "symbol": "EVAA_USDT",
@@ -468,15 +472,15 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796988335
+            "last_seen_ts": 1796988662
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 116,
-        "down": 675,
-        "ts": 1796973655.156111,
+        "up": 106,
+        "down": 684,
+        "ts": 1796976067.882302,
         "total": 791,
-        "counted": 791
+        "counted": 790
     }
 }
