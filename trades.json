@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796979938
+            "last_seen_ts": 1796980241
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796979938
+            "last_seen_ts": 1796980241
         },
         {
             "symbol": "POWER_USDT",
@@ -208,7 +208,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796979938
+            "last_seen_ts": 1796980241
         },
         {
             "symbol": "EDEN_USDT",
@@ -316,7 +316,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796979938
+            "last_seen_ts": 1796980241
         },
         {
             "symbol": "EDEN_USDT",
@@ -357,18 +357,22 @@
             "tp": 0.01098,
             "stop": 0.01515,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/09/20",
             "open_timestamp": 1796978449,
             "open_date_str": "1405 09 20 ساعت 08 : 40 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/20",
+            "close_price": 0.01515,
+            "pnl": -87.07,
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796979938
+            "last_seen_ts": 1796979938,
+            "close_timestamp": 1796980241,
+            "close_date_str": "1405 09 20 ساعت 09 : 10 دقیقه",
+            "stop_high": 0.01556,
+            "duration_str": "29 دقیقه"
         },
         {
             "symbol": "UMA_USDT",
@@ -392,15 +396,38 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796979938
+            "last_seen_ts": 1796980241
+        },
+        {
+            "symbol": "SHELL_USDT",
+            "category_id": "60_70",
+            "growth": 66.85281212604708,
+            "low": 0.02507,
+            "high": 0.04183,
+            "leg": null,
+            "entry": 0.03556,
+            "tp": 0.02951,
+            "stop": 0.04072,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/20",
+            "open_timestamp": 1796980241,
+            "open_date_str": "1405 09 20 ساعت 09 : 10 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 2,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 105,
-        "down": 685,
-        "ts": 1796966449.654541,
+        "up": 111,
+        "down": 680,
+        "ts": 1796967648.1240544,
         "total": 791,
-        "counted": 790
+        "counted": 791
     }
 }
