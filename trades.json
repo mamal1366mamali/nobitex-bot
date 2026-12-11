@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "POWER_USDT",
@@ -208,7 +208,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "EDEN_USDT",
@@ -399,7 +399,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "SHELL_USDT",
@@ -423,7 +423,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "FIGHT_USDT",
@@ -475,7 +475,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "TAG_USDT",
@@ -499,7 +499,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
         },
         {
             "symbol": "POWER_USDT",
@@ -552,15 +552,38 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796993143
+            "last_seen_ts": 1796993445
+        },
+        {
+            "symbol": "BARD_USDT",
+            "category_id": "50_60",
+            "growth": 54.316939890710394,
+            "low": 0.0549,
+            "high": 0.08472,
+            "leg": null,
+            "entry": 0.07201,
+            "tp": 0.05977,
+            "stop": 0.08245,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/20",
+            "open_timestamp": 1796993445,
+            "open_date_str": "1405 09 20 ساعت 12 : 50 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 4,
+            "global_entry_num": 11,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 155,
-        "down": 635,
-        "ts": 1796980553.7834105,
+        "up": 158,
+        "down": 631,
+        "ts": 1796980863.3066123,
         "total": 791,
-        "counted": 790
+        "counted": 789
     }
 }
