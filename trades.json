@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796967650
+            "last_seen_ts": 1796967940
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796967650
+            "last_seen_ts": 1796967940
         },
         {
             "symbol": "POWER_USDT",
@@ -181,7 +181,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796967650
+            "last_seen_ts": 1796967940
         },
         {
             "symbol": "SAPIEN_USDT",
@@ -205,7 +205,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796967650
+            "last_seen_ts": 1796967940
         },
         {
             "symbol": "EDEN_USDT",
@@ -218,19 +218,22 @@
             "tp": 0.1044,
             "stop": 0.144,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/19",
             "open_timestamp": 1796925939,
             "open_date_str": "1405 09 19 ساعت 18 : 05 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/20",
+            "close_price": 0.1044,
+            "pnl": 102.07,
             "leverage": 6,
             "release_entry": "z",
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796967650
+            "last_seen_ts": 1796967650,
+            "close_timestamp": 1796967940,
+            "close_date_str": "1405 09 20 ساعت 05 : 45 دقیقه",
+            "duration_str": "11 ساعت و 40 دقیقه"
         },
         {
             "symbol": "SYN_USDT",
@@ -310,15 +313,33 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796967650
+            "last_seen_ts": 1796967940
         }
     ],
-    "pending_cascades": {},
+    "pending_cascades": {
+        "EDEN_USDT": {
+            "symbol": "EDEN_USDT",
+            "category_id": "40_50",
+            "start_cat": "50_60",
+            "step": 2,
+            "growth": 59.98168498168498,
+            "low": 0.09828,
+            "high": 0.15723,
+            "entry": 0.1148,
+            "tp": 0.09528,
+            "stop": 0.1314,
+            "neg_pct": 15,
+            "leverage": 6,
+            "release_entry": "z",
+            "tp_close_ts": 1796967940,
+            "expires_ts": 1797011140
+        }
+    },
     "market_state": {
-        "up": 171,
-        "down": 614,
-        "ts": 1796953854.012848,
+        "up": 162,
+        "down": 626,
+        "ts": 1796955346.9724016,
         "total": 791,
-        "counted": 785
+        "counted": 788
     }
 }
