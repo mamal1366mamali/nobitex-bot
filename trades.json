@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796969749
+            "last_seen_ts": 1796970042
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796969749
+            "last_seen_ts": 1796970042
         },
         {
             "symbol": "POWER_USDT",
@@ -181,7 +181,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796969749
+            "last_seen_ts": 1796970042
         },
         {
             "symbol": "SAPIEN_USDT",
@@ -205,7 +205,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796969749
+            "last_seen_ts": 1796970042
         },
         {
             "symbol": "EDEN_USDT",
@@ -313,15 +313,11 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796969749
-        }
-    ],
-    "pending_cascades": {
-        "EDEN_USDT": {
+            "last_seen_ts": 1796970042
+        },
+        {
             "symbol": "EDEN_USDT",
             "category_id": "40_50",
-            "start_cat": "50_60",
-            "step": 2,
             "growth": 59.98168498168498,
             "low": 0.09828,
             "high": 0.15723,
@@ -329,17 +325,27 @@
             "tp": 0.09528,
             "stop": 0.1314,
             "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/20",
+            "open_timestamp": 1796970042,
+            "open_date_str": "1405 09 20 ساعت 06 : 20 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
             "leverage": 6,
+            "leg": "tp",
             "release_entry": "z",
-            "tp_close_ts": 1796967940,
-            "expires_ts": 1797011140
+            "cat_entry_num": 1,
+            "global_entry_num": 2,
+            "coin_trade_num": 2
         }
-    },
+    ],
+    "pending_cascades": {},
     "market_state": {
-        "up": 162,
-        "down": 626,
-        "ts": 1796955346.9724016,
+        "up": 132,
+        "down": 659,
+        "ts": 1796957450.0876305,
         "total": 791,
-        "counted": 788
+        "counted": 791
     }
 }
