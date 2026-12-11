@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796973942
+            "last_seen_ts": 1796974264
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796973942
+            "last_seen_ts": 1796974264
         },
         {
             "symbol": "POWER_USDT",
@@ -181,7 +181,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796973942
+            "last_seen_ts": 1796974264
         },
         {
             "symbol": "SAPIEN_USDT",
@@ -205,7 +205,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796973942
+            "last_seen_ts": 1796974264
         },
         {
             "symbol": "EDEN_USDT",
@@ -313,7 +313,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796973942
+            "last_seen_ts": 1796974264
         },
         {
             "symbol": "EDEN_USDT",
@@ -325,28 +325,31 @@
             "tp": 0.09528,
             "stop": 0.1314,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/20",
             "open_timestamp": 1796970042,
             "open_date_str": "1405 09 20 ساعت 06 : 20 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/20",
+            "close_price": 0.09528,
+            "pnl": 102.02,
             "leverage": 6,
             "leg": "tp",
             "release_entry": "z",
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796973942
+            "last_seen_ts": 1796973942,
+            "close_timestamp": 1796974264,
+            "close_date_str": "1405 09 20 ساعت 07 : 31 دقیقه",
+            "duration_str": "1 ساعت و 10 دقیقه"
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 132,
-        "down": 659,
-        "ts": 1796957450.0876305,
+        "up": 117,
+        "down": 672,
+        "ts": 1796961671.3728533,
         "total": 791,
-        "counted": 791
+        "counted": 789
     }
 }
