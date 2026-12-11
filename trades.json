@@ -50,7 +50,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "SKYAI_USDT",
@@ -102,7 +102,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "POWER_USDT",
@@ -208,7 +208,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "EDEN_USDT",
@@ -316,7 +316,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "EDEN_USDT",
@@ -396,7 +396,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "SHELL_USDT",
@@ -420,7 +420,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "FIGHT_USDT",
@@ -472,7 +472,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1796992265
+            "last_seen_ts": 1796992541
         },
         {
             "symbol": "TAG_USDT",
@@ -495,14 +495,39 @@
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 8,
+            "coin_trade_num": 1,
+            "last_seen_ts": 1796992541
+        },
+        {
+            "symbol": "POWER_USDT",
+            "category_id": "100_200",
+            "growth": 176.8297455968689,
+            "low": 0.0511,
+            "high": 0.14146,
+            "leg": null,
+            "entry": 0.1061,
+            "tp": 0.07958,
+            "stop": 0.13,
+            "neg_pct": 25,
+            "status": "OPEN",
+            "open_time": "1405/09/20",
+            "open_timestamp": 1796992541,
+            "open_date_str": "1405 09 20 ساعت 12 : 35 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "release_entry": "y",
+            "cat_entry_num": 2,
+            "global_entry_num": 9,
             "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 140,
-        "down": 650,
-        "ts": 1796979670.0187583,
+        "up": 146,
+        "down": 644,
+        "ts": 1796979948.77847,
         "total": 791,
         "counted": 790
     }
