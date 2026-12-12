@@ -47,71 +47,72 @@ CATEGORIES = {
         "name_fa": "+30 الی 40 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1003733086854",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4,
+        "enabled": False
     },
     "40_50": {
         "name_fa": "+40 الی 50 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1003945753248",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4
     },
     "50_60": {
         "name_fa": "+50 الی 60 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1003781040656",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4
     },
     "60_70": {
         "name_fa": "+60 الی 70 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1004379515603",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4
     },
     "70_80": {
         "name_fa": "+70 الی 80 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1003820960180",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4
     },
     "80_90": {
         "name_fa": "+80 الی 90 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1004310315552",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4
     },
     "90_100": {
         "name_fa": "+90 الی 100 %",
         "entry_channel": "-1004290922830",
         "report_channel": "-1004452909288",
-        "entry_drop": 0.15,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
+        "entry_drop": 0.20,
+        "tp_drop": 0.255,
+        "stop_rise": 0.20,
         "trade_type": "short",
-        "leverage": 6
+        "leverage": 4
     },
     "100_200": {
         "name_fa": "+100 الی 200 %",
@@ -239,6 +240,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 TRADES_FILE = os.path.join(SCRIPT_DIR, "trades.json")
 BASE_URL = 'https://api.toobit.com/quote/v1/contract/klines'
 ORDERBOOK_URL = 'https://api.toobit.com/quote/v1/contract/ticker/24hr'
+FUNDING_HISTORY_URL = 'https://api.toobit.com/api/v1/futures/fundingRateHistory'
 
 _TOOBIT_SYMBOL_MAP = {}
 
@@ -604,33 +606,20 @@ def first_touch_after(symbol, tp_price, stop_price, start_utc_ts, trade_type='sh
     except Exception:
         return None
 
-def calculate_short_pnl(entry, exit_price, leverage=6):
+def calculate_short_pnl(entry, exit_price, leverage=4):
     pnl = ((entry - exit_price) / entry) * 100 * leverage
     return round(pnl, 2)
 
-def calculate_long_pnl(entry, exit_price, leverage=6):
+def calculate_long_pnl(entry, exit_price, leverage=4):
     pnl = ((exit_price - entry) / entry) * 100 * leverage
     return round(pnl, 2)
 
-def get_coin_day_number(trades, trade, today_str, status=None):
+def get_coin_day_number(trades, trade, today_str=None, status=None):
     sym = (trade.get('symbol') or '').upper()
-    t_day = str(today_str).replace(' ', '/')
-    day = []
-    for t in trades:
-        if (t.get('symbol') or '').upper() != sym:
-            continue
-        o_time = str(t.get('open_time') or '').replace(' ', '/')
-        c_time = str(t.get('close_time') or '').replace(' ', '/')
-        if not (o_time == t_day or c_time == t_day):
-            continue
-        if status is not None and str(t.get('status', '')).lower() != str(status).lower():
-            continue
-        day.append(t)
-    day.sort(key=lambda t: float(t.get('open_timestamp') or 0))
-    for i, t in enumerate(day):
-        if t is trade:
-            return i + 1
-    return 1
+    if not sym:
+        return 1
+    n, _ = get_chain_info(trades, sym, trade)
+    return max(1, int(n))
 
 def is_release_entry(trades, symbol, current_ts, lock_hours=24, window_hours=48):
     sym = symbol.upper()
@@ -677,13 +666,17 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
             tag = 'z'
         elif rf:
             tag = rf
-    first_token = f"{prefix}{tag}" if (prefix or tag) else ""
     parts = []
-    if first_token:
-        parts.append(first_token)
-    parts.append(str(word))
-    if coin_num and int(coin_num) > 1:
-        parts.append(str(int(coin_num)))
+    if prefix:
+        parts.append(prefix)
+    if tag:
+        seq_num = int(coin_num) if (coin_num and int(coin_num) >= 1) else 1
+        parts.append(f"{tag}{seq_num}")
+        parts.append(str(word))
+    else:
+        parts.append(str(word))
+        if coin_num and int(coin_num) > 1:
+            parts.append(str(int(coin_num)))
     return " ".join(parts)
 
 def coin_is_z(trades, symbol, current_ts, today_str):
@@ -821,7 +814,7 @@ PLUS_100_CATS = {
     "100_plus", "100_200", "200_300", "300_400", "400_500", "500_600",
     "600_700", "700_800", "800_900", "900_1000", "1000_plus", "400_plus"
 }
-CASCADE_TIMEOUT_SECONDS = 12 * 3600  # فیلتر تایم ۱۲ ساعته برای فعال شدن تی‌پی آخر (+۱۰٪)
+CASCADE_TIMEOUT_SECONDS = 12 * 3600  # فیلتر تایم ۱۲ ساعته برای فعال شدن تی‌پی‌های دوم به بعد (+۲۰٪)
 
 def is_plus_100_cat(cat_id):
     return cat_id in PLUS_100_CATS
@@ -897,7 +890,7 @@ CAT_ORDER = [
     "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"
 ]
 
-def get_tp_blocked_categories(trades, symbol, current_ts):
+def get_tp_blocked_categories(trades, symbol, current_ts, cur_high=None):
     sym = symbol.upper()
     last_stop_ts = 0.0
     for t in trades:
@@ -933,6 +926,15 @@ def get_tp_blocked_categories(trades, symbol, current_ts):
             in_24h = (t.get('close_time') == today_str)
         if not in_24h:
             continue
+        # اگر بیش از ۱۲ ساعت گذشته و ارز قله جدید زده باشد، قفل باز می‌شود
+        if (
+            cur_high is not None
+            and ref_ts > 0
+            and (current_ts - ref_ts) > CASCADE_TIMEOUT_SECONDS
+            and float(t.get('high') or 0) > 0
+            and float(cur_high) > float(t.get('high') or 0) * 1.0001
+        ):
+            continue
         if not is_plus_100_cat(cat):
             blocked.add(cat)
     return blocked
@@ -960,28 +962,28 @@ def entry_level_cat_name(entry_price, low_24h, cat_id):
     return CATEGORIES.get(cat_id, {}).get('name_fa', '')
 
 # حداکثر تعداد tp هر زنجیره بر اساس دسته شروع:
-# 30-40: 1 | 40-50, 50-60: 2 | 60-70, 70-80, 80-90: 3 | 90-100: 4
-# 100-200: 3 | 200-300: 4 | 300-400: 5 | ... | 900-1000: 11 | 1000+: 12
+# 30-40, 40-50, 50-60, 60-70: 1 | 70-80, 80-90, 90-100, 100-200: 2 (+20% روی پله آخر)
+# 200-300: 2 (پشتبندی بدون +20%) | 300-400: 3 | 400-500, 500-600: 4 | 600-700 تا 1000+: 5
 CATEGORY_TP_CAP = {
     '30_40': 1,
-    '40_50': 2,
-    '50_60': 2,
-    '60_70': 3,
-    '70_80': 3,
-    '80_90': 3,
-    '90_100': 4,
-    '100_plus': 3,
-    '100_200': 3,
-    '200_300': 4,
-    '300_400': 5,
-    '400_500': 6,
-    '400_plus': 6,
-    '500_600': 7,
-    '600_700': 8,
-    '700_800': 9,
-    '800_900': 10,
-    '900_1000': 11,
-    '1000_plus': 12,
+    '40_50': 1,
+    '50_60': 1,
+    '60_70': 1,
+    '70_80': 2,
+    '80_90': 2,
+    '90_100': 2,
+    '100_plus': 2,
+    '100_200': 2,
+    '200_300': 2,
+    '300_400': 3,
+    '400_500': 4,
+    '400_plus': 4,
+    '500_600': 4,
+    '600_700': 5,
+    '700_800': 5,
+    '800_900': 5,
+    '900_1000': 5,
+    '1000_plus': 5,
 }
 
 def get_chain_tp_cap(start_cat, release_flag=None):
@@ -1026,6 +1028,7 @@ def is_cascade_trade(trades, trade):
                 abs(entry - level) / level <= 0.005
                 or abs(entry - level * 1.05) / (level * 1.05) <= 0.005
                 or abs(entry - level * 1.10) / (level * 1.10) <= 0.005
+                or abs(entry - level * 1.20) / (level * 1.20) <= 0.005
             ):
                 return True
     return False
@@ -1042,7 +1045,8 @@ def get_chain_info(trades, symbol, trade):
         if str(lst[j-1].get('status', '')).lower() == 'stop':
             break
         try:
-            gap = float(lst[j].get('open_timestamp') or 0) - float(lst[j-1].get('open_timestamp') or 0)
+            prev_ts = float(lst[j-1].get('close_timestamp') or lst[j-1].get('open_timestamp') or 0)
+            gap = float(lst[j].get('open_timestamp') or 0) - prev_ts
             if gap > 24 * 3600:
                 break
         except Exception:
@@ -1052,12 +1056,16 @@ def get_chain_info(trades, symbol, trade):
 
 def cascade_bump(start_cat, step, release_flag=None):
     """ضریب نقطه ورود پشتبند نسبت به tp معامله قبلی:
-    - آخرین تی‌پی هر دسته (step >= cap): ۱۰٪ بالاتر از تی‌پی قبلی (1.10)
+    - دسته 200_300: فقط ۲ تی‌پی دارد و ورود دوم پشتبندی مستقیم روی تی‌پی اول است (1.00)
+    - آخرین تی‌پی سایر دسته‌ها (step >= cap): ۲۰٪ بالاتر از تی‌پی قبلی (1.20)
     - پله‌های میانی (step < cap): دقیقاً روی همان نقطه تی‌پی قبلی (1.00)
-    - دسته w: پله آخر ۱۰٪ (1.10) و پله میانی همان تی‌پی قبلی (1.00)"""
+    - دسته w: پله آخر ۲۰٪ (1.20) و پله میانی همان تی‌پی قبلی (1.00)"""
+    tags = parse_release_tags(release_flag)
+    if 'w' not in tags and start_cat == '200_300':
+        return 1.00
     cap = get_chain_tp_cap(start_cat, release_flag)
     if cap is not None and int(step) >= int(cap):
-        return 1.10
+        return 1.20
     return 1.00
 
 def chain_cap_reached(trades, symbol, trade):
@@ -1711,7 +1719,7 @@ CAPITAL_SETTINGS = {
     'max_trades': 50,
     'min_per_trade': 0.20,
     'max_per_trade': 10000.0,
-    'default_leverage': 6,
+    'default_leverage': 4,
     'allow_tier_downgrade': False,
 }
 
@@ -1894,9 +1902,9 @@ def get_min_order_notional(symbol, price):
 
 def get_position_size(symbol, price, leverage=None, margin=None, app_data=None, settings=None):
     s = settings or CAPITAL_SETTINGS
-    lev = float(leverage or s.get('default_leverage', 6))
+    lev = float(leverage or s.get('default_leverage', 4))
     if lev <= 0:
-        lev = float(s.get('default_leverage', 6))
+        lev = float(s.get('default_leverage', 4))
     if margin is None:
         margin = get_margin_per_trade(get_wallet_capital(s), app_data=app_data, settings=s)
     margin = float(margin)
@@ -1993,7 +2001,7 @@ def handle_critical_open_trades(trades, market_overview, current_ts, pending_cas
         cat_id = t.get('category_id') or '30_40'
         cat_info = CATEGORIES.get(cat_id, CATEGORIES['30_40'])
         trade_type = cat_info.get('trade_type', 'short')
-        t_lev = t.get('leverage') or cat_info.get('leverage', 6)
+        t_lev = t.get('leverage') or cat_info.get('leverage', 4)
         try:
             entry_p = float(t.get('entry') or 0)
         except Exception:
@@ -2252,7 +2260,7 @@ def process_markets(app_data):
                 trade['close_date_str'] = current_date_str
                 trade['close_price'] = exit_price
 
-                trade_lev = trade.get('leverage') or cat_info.get('leverage', 6)
+                trade_lev = trade.get('leverage') or cat_info.get('leverage', 4)
                 if trade_type == 'short':
                     pnl = calculate_short_pnl(trade['entry'], exit_price, leverage=trade_lev)
                 else:
@@ -2304,7 +2312,7 @@ def process_markets(app_data):
                 duration_str = calculate_duration_str(start_ts, end_ts)
                 trade['duration_str'] = duration_str
 
-                trade_lev = trade.get('leverage') or cat_info.get('leverage', 6)
+                trade_lev = trade.get('leverage') or cat_info.get('leverage', 4)
                 if trade_type == 'short':
                     pnl = calculate_short_pnl(trade['entry'], exit_price, leverage=trade_lev)
                 else:
@@ -2324,7 +2332,8 @@ def process_markets(app_data):
                 exit_label_global = f"{global_exit_count}"
                 exit_label_cat = exit_label_global
 
-                coin_num = trade.get('coin_trade_num') or get_coin_day_number(trades, trade, today_str, status=None)
+                coin_num = get_coin_day_number(trades, trade, today_str, status=None)
+                trade['coin_trade_num'] = coin_num
 
                 msg_main = generate_exit_message(
                     exit_type, symbol, entry_level_cat_name(trade['entry'], trade['low'], cat_id), trade['growth'], neg_pct,
@@ -2348,7 +2357,7 @@ def process_markets(app_data):
 
                 # پشتبند بعد از TP:
                 # - پله‌های میانی (bump == 1.00): بلافاصله روی همان نقطه تی‌پی قبلی باز می‌شوند
-                # - پله آخر هر دسته (bump == 1.10): در pending_cascades با مهلت ۱۲ ساعته منتظر برگشت +۱۰٪ می‌ماند
+                # - پله آخر هر دسته (bump == 1.20): در pending_cascades با مهلت ۱۲ ساعته منتظر برگشت +۲۰٪ می‌ماند
                 if exit_type == 'tp' and trade_type == 'short' and not is_paused:
                     cat_order = CAT_ORDER
                     if cat_id in cat_order:
@@ -2381,12 +2390,22 @@ def process_markets(app_data):
                             _c_locked, _c_only, _c_eq, _c_blow, *_ = get_symbol_stop_state(
                                 trades, symbol, current_ts, high_24h=high_24h, growth=growth, df=df)
                             c_plus100 = bool((_c_eq and growth >= 100) or is_plus_100_cat(next_cat_id))
-                            if c_plus100:
+                            if 'x' in t_tags:
+                                c_tp_drop = 0.255
+                                c_stop_rise = 0.20
+                                c_leverage = 4
+                            elif 'y' in t_tags:
+                                c_tp_drop = 0.34
+                                c_stop_rise = 0.28
+                                c_leverage = 3
+                            elif c_plus100 and 'z' not in t_tags:
                                 c_tp_drop = 0.25
                                 c_stop_rise = 0.225
+                                c_leverage = 4
                             else:
                                 c_tp_drop = next_cat_info['tp_drop']
                                 c_stop_rise = next_cat_info['stop_rise']
+                                c_leverage = next_cat_info.get('leverage', 4)
 
                             if (not next_already_traded and next_cat_enabled
                                     and not chain_cap_reached(trades, symbol, trade)):
@@ -2395,8 +2414,7 @@ def process_markets(app_data):
                                 next_entry = round_price(exit_price * _bump)
                                 next_tp = round_price(next_entry * (1 - c_tp_drop))
                                 next_stop = round_price(next_entry * (1 + c_stop_rise))
-                                next_neg_pct = drop_to_percent(next_cat_info['entry_drop'])
-                                c_leverage = (4 if c_plus100 else next_cat_info.get('leverage', 6))
+                                next_neg_pct = 20 if ('x' in t_tags or 'z' in t_tags) else (25 if 'y' in t_tags else drop_to_percent(next_cat_info['entry_drop']))
 
                                 if _bump <= 1.0001 and symbol.upper() not in delist_symbols and not is_critical_tp_locked_24h(trades, symbol, current_ts):
                                     # پله میانی: ورود مستقیم روی همان نقطه تی‌پی قبلی
@@ -2464,7 +2482,7 @@ def process_markets(app_data):
                                         send_telegram_message(SELL_BOT_TOKEN, [PERSONAL_ID, next_cat_info['entry_channel']], c_msg_main)
                                         send_telegram_message(SELL_BOT_TOKEN, [next_cat_info['report_channel']], c_msg_cat)
                                 else:
-                                    # پله آخر (+۱۰٪ بالاتر از تی‌پی قبلی): ثبت در انتظار با مهلت ۱۲ ساعته
+                                    # پله آخر (+۲۰٪ بالاتر از تی‌پی قبلی): ثبت در انتظار با مهلت ۱۲ ساعته
                                     pending_cascades[symbol.upper()] = {
                                         'symbol': symbol,
                                         'category_id': next_cat_id,
@@ -2489,7 +2507,7 @@ def process_markets(app_data):
         if is_paused:
             continue
 
-        # ---------- بررسی پشتبند در انتظار (فیلتر تایم ۱۲ ساعته برای پله آخر +۱۰٪) ----------
+        # ---------- بررسی پشتبند در انتظار (فیلتر تایم ۱۲ ساعته برای پله آخر +۲۰٪) ----------
         p_key = symbol.upper()
         if p_key in pending_cascades:
             p_item = pending_cascades[p_key]
@@ -2520,7 +2538,7 @@ def process_markets(app_data):
                     if p_reached and (p_tp < current_close < p_stop):
                         p_cat_id = p_item['category_id']
                         p_cat_info = CATEGORIES.get(p_cat_id, CATEGORIES['30_40'])
-                        p_lev = p_item.get('leverage') or p_cat_info.get('leverage', 6)
+                        p_lev = p_item.get('leverage') or p_cat_info.get('leverage', 4)
 
                         if CRITICAL_CLOSE_ENABLED and count_open_trades(trades) >= CRITICAL_OPEN_LIMIT:
                             handle_critical_open_trades(trades, market_overview, current_ts, pending_cascades=pending_cascades)
@@ -2622,7 +2640,7 @@ def process_markets(app_data):
         if is_critical_tp_locked_24h(trades, symbol, current_ts):
             continue
 
-        tp_blocked_cats = get_tp_blocked_categories(trades, symbol, current_ts)
+        tp_blocked_cats = get_tp_blocked_categories(trades, symbol, current_ts, cur_high=high_24h)
 
         has_open_any = any(
             t.get('symbol', '').upper() == symbol.upper() and t.get('status') == 'OPEN'
@@ -2682,7 +2700,7 @@ def process_markets(app_data):
                 stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
                 should_enter = (current_close >= entry_price)
             else:
-                entry_drop = 0.20 if ('z' in rel_tags and not is_plus_100_cat(cat_id)) else cat_info['entry_drop']
+                entry_drop = 0.20 if (('z' in rel_tags or 'x' in rel_tags) and not is_plus_100_cat(cat_id)) else cat_info['entry_drop']
                 if trade_type == 'short':
                     cat_order = CAT_ORDER
 
@@ -2698,10 +2716,21 @@ def process_markets(app_data):
                         if is_plus_100_cat(cat_id):
                             if cat_id != target_100_cat:
                                 continue
-                            entry_price = drop_price_25
-                            tp_price = round_price(entry_price * (1 - 0.25))
-                            stop_price = round_price(entry_price * (1 + 0.225))
-                            neg_pct = 25
+                            if 'x' in rel_tags:
+                                entry_price = round_price(high_24h * (1 - 0.20))
+                                tp_price = round_price(entry_price * (1 - 0.255))
+                                stop_price = round_price(entry_price * (1 + 0.20))
+                                neg_pct = 20
+                            elif 'y' in rel_tags:
+                                entry_price = drop_price_25
+                                tp_price = round_price(entry_price * (1 - 0.34))
+                                stop_price = round_price(entry_price * (1 + 0.28))
+                                neg_pct = 25
+                            else:
+                                entry_price = drop_price_25
+                                tp_price = round_price(entry_price * (1 - 0.25))
+                                stop_price = round_price(entry_price * (1 + 0.225))
+                                neg_pct = 25
                             should_enter = (current_close <= entry_price and current_close > tp_price)
 
                             if should_enter:
@@ -2722,14 +2751,25 @@ def process_markets(app_data):
                                 elif prev_tps:
                                     last_tp = max(prev_tps, key=lambda t: float(t.get('close_timestamp') or 0))
                                     tp_ts = float(last_tp.get('close_timestamp') or 0)
+                                    last_tp_high = float(last_tp.get('high') or 0)
+                                    made_new_peak = (last_tp_high > 0 and high_24h > last_tp_high * 1.0001)
                                     if tp_ts > 0 and (current_ts - tp_ts) > CASCADE_TIMEOUT_SECONDS:
-                                        should_enter = False
+                                        if not made_new_peak:
+                                            should_enter = False
                                     else:
                                         tp_ts_utc = (tp_ts - 12600) if tp_ts > 0 else 0
                                         if not price_returned_to_level(df, tp_ts_utc, entry_price):
                                             should_enter = False
                         else:
-                            if equality_required and growth >= 100:
+                            if 'x' in rel_tags:
+                                sub_tp_drop = 0.255
+                                sub_stop_rise = 0.20
+                                sub_entry_drop = 0.20
+                            elif 'y' in rel_tags:
+                                sub_tp_drop = 0.34
+                                sub_stop_rise = 0.28
+                                sub_entry_drop = 0.25
+                            elif equality_required and growth >= 100 and 'z' not in rel_tags:
                                 sub_tp_drop = 0.25
                                 sub_stop_rise = 0.225
                                 sub_entry_drop = 0.25
@@ -2752,6 +2792,12 @@ def process_markets(app_data):
 
                             chain_reset = (not prev_sub_trades) or (
                                 str(prev_sub_trades[-1].get('status', '')).lower() == 'stop')
+                            if (not chain_reset) and prev_sub_trades[-1].get('status') == 'tp':
+                                _t_ts_chk = float(prev_sub_trades[-1].get('close_timestamp') or prev_sub_trades[-1].get('open_timestamp') or 0)
+                                _t_hi_chk = float(prev_sub_trades[-1].get('high') or 0)
+                                if _t_ts_chk > 0 and (current_ts - _t_ts_chk) > CASCADE_TIMEOUT_SECONDS and _t_hi_chk > 0 and high_24h > _t_hi_chk * 1.0001:
+                                    chain_reset = True
+
                             if chain_reset:
                                 if cat_id == '20_30':
                                     continue
@@ -2811,6 +2857,12 @@ def process_markets(app_data):
 
                         chain_reset = (not prev_sub_trades) or (
                             str(prev_sub_trades[-1].get('status', '')).lower() == 'stop')
+                        if (not chain_reset) and prev_sub_trades[-1].get('status') == 'tp':
+                            _t_ts_chk = float(prev_sub_trades[-1].get('close_timestamp') or prev_sub_trades[-1].get('open_timestamp') or 0)
+                            _t_hi_chk = float(prev_sub_trades[-1].get('high') or 0)
+                            if _t_ts_chk > 0 and (current_ts - _t_ts_chk) > CASCADE_TIMEOUT_SECONDS and _t_hi_chk > 0 and high_24h > _t_hi_chk * 1.0001:
+                                chain_reset = True
+
                         if chain_reset:
                             if cat_id == '20_30':
                                 continue
@@ -2872,7 +2924,8 @@ def process_markets(app_data):
                 if CRITICAL_CLOSE_ENABLED and count_open_trades(trades) >= CRITICAL_OPEN_LIMIT:
                     handle_critical_open_trades(trades, market_overview, current_ts, pending_cascades=pending_cascades)
 
-                entry_leverage = (cat_info.get('leverage', 6) if ('w' in rel_tags) else (4 if ('y' in rel_tags or is_plus_100_cat(cat_id)) else cat_info.get('leverage', 6)))
+                eff_rel_tags = rel_tags | (parse_release_tags(cascade_src.get('release_entry')) if cascade_src else set())
+                entry_leverage = (cat_info.get('leverage', 4) if ('w' in eff_rel_tags) else (3 if 'y' in eff_rel_tags else (4 if is_plus_100_cat(cat_id) else cat_info.get('leverage', 4))))
 
                 cap_size = None
                 if CAPITAL_MANAGEMENT_ENABLED:
@@ -2976,7 +3029,111 @@ def cat_display_name(cat_id):
         c_name = f"{c_name} ٪"
     return c_name
 
-def build_counts_totals(cat_stats, week=False, month=False, critical_count=0, critical_pnl=0.0):
+def get_trade_funding_margin_cost(symbol, open_ts_iran, close_ts_iran, leverage=4, trade_type='short'):
+    """دریافت تاریخچه واقعی فاندینگ ریت از API فیوچرز توبیت بین زمان باز شدن تا بسته شدن معامله
+    و محاسبه درصد هزینه فاندینگ نسبت به مارجین (عدد مثبت = ضرر فاندینگ، منفی = سود فاندینگ)."""
+    try:
+        toobit_sym = to_toobit_symbol(symbol)
+        if not toobit_sym or not toobit_sym.endswith('-SWAP-USDT'):
+            return 0.0
+        open_utc = float(open_ts_iran or 0) - 12600.0
+        close_utc = float(close_ts_iran or 0) - 12600.0
+        if open_utc <= 0 or close_utc <= open_utc:
+            return 0.0
+        url = f"{FUNDING_HISTORY_URL}?symbol={toobit_sym}&limit=100"
+        res = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=12).json()
+        items = res if isinstance(res, list) else (res.get('data', []) if isinstance(res, dict) else [])
+        if not isinstance(items, list) or not items:
+            return 0.0
+        total_cost_rate = 0.0
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            t_raw = item.get('settleTime') or item.get('fundingTime') or item.get('time') or 0
+            r_raw = item.get('rate') if item.get('rate') is not None else item.get('fundingRate')
+            if r_raw is None:
+                continue
+            ts = float(t_raw)
+            if ts > 1e11:
+                ts /= 1000.0
+            if open_utc <= ts <= close_utc:
+                rate = float(r_raw)
+                # در پوزیشن شورت، فاندینگ منفی به ضرر ماست (-rate > 0) و فاندینگ مثبت به نفع ماست
+                total_cost_rate += (-rate if trade_type == 'short' else rate)
+        return round(total_cost_rate * float(leverage or 4) * 100.0, 4)
+    except Exception:
+        return 0.0
+
+def is_funding_stopped_trade(trade, cat_info):
+    """تشخیص اینکه آیا معامله بسته‌شده به دلیل هزینه فاندینگ صرافی به لیکویید/استاپ فاندینگی رسیده است یا خیر."""
+    try:
+        if trade.get('funding_stopped'):
+            return True
+        status = str(trade.get('status') or '').lower()
+        if status not in ('tp', 'stop'):
+            return False
+        lev = float(trade.get('leverage') or cat_info.get('leverage', 4))
+        trade_type = cat_info.get('trade_type', 'short')
+        cost_pct = get_trade_funding_margin_cost(
+            trade.get('symbol', ''),
+            trade.get('open_timestamp'),
+            trade.get('close_timestamp'),
+            leverage=lev,
+            trade_type=trade_type,
+        )
+        if cost_pct <= 0:
+            return False
+        if cost_pct >= 100.0:
+            return True
+        if status == 'stop':
+            entry = float(trade.get('entry') or 0)
+            exit_p = float(trade.get('close_price') or trade.get('stop') or 0)
+            if entry > 0 and exit_p > 0:
+                if trade_type == 'short':
+                    price_loss_pct = max(0.0, ((exit_p - entry) / entry) * 100.0 * lev)
+                else:
+                    price_loss_pct = max(0.0, ((entry - exit_p) / entry) * 100.0 * lev)
+                # با احتساب حدود ۳٪ کارمزد و مارجین نگهداری صرافی، اگر جمع ضرر قیمت و فاندینگ به ۹۷٪ برسد لیکویید/استاپ فاندینگی است
+                if (price_loss_pct + cost_pct) >= 97.0:
+                    return True
+        return False
+    except Exception:
+        return False
+
+def is_funding_stopped_open_trade(trade, cat_info, current_close, current_ts):
+    """تشخیص اینکه آیا معامله‌ای که هنوز در خروجی بسته نشده (OPEN)، در فاندینگ امروز یا روزهای قبل به استاپ/لیکویید فاندینگی رسیده است یا خیر."""
+    try:
+        if trade.get('funding_stopped'):
+            return True
+        if str(trade.get('status') or '').upper() != 'OPEN':
+            return False
+        lev = float(trade.get('leverage') or cat_info.get('leverage', 4))
+        trade_type = cat_info.get('trade_type', 'short')
+        cost_pct = get_trade_funding_margin_cost(
+            trade.get('symbol', ''),
+            trade.get('open_timestamp'),
+            current_ts,
+            leverage=lev,
+            trade_type=trade_type,
+        )
+        if cost_pct <= 0:
+            return False
+        if cost_pct >= 100.0:
+            return True
+        entry = float(trade.get('entry') or 0)
+        cur_p = float(current_close or 0)
+        if entry > 0 and cur_p > 0:
+            if trade_type == 'short':
+                price_loss_pct = max(0.0, ((cur_p - entry) / entry) * 100.0 * lev)
+            else:
+                price_loss_pct = max(0.0, ((entry - cur_p) / entry) * 100.0 * lev)
+            if (price_loss_pct + cost_pct) >= 97.0:
+                return True
+        return False
+    except Exception:
+        return False
+
+def build_counts_totals(cat_stats, week=False, month=False, critical_count=0, critical_pnl=0.0, funding_stop_in_report=None, funding_stop_outside_report=None):
     is_period = week or month
 
     def open_count(st):
@@ -3025,6 +3182,14 @@ def build_counts_totals(cat_stats, week=False, month=False, critical_count=0, cr
 
             out += past_line + "\n"
 
+        f_in = list(funding_stop_in_report or [])
+        f_out = list(funding_stop_outside_report or [])
+        total_f = len(f_in) + len(f_out)
+        if total_f > 0:
+            in_syms = f"   {' '.join(f_in)}" if f_in else ""
+            out_syms = f" {' '.join(f_out)}" if f_out else ""
+            out += f"تعداد معاملات فاندینگ  stop شده  {total_f} تعداد معاملات بسته شده در گزارشات {len(f_in)}{in_syms}   تعداد معاملات بسته شده خارج  از  گزارشات  {len(f_out)}{out_syms}\n"
+
         if critical_count > 0:
             crit_pnl_int = int(round(float(critical_pnl or 0)))
             out += f"تعداد معاملات بحرانی {critical_count} میزان  سود {crit_pnl_int} ٪\n"
@@ -3063,6 +3228,9 @@ def generate_and_send_daily_report(app_data, target_date=None):
     all_excel_data = []
     critical_count = 0
     critical_pnl = 0.0
+    funding_stop_in_report = []
+    funding_stop_outside_report = []
+    report_now_ts = get_iran_ts()
 
     for t in trades:
         cat_id = t.get('category_id') or '30_40'
@@ -3094,7 +3262,7 @@ def generate_and_send_daily_report(app_data, target_date=None):
 
             cat_info = CATEGORIES.get(cat_id, CATEGORIES['30_40'])
             trade_type = cat_info.get('trade_type', 'short')
-            t_lev = t.get('leverage') or cat_info.get('leverage', 6)
+            t_lev = t.get('leverage') or cat_info.get('leverage', 4)
             if trade_type == 'short':
                 live_pnl = calculate_short_pnl(t['entry'], current_close, leverage=t_lev)
             else:
@@ -3109,6 +3277,10 @@ def generate_and_send_daily_report(app_data, target_date=None):
             live_int = int(live_pnl)
             pnl_str = f"+{live_int} %" if live_int > 0 else f"{live_int} %"
             stats['open_strings'].append(f"{name} : opening {pnl_str}")
+
+            if is_funding_stopped_open_trade(t, cat_info, current_close, report_now_ts):
+                t['funding_stopped'] = True
+                funding_stop_outside_report.append(name)
 
             row = {'دسته': CATEGORIES[cat_id]['name_fa'], 'وضعیت عرض': 'opening', 'نام': name, 'کمترین قیمت': t['low'], 'بیشترین قیمت': t['high'], 'قیمت باز شدن معامله': t['entry'], 'قیمت بسته شدن': current_close}
             stats['excel'].append(row)
@@ -3134,6 +3306,9 @@ def generate_and_send_daily_report(app_data, target_date=None):
                 else:
                     stats['stop'] += 1
                     stats['closed_strings'].append(f"{name} stop {pnl_str}")
+                if is_funding_stopped_trade(t, CATEGORIES.get(cat_id, CATEGORIES['30_40'])):
+                    t['funding_stopped'] = True
+                    funding_stop_in_report.append(name)
 
             row = {'دسته': CATEGORIES[cat_id]['name_fa'], 'وضعیت عرض': t['status'], 'نام': name, 'کمترین قیمت': t['low'], 'بیشترین قیمت': t['high'], 'قیمت باز شدن معامله': t['entry'], 'قیمت بسته شدن': t['close_price']}
             stats['excel'].append(row)
@@ -3243,7 +3418,7 @@ def generate_and_send_daily_report(app_data, target_date=None):
             total_today_str = "0 ٪"
 
         msg_rank = f"محاسبات معاملات امروز {total_today_str}\n"
-        msg_rank += build_counts_totals(cat_stats, critical_count=critical_count, critical_pnl=critical_pnl)
+        msg_rank += build_counts_totals(cat_stats, critical_count=critical_count, critical_pnl=critical_pnl, funding_stop_in_report=funding_stop_in_report, funding_stop_outside_report=funding_stop_outside_report)
 
         if active_ranking:
             active_ranking.sort(key=lambda x: x[1]['closed_pnl'], reverse=True)
@@ -3291,7 +3466,7 @@ def generate_and_send_weekly_report(app_data):
             stats['opening'] += 1
             cat_info = CATEGORIES.get(cat_id, CATEGORIES['30_40'])
             trade_type = cat_info.get('trade_type', 'short')
-            t_lev = t.get('leverage') or cat_info.get('leverage', 6)
+            t_lev = t.get('leverage') or cat_info.get('leverage', 4)
             if trade_type == 'short':
                 live_pnl = calculate_short_pnl(t['entry'], current_close, leverage=t_lev)
             else:
@@ -3381,7 +3556,7 @@ def generate_and_send_monthly_report(app_data):
             stats['opening'] += 1
             cat_info = CATEGORIES.get(cat_id, CATEGORIES['30_40'])
             trade_type = cat_info.get('trade_type', 'short')
-            t_lev = t.get('leverage') or cat_info.get('leverage', 6)
+            t_lev = t.get('leverage') or cat_info.get('leverage', 4)
             if trade_type == 'short':
                 live_pnl = calculate_short_pnl(t['entry'], current_close, leverage=t_lev)
             else:
