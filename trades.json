@@ -23,7 +23,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797080141
+            "last_seen_ts": 1797080454
         },
         {
             "symbol": "ZKC_USDT",
@@ -47,14 +47,37 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797080141
+            "last_seen_ts": 1797080454
+        },
+        {
+            "symbol": "JOE_USDT",
+            "category_id": "40_50",
+            "growth": 47.72468714448238,
+            "low": 0.01758,
+            "high": 0.02597,
+            "leg": null,
+            "entry": 0.02078,
+            "tp": 0.01548,
+            "stop": 0.02494,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/21",
+            "open_timestamp": 1797080454,
+            "open_date_str": "1405 09 21 ساعت 13 : 00 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 3,
+            "global_entry_num": 3,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 547,
-        "down": 239,
-        "ts": 1797067250.483993,
+        "up": 542,
+        "down": 244,
+        "ts": 1797067861.385858,
         "total": 790,
         "counted": 786
     },
