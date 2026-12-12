@@ -23,7 +23,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797092457
+            "last_seen_ts": 1797092735
         },
         {
             "symbol": "ZKC_USDT",
@@ -47,7 +47,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797092457
+            "last_seen_ts": 1797092735
         },
         {
             "symbol": "JOE_USDT",
@@ -71,7 +71,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797092457
+            "last_seen_ts": 1797092735
         },
         {
             "symbol": "EVAA_USDT",
@@ -95,16 +95,39 @@
             "cat_entry_num": 4,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797092457
+            "last_seen_ts": 1797092735
+        },
+        {
+            "symbol": "EDEN_USDT",
+            "category_id": "70_80",
+            "growth": 70.03870967741936,
+            "low": 0.0775,
+            "high": 0.13178,
+            "leg": null,
+            "entry": 0.1054,
+            "tp": 0.07852,
+            "stop": 0.1265,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/21",
+            "open_timestamp": 1797092735,
+            "open_date_str": "1405 09 21 ساعت 16 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 397,
-        "down": 386,
-        "ts": 1797071741.5041585,
+        "up": 333,
+        "down": 452,
+        "ts": 1797080140.6085308,
         "total": 790,
-        "counted": 783
+        "counted": 785
     },
     "last_weekly_report_date": "1405/09/20",
     "monthly_period_start_ts": 1796441400,
