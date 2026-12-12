@@ -23,7 +23,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797093336
+            "last_seen_ts": 1797093644
         },
         {
             "symbol": "ZKC_USDT",
@@ -47,7 +47,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797093336
+            "last_seen_ts": 1797093644
         },
         {
             "symbol": "JOE_USDT",
@@ -71,7 +71,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797093336
+            "last_seen_ts": 1797093644
         },
         {
             "symbol": "EVAA_USDT",
@@ -95,7 +95,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797093336
+            "last_seen_ts": 1797093644
         },
         {
             "symbol": "EDEN_USDT",
@@ -119,16 +119,39 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797093336
+            "last_seen_ts": 1797093644
+        },
+        {
+            "symbol": "BARD_USDT",
+            "category_id": "40_50",
+            "growth": 44.55504382706879,
+            "low": 0.06731,
+            "high": 0.0973,
+            "leg": null,
+            "entry": 0.07784,
+            "tp": 0.05799,
+            "stop": 0.09341,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/21",
+            "open_timestamp": 1797093644,
+            "open_date_str": "1405 09 21 ساعت 16 : 40 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 5,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 333,
-        "down": 452,
-        "ts": 1797080140.6085308,
+        "up": 332,
+        "down": 451,
+        "ts": 1797081055.1205115,
         "total": 790,
-        "counted": 785
+        "counted": 783
     },
     "last_weekly_report_date": "1405/09/20",
     "monthly_period_start_ts": 1796441400,
