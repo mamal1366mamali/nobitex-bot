@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223548
         },
         {
             "symbol": "JOE_USDT",
@@ -91,18 +91,21 @@
             "tp": 0.5551,
             "stop": 0.8941,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/21",
             "open_timestamp": 1797084335,
             "open_date_str": "1405 09 21 ساعت 14 : 05 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/23",
+            "close_price": 0.5551,
+            "pnl": 102.0,
             "leverage": 4,
             "cat_entry_num": 4,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223245,
+            "close_timestamp": 1797223548,
+            "close_date_str": "1405 09 23 ساعت 04 : 45 دقیقه",
+            "duration_str": "1 روز و 14 ساعت و 40 دقیقه"
         },
         {
             "symbol": "EDEN_USDT",
@@ -153,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223548
         },
         {
             "symbol": "DYM_USDT",
@@ -177,7 +180,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223548
         },
         {
             "symbol": "TNSR_USDT",
@@ -201,7 +204,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223548
         },
         {
             "symbol": "POWER_USDT",
@@ -225,7 +228,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223548
         },
         {
             "symbol": "EDEN_USDT",
@@ -277,7 +280,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797223245
+            "last_seen_ts": 1797223548
         },
         {
             "symbol": "TAIKO_USDT",
@@ -310,11 +313,11 @@
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 366,
-        "down": 414,
-        "ts": 1797209447.0403948,
+        "up": 356,
+        "down": 426,
+        "ts": 1797210951.8561394,
         "total": 790,
-        "counted": 780
+        "counted": 782
     },
     "last_weekly_report_date": "1405/09/20",
     "monthly_period_start_ts": 1796441400,
