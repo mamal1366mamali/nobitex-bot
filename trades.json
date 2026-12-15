@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "POWER_USDT",
@@ -231,7 +231,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "EDEN_USDT",
@@ -366,7 +366,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "AIA_USDT",
@@ -472,7 +472,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "BR_USDT",
@@ -524,7 +524,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         },
         {
             "symbol": "AIA_USDT",
@@ -577,27 +577,10 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797357342
+            "last_seen_ts": 1797357663
         }
     ],
     "pending_cascades": {
-        "TAIKO_USDT": {
-            "symbol": "TAIKO_USDT",
-            "category_id": "80_90",
-            "start_cat": "90_100",
-            "step": 2,
-            "growth": 96.26989783796625,
-            "low": 0.04209,
-            "high": 0.08261,
-            "entry": 0.05909,
-            "tp": 0.04402,
-            "stop": 0.07091,
-            "neg_pct": 20,
-            "leverage": 4,
-            "release_entry": "z",
-            "tp_close_ts": 1797314453,
-            "expires_ts": 1797357653
-        },
         "EDEN_USDT": {
             "symbol": "EDEN_USDT",
             "category_id": "80_90",
