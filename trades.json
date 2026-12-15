@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         },
         {
             "symbol": "POWER_USDT",
@@ -231,7 +231,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         },
         {
             "symbol": "EDEN_USDT",
@@ -327,19 +327,22 @@
             "tp": 0.04924,
             "stop": 0.07931,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/23",
             "open_timestamp": 1797252943,
             "open_date_str": "1405 09 23 ساعت 12 : 55 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/24",
+            "close_price": 0.04924,
+            "pnl": 101.98,
             "leverage": 4,
             "release_entry": "z",
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314133,
+            "close_timestamp": 1797314453,
+            "close_date_str": "1405 09 24 ساعت 06 : 00 دقیقه",
+            "duration_str": "17 ساعت و 5 دقیقه"
         },
         {
             "symbol": "SAPIEN_USDT",
@@ -363,7 +366,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         },
         {
             "symbol": "AIA_USDT",
@@ -442,7 +445,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         },
         {
             "symbol": "CFG_USDT",
@@ -466,7 +469,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797314133
+            "last_seen_ts": 1797314453
         }
     ],
     "pending_cascades": {
@@ -486,12 +489,29 @@
             "release_entry": "",
             "tp_close_ts": 1797305741,
             "expires_ts": 1797348941
+        },
+        "TAIKO_USDT": {
+            "symbol": "TAIKO_USDT",
+            "category_id": "80_90",
+            "start_cat": "90_100",
+            "step": 2,
+            "growth": 96.26989783796625,
+            "low": 0.04209,
+            "high": 0.08261,
+            "entry": 0.05909,
+            "tp": 0.04402,
+            "stop": 0.07091,
+            "neg_pct": 20,
+            "leverage": 4,
+            "release_entry": "z",
+            "tp_close_ts": 1797314453,
+            "expires_ts": 1797357653
         }
     },
     "market_state": {
-        "up": 128,
-        "down": 660,
-        "ts": 1797299747.5182557,
+        "up": 126,
+        "down": 662,
+        "ts": 1797301857.695535,
         "total": 788,
         "counted": 788
     },
