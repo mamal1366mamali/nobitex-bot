@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "POWER_USDT",
@@ -231,7 +231,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "EDEN_USDT",
@@ -366,7 +366,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "AIA_USDT",
@@ -472,7 +472,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "BR_USDT",
@@ -524,7 +524,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "AIA_USDT",
@@ -577,7 +577,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         },
         {
             "symbol": "BANK_USDT",
@@ -601,28 +601,10 @@
             "cat_entry_num": 4,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797370267
+            "last_seen_ts": 1797370538
         }
     ],
-    "pending_cascades": {
-        "EDEN_USDT": {
-            "symbol": "EDEN_USDT",
-            "category_id": "80_90",
-            "start_cat": "90_100",
-            "step": 2,
-            "growth": 92.10170636931915,
-            "low": 0.11838,
-            "high": 0.22741,
-            "entry": 0.1626,
-            "tp": 0.1211,
-            "stop": 0.1951,
-            "neg_pct": 20,
-            "leverage": 4,
-            "release_entry": "",
-            "tp_close_ts": 1797327335,
-            "expires_ts": 1797370535
-        }
-    },
+    "pending_cascades": {},
     "market_state": {
         "up": 169,
         "down": 618,
