@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "POWER_USDT",
@@ -231,7 +231,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "EDEN_USDT",
@@ -366,7 +366,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "AIA_USDT",
@@ -472,7 +472,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "BR_USDT",
@@ -524,7 +524,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
         },
         {
             "symbol": "AIA_USDT",
@@ -577,7 +577,30 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797366938
+            "last_seen_ts": 1797367249
+        },
+        {
+            "symbol": "BANK_USDT",
+            "category_id": "40_50",
+            "growth": 46.597938144329895,
+            "low": 0.0097,
+            "high": 0.01422,
+            "leg": null,
+            "entry": 0.01138,
+            "tp": 0.008478,
+            "stop": 0.01366,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/24",
+            "open_timestamp": 1797367249,
+            "open_date_str": "1405 09 24 ساعت 20 : 40 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 4,
+            "global_entry_num": 7,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -600,11 +623,11 @@
         }
     },
     "market_state": {
-        "up": 177,
-        "down": 611,
-        "ts": 1797337869.6273675,
+        "up": 169,
+        "down": 618,
+        "ts": 1797354663.6956756,
         "total": 788,
-        "counted": 788
+        "counted": 787
     },
     "last_weekly_report_date": "1405/09/20",
     "monthly_period_start_ts": 1796441400,
