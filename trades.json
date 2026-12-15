@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
         },
         {
             "symbol": "POWER_USDT",
@@ -231,7 +231,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
         },
         {
             "symbol": "EDEN_USDT",
@@ -339,7 +339,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
         },
         {
             "symbol": "SAPIEN_USDT",
@@ -363,7 +363,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
         },
         {
             "symbol": "AIA_USDT",
@@ -442,7 +442,30 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797312042
+            "last_seen_ts": 1797312337
+        },
+        {
+            "symbol": "CFG_USDT",
+            "category_id": "40_50",
+            "growth": 46.49853636568342,
+            "low": 0.04441,
+            "high": 0.06506,
+            "leg": null,
+            "entry": 0.05205,
+            "tp": 0.03878,
+            "stop": 0.06246,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/24",
+            "open_timestamp": 1797312337,
+            "open_date_str": "1405 09 24 ساعت 05 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 2,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -465,9 +488,9 @@
         }
     },
     "market_state": {
-        "up": 140,
-        "down": 648,
-        "ts": 1797293156.4290206,
+        "up": 128,
+        "down": 660,
+        "ts": 1797299747.5182557,
         "total": 788,
         "counted": 788
     },
