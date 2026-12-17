@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "POWER_USDT",
@@ -370,7 +370,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "AIA_USDT",
@@ -476,7 +476,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "BR_USDT",
@@ -528,7 +528,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "AIA_USDT",
@@ -609,7 +609,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "ARK_USDT",
@@ -633,7 +633,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "POWER_USDT",
@@ -713,7 +713,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "CLO_USDT",
@@ -754,18 +754,21 @@
             "tp": 0.8154,
             "stop": 1.3134,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/26",
             "open_timestamp": 1797487257,
             "open_date_str": "1405 09 26 ساعت 06 : 00 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/26",
+            "close_price": 0.8154,
+            "pnl": 102.0,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522651,
+            "close_timestamp": 1797522941,
+            "close_date_str": "1405 09 26 ساعت 15 : 55 دقیقه",
+            "duration_str": "9 ساعت و 54 دقیقه"
         },
         {
             "symbol": "NOT_USDT",
@@ -789,7 +792,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         },
         {
             "symbol": "POWER_USDT",
@@ -814,16 +817,16 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 2,
-            "last_seen_ts": 1797522651
+            "last_seen_ts": 1797522941
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 620,
-        "down": 166,
-        "ts": 1797507071.1645677,
+        "up": 627,
+        "down": 161,
+        "ts": 1797510344.4829004,
         "total": 790,
-        "counted": 786
+        "counted": 788
     },
     "last_weekly_report_date": "1405/09/20",
     "monthly_period_start_ts": 1796441400,
