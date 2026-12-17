@@ -50,7 +50,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "JOE_USDT",
@@ -156,7 +156,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "DYM_USDT",
@@ -207,7 +207,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "POWER_USDT",
@@ -370,7 +370,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "AIA_USDT",
@@ -476,7 +476,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "BR_USDT",
@@ -528,7 +528,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "AIA_USDT",
@@ -609,7 +609,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "ARK_USDT",
@@ -633,7 +633,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "POWER_USDT",
@@ -685,7 +685,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "EDEN_USDT",
@@ -709,7 +709,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "CLO_USDT",
@@ -761,7 +761,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
+            "last_seen_ts": 1797510946
         },
         {
             "symbol": "NOT_USDT",
@@ -785,15 +785,11 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797510663
-        }
-    ],
-    "pending_cascades": {
-        "POWER_USDT": {
+            "last_seen_ts": 1797510946
+        },
+        {
             "symbol": "POWER_USDT",
             "category_id": "100_200",
-            "start_cat": "100_200",
-            "step": 2,
             "growth": 114.50315075133301,
             "low": 0.10315,
             "high": 0.22126,
@@ -801,18 +797,28 @@
             "tp": 0.08672,
             "stop": 0.1682,
             "neg_pct": 25,
+            "status": "OPEN",
+            "open_time": "1405/09/26",
+            "open_timestamp": 1797510946,
+            "open_date_str": "1405 09 26 ساعت 12 : 35 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
             "leverage": 3,
+            "leg": "tp",
             "release_entry": "y",
-            "tp_close_ts": 1797498950,
-            "expires_ts": 1797542150
+            "cat_entry_num": 3,
+            "global_entry_num": 4,
+            "coin_trade_num": 2
         }
-    },
+    ],
+    "pending_cascades": {},
     "market_state": {
-        "up": 567,
-        "down": 215,
-        "ts": 1797496265.5351155,
+        "up": 582,
+        "down": 198,
+        "ts": 1797498356.890784,
         "total": 785,
-        "counted": 782
+        "counted": 780
     },
     "last_weekly_report_date": "1405/09/20",
     "monthly_period_start_ts": 1796441400,
