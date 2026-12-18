@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629738
+            "last_seen_ts": 1797630052
         },
         {
             "symbol": "MUU_USDT",
@@ -52,7 +52,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629738
+            "last_seen_ts": 1797630052
         },
         {
             "symbol": "BLESS_USDT",
@@ -76,7 +76,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629738
+            "last_seen_ts": 1797630052
         },
         {
             "symbol": "CLO_USDT",
@@ -129,7 +129,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629738
+            "last_seen_ts": 1797630052
         },
         {
             "symbol": "SNXX_USDT",
@@ -154,7 +154,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629738
+            "last_seen_ts": 1797630052
         },
         {
             "symbol": "O1_USDT",
@@ -167,26 +167,30 @@
             "tp": 1.0748,
             "stop": 0.7854,
             "neg_pct": 25,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/09/27",
             "open_timestamp": 1797629738,
             "open_date_str": "1405 09 27 ساعت 21 : 35 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/27",
+            "close_price": 0.7854,
+            "pnl": -100.0,
             "leverage": 6,
             "release_entry": "u_rise",
             "cat_entry_num": 1,
             "global_entry_num": 7,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "close_timestamp": 1797630052,
+            "close_date_str": "1405 09 27 ساعت 21 : 40 دقیقه",
+            "stop_high": 1.2248,
+            "duration_str": "5 دقیقه"
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 451,
-        "down": 330,
-        "ts": 1797617140.781995,
+        "up": 460,
+        "down": 327,
+        "ts": 1797617454.9010115,
         "total": 790,
-        "counted": 781
+        "counted": 787
     }
 }
