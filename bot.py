@@ -3135,6 +3135,7 @@ def process_markets(app_data):
 
         is_up_move = is_bottom_to_top_move(df)
         w_ref_high = float(high_24h)
+        w_peak_idx = -1
         is_w_mode = False
         if W_CATEGORY_ENABLED and not w_tp_locked:
             # حالت 1: ورود اولیه دسته دابلیو (نوسان روزانه 1 تا 10 درصد و ریزش حداقل 15 درصد از سقف)
@@ -3145,6 +3146,10 @@ def process_markets(app_data):
             ):
                 is_w_mode = True
                 w_ref_high = float(high_24h)
+                try:
+                    w_peak_idx = int(df['high'].astype(float).idxmax())
+                except Exception:
+                    w_peak_idx = 0
             else:
                 # حالت 2: ورود مجدد دسته دابلیو روی قله جدید (پس از TP یا پس از قفل 24 ساعته STOP)
                 # فقط ریزش 15 درصدی از سقف جدید بدون محاسبه کف (در صورتی که شرایط دسته رشدی نداشته باشد)
@@ -3155,6 +3160,7 @@ def process_markets(app_data):
                         if after_new_peak_low > 0 and (((re_peak_val - after_new_peak_low) / re_peak_val) * 100.0) >= 15.0:
                             is_w_mode = True
                             w_ref_high = float(re_peak_val)
+                            w_peak_idx = int(re_peak_idx)
                     except Exception:
                         pass
 
@@ -3239,14 +3245,16 @@ def process_markets(app_data):
                 tp_price = round_price(entry_price * (1 - w_tp_drop))
                 stop_price = round_price(entry_price * (1 + w_stop_rise))
                 neg_pct = 15
+                # ورود فقط روی ریزش از قله به سمت پایین (قیمت کلوز <= نقطه ورود و قبل از آن به تی‌پی نرسیده باشد)
+                try:
+                    w_post_low = float(df.loc[w_peak_idx:, 'low'].astype(float).min()) if w_peak_idx >= 0 else float(low_24h)
+                except Exception:
+                    w_post_low = float(low_24h)
                 should_enter = (
                     entry_price > 0
+                    and current_close <= entry_price
                     and current_close > tp_price
-                    and current_close < stop_price
-                    and (
-                        current_close <= entry_price
-                        or crossed_entry_in_recent_1m(symbol, entry_price, current_close=current_close, lookback_minutes=6)
-                    )
+                    and w_post_low > tp_price
                 )
                 cat_release_tag = 'w'
                 rel_tags = {'w'}
