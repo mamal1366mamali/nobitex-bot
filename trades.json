@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797632743
+            "last_seen_ts": 1797633065
         },
         {
             "symbol": "MUU_USDT",
@@ -52,7 +52,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797632743
+            "last_seen_ts": 1797633065
         },
         {
             "symbol": "BLESS_USDT",
@@ -76,7 +76,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797632743
+            "last_seen_ts": 1797633065
         },
         {
             "symbol": "CLO_USDT",
@@ -129,7 +129,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797632743
+            "last_seen_ts": 1797633065
         },
         {
             "symbol": "SNXX_USDT",
@@ -154,7 +154,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797632743
+            "last_seen_ts": 1797633065
         },
         {
             "symbol": "O1_USDT",
@@ -183,14 +183,38 @@
             "close_date_str": "1405 09 27 ساعت 21 : 40 دقیقه",
             "stop_high": 1.2248,
             "duration_str": "5 دقیقه"
+        },
+        {
+            "symbol": "GALA_USDT",
+            "category_id": "w_drop",
+            "growth": 21.33051742344245,
+            "low": 0.000947,
+            "high": 0.001149,
+            "leg": null,
+            "entry": 0.0009767,
+            "tp": 0.0008937,
+            "stop": 0.001118,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/27",
+            "open_timestamp": 1797633065,
+            "open_date_str": "1405 09 27 ساعت 22 : 31 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "release_entry": "w",
+            "cat_entry_num": 5,
+            "global_entry_num": 8,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 460,
-        "down": 327,
-        "ts": 1797617454.9010115,
+        "up": 483,
+        "down": 300,
+        "ts": 1797620469.7853458,
         "total": 790,
-        "counted": 787
+        "counted": 783
     }
 }
