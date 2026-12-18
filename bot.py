@@ -706,26 +706,7 @@ def get_coin_day_number(trades, trade, today_str=None, status=None):
     if not sym:
         return 1
     if is_w_cat(trade.get('category_id'), trade.get('release_entry')):
-        w_list = [
-            t for t in trades
-            if (t.get('symbol') or '').upper() == sym
-            and is_w_cat(t.get('category_id'), t.get('release_entry'))
-        ]
-        w_list.sort(key=lambda x: float(x.get('open_timestamp') or 0))
-        try:
-            idx = w_list.index(trade)
-        except ValueError:
-            return 1
-        count = 1
-        j = idx
-        while j > 0:
-            prev_ts = float(w_list[j - 1].get('close_timestamp') or w_list[j - 1].get('open_timestamp') or 0)
-            cur_ts = float(w_list[j].get('open_timestamp') or 0)
-            if cur_ts - prev_ts > 48 * 3600:
-                break
-            count += 1
-            j -= 1
-        return count
+        return 1
     n, _ = get_chain_info(trades, sym, trade)
     return max(1, int(n))
 
@@ -800,6 +781,9 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
         else:
             mode_fa = "ریزشی" if tag == 'u_drop' else "رشدی"
             parts.append(f"u خرید {mode_fa}")
+    elif tag == 'w':
+        parts.append("w")
+        parts.append(str(word))
     elif tag:
         seq_num = int(coin_num) if (coin_num and int(coin_num) >= 1) else 1
         parts.append(f"{tag}{seq_num}")
@@ -1488,9 +1472,12 @@ def detect_u_mode(df):
         else:
             high_open = float(opens.loc[0])
             c0_low = float(lows.loc[0])
+            c0_close = float(closes.loc[0])
             pre_low_idx = 0
-            # اگر در همان کندل اول بیش از 25% ریزش کرده، اوپن کندل اول مبنای قبل از ریزش است
-            if c0_low > 0 and ((high_val - c0_low) / high_val) * 100.0 >= 25.0:
+            c0_drop_pct = ((high_val - c0_low) / high_val) * 100.0 if (c0_low > 0 and high_val > 0) else 0.0
+            # اگر در همان کندل اول ریزش شدید (حداقل 15% یا کندل قرمز بیش از 10%) شروع شده باشد،
+            # کف همان کندل جزئی از ریزش است و اوپن کندل اول مبنای قبل از ریزش قرار می‌گیرد
+            if c0_drop_pct >= 15.0 or (c0_close < high_open and c0_drop_pct > 10.0):
                 pre_low = high_open if high_open > 0 else c0_low
             else:
                 pre_low = c0_low
@@ -1523,7 +1510,7 @@ def detect_u_mode(df):
             )
             if is_pre_up and 1.0 <= pre_rise_pct <= 10.0:
                 return "u_rise", high_val, pre_rise_pct
-            if 1.0 <= pre_drop_pct <= 10.0:
+            if 1.0 <= pre_drop_pct <= 10.0 or 1.0 <= pre_rise_pct <= 10.0:
                 return "u_drop", high_val, drop_from_high
 
         return None, 0.0, 0.0
