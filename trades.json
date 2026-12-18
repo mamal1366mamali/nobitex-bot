@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629145
+            "last_seen_ts": 1797629464
         },
         {
             "symbol": "MUU_USDT",
@@ -52,7 +52,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629145
+            "last_seen_ts": 1797629464
         },
         {
             "symbol": "BLESS_USDT",
@@ -76,7 +76,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629145
+            "last_seen_ts": 1797629464
         },
         {
             "symbol": "CLO_USDT",
@@ -129,15 +129,39 @@
             "cat_entry_num": 3,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797629145
+            "last_seen_ts": 1797629464
+        },
+        {
+            "symbol": "SNXX_USDT",
+            "category_id": "w_drop",
+            "growth": 30.763840224246675,
+            "low": 14.27,
+            "high": 18.66,
+            "leg": null,
+            "entry": 15.861,
+            "tp": 14.5128,
+            "stop": 18.1608,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/27",
+            "open_timestamp": 1797629464,
+            "open_date_str": "1405 09 27 ساعت 21 : 31 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "release_entry": "w",
+            "cat_entry_num": 4,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 547,
-        "down": 238,
-        "ts": 1797612659.1592615,
+        "up": 445,
+        "down": 339,
+        "ts": 1797616867.9359365,
         "total": 790,
-        "counted": 785
+        "counted": 784
     }
 }
