@@ -26,7 +26,8 @@
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 1,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1797625246
         },
         {
             "symbol": "MUU_USDT",
@@ -50,7 +51,8 @@
             "release_entry": "w",
             "cat_entry_num": 1,
             "global_entry_num": 2,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1797625246
         },
         {
             "symbol": "BLESS_USDT",
@@ -73,7 +75,8 @@
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 3,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1797625246
         },
         {
             "symbol": "CLO_USDT",
@@ -86,18 +89,22 @@
             "tp": 0.04463,
             "stop": 0.05585,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/09/27",
             "open_timestamp": 1797624954,
             "open_date_str": "1405 09 27 ساعت 20 : 15 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/09/27",
+            "close_price": 0.04463,
+            "pnl": 50.0,
             "leverage": 6,
             "release_entry": "w",
             "cat_entry_num": 2,
             "global_entry_num": 4,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "close_timestamp": 1797625246,
+            "close_date_str": "1405 09 27 ساعت 20 : 20 دقیقه",
+            "tp_high": 0.05739,
+            "duration_str": "4 دقیقه"
         },
         {
             "symbol": "PHAROS_USDT",
@@ -121,14 +128,15 @@
             "release_entry": "w",
             "cat_entry_num": 3,
             "global_entry_num": 5,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1797625246
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 567,
-        "down": 218,
-        "ts": 1797612357.3512027,
+        "up": 547,
+        "down": 238,
+        "ts": 1797612659.1592615,
         "total": 790,
         "counted": 785
     }
