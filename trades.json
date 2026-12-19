@@ -56,7 +56,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "BLESS_USDT",
@@ -80,7 +80,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "CLO_USDT",
@@ -162,7 +162,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "O1_USDT",
@@ -242,7 +242,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "NOT_USDT",
@@ -267,7 +267,7 @@
             "cat_entry_num": 6,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "MMT_USDT",
@@ -291,7 +291,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "FRAX_USDT",
@@ -374,7 +374,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "ANDD_USDT",
@@ -399,7 +399,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
         },
         {
             "symbol": "EDEN_USDT",
@@ -423,7 +423,30 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797655250
+            "last_seen_ts": 1797655551
+        },
+        {
+            "symbol": "LISTA_USDT",
+            "category_id": "50_60",
+            "growth": 50.522193211488265,
+            "low": 0.09192,
+            "high": 0.13836,
+            "leg": null,
+            "entry": 0.1107,
+            "tp": 0.09631,
+            "stop": 0.1328,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/28",
+            "open_timestamp": 1797655551,
+            "open_date_str": "1405 09 28 ساعت 04 : 45 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 4,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -446,10 +469,10 @@
         }
     },
     "market_state": {
-        "up": 545,
-        "down": 240,
-        "ts": 1797635753.3073726,
+        "up": 582,
+        "down": 204,
+        "ts": 1797642958.7757573,
         "total": 790,
-        "counted": 785
+        "counted": 786
     }
 }
