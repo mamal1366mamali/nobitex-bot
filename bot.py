@@ -255,7 +255,7 @@ CATEGORIES = {
         "enabled": True
     },
     "u_rise": {
-        "name_fa": "رشدی 1 الی 40 %",
+        "name_fa": "رشدی 1 الی 60 %",
         "entry_channel": "-1004290922830",
         "report_channel": "",
         "entry_drop": 0.25,
@@ -618,7 +618,7 @@ def get_candles(symbol, resolution=60, num_candles=24):
         pass
     return None
 
-def crossed_entry_in_recent_1m(symbol, entry_price, current_close=None, lookback_minutes=6):
+def crossed_entry_in_recent_1m(symbol, entry_price, current_close=None, lookback_minutes=8):
     """بررسی کراس واقعی نقطه ورود در کندل‌های ۱ دقیقه‌ای ۵ تا ۶ دقیقه اخیر (جایگزین فیلتر سخت ۰.۵٪).
     اگر قیمت لحظه‌ای در بازه ۰.۵٪ باشد مستقیم True می‌دهد؛ در غیر این صورت کندل‌های ۱ دقیقه‌ای اخیر را چک می‌کند."""
     try:
@@ -749,6 +749,17 @@ def parse_release_tags(val):
             tags.add(token)
     return tags
 
+def get_u_rise_entry_drop(growth):
+    try:
+        g = float(growth or 0)
+    except Exception:
+        g = 0.0
+    if g >= 50.0:
+        return 0.33
+    elif g >= 40.0:
+        return 0.30
+    return 0.25
+
 def format_u_rise_bracket(growth):
     try:
         g = float(growth or 0)
@@ -760,7 +771,11 @@ def format_u_rise_bracket(growth):
         return "مثبت 10 الی 20 درصد"
     elif g < 30.0:
         return "مثبت 20 الی 30 درصد"
-    return "مثبت 30 الی 40 درصد"
+    elif g < 40.0:
+        return "مثبت 30 الی 40 درصد"
+    elif g < 50.0:
+        return "مثبت 40 الی 50 درصد"
+    return "مثبت 50 الی 60 درصد"
 
 def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     prefix = str(int(daily_count)) if (daily_count and int(daily_count) >= 1) else ""
@@ -1335,42 +1350,19 @@ def find_new_peak_after(df, since_ts_utc, ref_high):
 
 def is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=10.0, min_drop=15.0):
     """شرایط ورود اولیه دسته دابلیو:
-    1) دایره نوسان کمترین به بیشترین قیمت پیش از ریزش بین 1 الی 10 درصد باشد
-    2) ریزش حداقل 15 درصد از سقف (بیشترین قیمت) بدون در نظر گرفتن کف قبلی"""
+    ریزش حداقل 15 درصد از سقف (بیشترین قیمت) به پایین بدون محدودیت دایره نوسان"""
     try:
         if df is None or len(df) < 2:
             return False
         highs = df['high'].astype(float)
         lows = df['low'].astype(float)
-        opens = df['open'].astype(float)
         high_idx = int(highs.idxmax())
         high_val = float(highs.loc[high_idx])
         post_low = float(lows.loc[high_idx:].min())
         if high_val <= 0 or post_low <= 0:
             return False
         drop_pct = ((high_val - post_low) / high_val) * 100.0
-        if drop_pct < min_drop:
-            return False
-        if high_idx > 0:
-            pre_low = float(lows.loc[:high_idx - 1].min())
-            high_open = float(opens.loc[high_idx])
-            if high_open > 0 and high_open < pre_low:
-                pre_low = high_open
-        else:
-            high_open = float(opens.loc[0])
-            c0_low = float(lows.loc[0])
-            if c0_low > 0 and ((high_val - c0_low) / high_val) * 100.0 >= min_drop:
-                pre_low = high_open if high_open > 0 else c0_low
-            else:
-                pre_low = c0_low
-                # اگر سقف در کندل اول باشد و چند کندل ابتدایی پیش از ریزش رنج بوده باشند
-                non_crash = lows[lows > high_val * (1.0 - min_drop / 100.0)]
-                if len(non_crash) > 0:
-                    pre_low = min(pre_low, float(non_crash.min()))
-        if pre_low <= 0:
-            return False
-        pre_range = ((high_val - pre_low) / pre_low) * 100.0
-        return min_pre_range <= pre_range <= max_pre_range
+        return drop_pct >= min_drop
     except Exception:
         return False
 
@@ -1552,23 +1544,15 @@ def detect_u_mode(df, symbol=None):
         pre_rise_pct = ((high_val - pre_low) / pre_low) * 100.0
         pre_drop_pct = ((high_val - pre_low) / high_val) * 100.0
 
-        if pre_rise_pct > 40.0:
+        if pre_rise_pct > 60.0:
             return None, 0.0, 0.0, -1
 
-        peak_ts_utc = 0.0
-        if 'time' in df.columns:
-            try:
-                peak_ts_utc = float(df.loc[high_idx, 'time'])
-                if peak_ts_utc > 1e11:
-                    peak_ts_utc /= 1000.0
-            except Exception:
-                peak_ts_utc = 0.0
-
-        # حالت 2 (u_rise - رشدی) برای بازه 10 تا 40 درصد
+        # حالت 2 (u_rise - رشدی) برای بازه 10 تا 60 درصد (فیلتر رشد 48 ساعته فعلاً غیرفعال)
         if pre_rise_pct > 10.0:
+            req_drop = get_u_rise_entry_drop(pre_rise_pct) * 100.0
+            if drop_from_high < req_drop:
+                return None, 0.0, 0.0, -1
             if pre_low_idx < high_idx or (pre_low_idx == high_idx and float(closes.loc[high_idx]) >= float(opens.loc[high_idx])):
-                if symbol and is_real_48h_growth_over_limit(symbol, peak_ts_utc, high_val, max_growth=40.0):
-                    return None, 0.0, 0.0, -1
                 return "u_rise", high_val, pre_rise_pct, high_idx
             return None, 0.0, 0.0, -1
 
@@ -1580,8 +1564,6 @@ def detect_u_mode(df, symbol=None):
                 and float(closes.loc[high_idx - 1]) > float(opens.iloc[0]) * 1.005
             )
             if is_pre_up and 1.0 <= pre_rise_pct <= 10.0:
-                if symbol and is_real_48h_growth_over_limit(symbol, peak_ts_utc, high_val, max_growth=40.0):
-                    return None, 0.0, 0.0, -1
                 return "u_rise", high_val, pre_rise_pct, high_idx
             if 1.0 <= pre_drop_pct <= 10.0 or 1.0 <= pre_rise_pct <= 10.0:
                 return "u_drop", high_val, drop_from_high, high_idx
@@ -1754,28 +1736,6 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
             return True, False, True, 'x', 0.0
         return False, False, True, '', 0.0
 
-    # دسته v (30، 40، 50): اگر استاپ شد، دسته z غیرفعال است و جز دسته x (قفل 24 ساعته) قرار می‌گیرد؛
-    # مگر آنکه قله جدید زده شود که در آن صورت مجاز به ورود به y، w یا مجدداً v است
-    if was_v_stop and not is_x_mode:
-        if age < 24 * 3600:
-            has_new_peak = (last_high > 0 and cur_high > last_high * 1.0001)
-            if not has_new_peak:
-                return True, False, True, _tag_with_origin('x'), 0.0
-            if cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
-                return False, True, True, 'y', 0.0
-            if W_CATEGORY_ENABLED and df is not None and (not is_bottom_to_top_move(df)) and is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=10.0, min_drop=15.0):
-                return False, False, True, 'w', 0.0
-            if 30 <= cur_growth < 60 and (df is None or is_bottom_to_top_move(df)):
-                return False, False, True, '', 0.0
-            return True, False, True, _tag_with_origin('x'), 0.0
-        if age >= 48 * 3600:
-            return False, False, False, '', 0.0
-        ref_high = max(last_high, last_x_high)
-        has_new_peak = (ref_high <= 0) or (cur_high > ref_high * 1.0001) or post_lock_new_peak(df, max(last_ts, last_x_close_ts), ref_high, min_rise=0.001)
-        if not has_new_peak:
-            return True, False, True, _tag_with_origin('x'), 0.0
-        return False, False, True, _tag_with_origin('x'), 0.0
-
     if is_x_mode:
         if age < 24 * 3600:
             return True, False, True, _tag_with_origin('x'), 0.0
@@ -1793,11 +1753,7 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     if (not was_100plus_stop) and cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
         return False, True, True, 'y', 0.0
 
-    # نکته ۱: دسته z برای دسته‌های 30 تا 90 درصدی غیرفعال است
-    if not was_100plus_stop:
-        return True, False, True, '', 0.0
-
-    # نکته ۲: برای دسته‌های 100 درصد به بالا، استاپ اول جز دسته z قرار می‌گیرد
+    # دسته z برای تمامی دسته‌های 30 تا 100 درصد و 100 درصد به بالا روی استاپ اول فعال است
     has_new_peak = (last_high <= 0) or (cur_high > last_high * 1.0001)
     if not has_new_peak:
         return True, False, True, '', 0.0
@@ -3069,6 +3025,7 @@ def process_markets(app_data):
             continue
 
         # ---------- بررسی پشتبند در انتظار (فیلتر تایم ۱۲ ساعته برای پله آخر +۲۰٪) ----------
+        in_pending_cascade = False
         p_key = symbol.upper()
         if p_key in pending_cascades:
             p_item = pending_cascades[p_key]
@@ -3096,7 +3053,7 @@ def process_markets(app_data):
                         if not W_CATEGORY_ENABLED:
                             pending_cascades.pop(p_key, None)
                             continue
-                        p_reached = crossed_entry_in_recent_1m(symbol, p_entry, current_close=current_close, lookback_minutes=6)
+                        p_reached = crossed_entry_in_recent_1m(symbol, p_entry, current_close=current_close, lookback_minutes=8)
                     else:
                         p_reached = (current_close >= p_entry) or price_touched_level_after(symbol, df, p_tp_close_utc, p_entry)
                     if p_reached and (p_tp < current_close < p_stop):
@@ -3177,7 +3134,7 @@ def process_markets(app_data):
                             send_telegram_message(SELL_BOT_TOKEN, [p_cat_info['report_channel']], c_msg_cat)
                             continue
                 if p_key in pending_cascades:
-                    continue
+                    in_pending_cascade = True
 
         # بند 9.1: اگر در همین اجرا معامله‌ای برای این ارز بسته شد یا هنوز معامله باز دارد، ورود مجدد ممنوع است
         if closed_this_run:
@@ -3254,13 +3211,13 @@ def process_markets(app_data):
         u_cat_id, u_ref_high, u_growth_pct, u_peak_idx = (None, 0.0, 0.0, -1)
         if U_CATEGORY_ENABLED and (not only_100plus) and (not get_u_tp_lock_state(trades, symbol, current_ts, df=df)):
             u_cat_id, u_ref_high, u_growth_pct, u_peak_idx = detect_u_mode(df, symbol=symbol)
-            # شرط ۳: جلوگیری از ورود ارزهای پامپ‌شده (رشد 24 ساعته بالای 50% یا معامله در دسته‌های عادی 60%+ در 48 ساعت اخیر) به دسته u رشدی
+            # شرط ۳: جلوگیری از ورود ارزهای پامپ‌شده (رشد 24 ساعته بالای 60% یا معامله در دسته‌های عادی 60%+ در 48 ساعت اخیر) به دسته u رشدی
             if u_cat_id == "u_rise":
-                if growth > 50.0 or has_normal_60plus_trade_48h(trades, symbol, current_ts):
+                if growth > 60.0 or has_normal_60plus_trade_48h(trades, symbol, current_ts):
                     u_cat_id, u_ref_high, u_growth_pct, u_peak_idx = (None, 0.0, 0.0, -1)
 
         short_active_cats = []
-        if not w_tp_locked:
+        if not w_tp_locked and not in_pending_cascade:
             if is_w_mode:
                 short_active_cats = ['w_drop']
             elif is_up_move:
@@ -3310,10 +3267,11 @@ def process_markets(app_data):
             is_fixed = cat_info.get('is_fixed', False)
             if cat_id in U_CATS:
                 u_hi = float(u_ref_high if u_ref_high > 0 else high_24h)
-                entry_price = round_price(u_hi * (1 - cat_info['entry_drop']))
+                u_drop_val = get_u_rise_entry_drop(u_growth_pct) if cat_id == 'u_rise' else cat_info['entry_drop']
+                entry_price = round_price(u_hi * (1 - u_drop_val))
                 tp_price = round_price(entry_price * (1 + cat_info['tp_rise']))
                 stop_price = round_price(entry_price * (1 - cat_info['stop_drop']))
-                neg_pct = drop_to_percent(cat_info['entry_drop'])
+                neg_pct = drop_to_percent(u_drop_val)
                 # شرط ۲: ورود فقط روی اولین ریزش از قله به سمت نقطه ورود (قبل از آن به استاپ یا پایین‌تر نرسیده باشد)
                 try:
                     u_post_low = float(df.loc[u_peak_idx:, 'low'].astype(float).min()) if u_peak_idx >= 0 else float(low_24h)
@@ -3604,7 +3562,7 @@ def process_markets(app_data):
 
             # بررسی کراس واقعی نقطه ورود در کندل‌های ۱ دقیقه‌ای ۵–۶ دقیقه اخیر برای دسته‌های بعد از استاپ (y, z, x)
             if should_enter and entry_price > 0 and equality_required and not (is_w_mode and cat_id == 'w_drop') and cat_id not in U_CATS:
-                if not crossed_entry_in_recent_1m(symbol, entry_price, current_close=current_close, lookback_minutes=6):
+                if not crossed_entry_in_recent_1m(symbol, entry_price, current_close=current_close, lookback_minutes=8):
                     should_enter = False
 
             if should_enter:
@@ -3744,7 +3702,7 @@ SHORT_CAT_NAMES = {
     "1000_plus": "1000+ ٪",
     "w_drop": "w -15 ٪",
     "u_drop": "u ریزشی -25 ٪",
-    "u_rise": "u رشدی 1 تا 40 ٪",
+    "u_rise": "u رشدی 1 تا 60 ٪",
 }
 
 def cat_display_name(cat_id):
