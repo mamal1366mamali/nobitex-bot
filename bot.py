@@ -252,7 +252,7 @@ CATEGORIES = {
         "stop_rise": 0.145,
         "trade_type": "long",
         "leverage": 6,
-        "enabled": True
+        "enabled": False
     },
     "u_rise": {
         "name_fa": "رشدی 1 الی 60 %",
@@ -265,7 +265,7 @@ CATEGORIES = {
         "stop_rise": 0.145,
         "trade_type": "long",
         "leverage": 6,
-        "enabled": True
+        "enabled": False
     }
 }
 
@@ -642,6 +642,66 @@ def crossed_entry_in_recent_1m(symbol, entry_price, current_close=None, lookback
         return False
     except Exception:
         return False
+
+
+def check_recent_1m_entry_and_exit(symbol, entry_price, tp_price, stop_price, lookback_minutes=8, trade_type='short'):
+    """بررسی دوطرفه در کندل‌های ۱ دقیقه‌ای اخیر (بازه خاموشی ۵ دقیقه‌ای ربات):
+    اگر قیمت ابتدا نقطه ورود را لمس کرده و سپس به تی‌پی یا استاپ رسیده باشد،
+    خروجی: (True, 'tp') یا (True, 'stop')؛ در غیر این صورت (entered, None)."""
+    try:
+        ep = float(entry_price or 0)
+        tp = float(tp_price or 0)
+        st = float(stop_price or 0)
+        if ep <= 0 or tp <= 0 or st <= 0:
+            return False, None
+        df_1m = get_candles(symbol, resolution=1, num_candles=max(int(lookback_minutes) + 2, 10))
+        if df_1m is None or len(df_1m) == 0:
+            return False, None
+        cutoff = time.time() - (int(lookback_minutes) * 60) - 60
+        entered = False
+        prev_hi = None
+        prev_lo = None
+        for _, row in df_1m.iterrows():
+            t_val = float(row['time'])
+            lo = float(row['low'])
+            hi = float(row['high'])
+            op = float(row['open'])
+            cl = float(row['close'])
+            if t_val < cutoff:
+                prev_hi = hi
+                prev_lo = lo
+                continue
+            if not entered:
+                if trade_type == 'short':
+                    if (lo <= ep <= hi) or (prev_hi is not None and prev_hi >= ep and lo <= ep):
+                        entered = True
+                else:
+                    if (lo <= ep <= hi) or (prev_lo is not None and prev_lo <= ep and hi >= ep):
+                        entered = True
+            if entered:
+                if trade_type == 'short':
+                    hit_tp = (lo <= tp)
+                    hit_st = (hi >= st)
+                    if hit_tp and hit_st:
+                        return True, ('tp' if cl <= op else 'stop')
+                    if hit_tp:
+                        return True, 'tp'
+                    if hit_st:
+                        return True, 'stop'
+                else:
+                    hit_tp = (hi >= tp)
+                    hit_st = (lo <= st)
+                    if hit_tp and hit_st:
+                        return True, ('tp' if cl >= op else 'stop')
+                    if hit_tp:
+                        return True, 'tp'
+                    if hit_st:
+                        return True, 'stop'
+            prev_hi = hi
+            prev_lo = lo
+        return entered, None
+    except Exception:
+        return False, None
 
 def first_touch_after(symbol, tp_price, stop_price, start_utc_ts, trade_type='short'):
     """ترتیب واقعی برخورد قیمت با tp و stop با کندل‌های ۱ دقیقه‌ای فیوچرز توبیت.
@@ -1289,12 +1349,21 @@ def is_bottom_to_top_move(df):
     try:
         if df is None or len(df) == 0:
             return False
-        low_idx = int(df['low'].astype(float).idxmin())
-        high_idx = int(df['high'].astype(float).idxmax())
+        highs = df['high'].astype(float)
+        lows = df['low'].astype(float)
+        low_idx = int(lows.idxmin())
+        high_idx = int(highs.idxmax())
         if low_idx < high_idx:
             return True
         if low_idx == high_idx:
             return float(df.loc[high_idx, 'close']) >= float(df.loc[high_idx, 'open'])
+        # اگر قبل از سقف یک کف وجود داشته و از آن کف تا سقف حداقل 30% رشد کرده،
+        # حتی اگر بعداً در ریزش کف جدید زده باشد، همچنان حرکت رشدی (دسته v/عادی) محسوب می‌شود نه دابلیو
+        if high_idx > 0:
+            pre_low = float(lows.loc[:high_idx - 1].min())
+            high_val = float(highs.loc[high_idx])
+            if pre_low > 0 and (((high_val - pre_low) / pre_low) * 100.0) >= 30.0:
+                return True
         return False
     except Exception:
         return False
@@ -2201,7 +2270,7 @@ def check_delist_announcements(app_data, trades, current_ts):
 CAPITAL_MANAGEMENT_ENABLED = False
 CRITICAL_CLOSE_ENABLED = False
 W_CATEGORY_ENABLED = True
-U_CATEGORY_ENABLED = True
+U_CATEGORY_ENABLED = False
 CRITICAL_OPEN_LIMIT = 48
 CRITICAL_CLOSE_COUNT = 3
 
@@ -3265,6 +3334,7 @@ def process_markets(app_data):
             cat_eff_growth = eff_growth
             rel_tags = parse_release_tags(cat_release_tag)
             is_fixed = cat_info.get('is_fixed', False)
+            fast_exit_type = None
             if cat_id in U_CATS:
                 u_hi = float(u_ref_high if u_ref_high > 0 else high_24h)
                 u_drop_val = get_u_rise_entry_drop(u_growth_pct) if cat_id == 'u_rise' else cat_info['entry_drop']
@@ -3301,12 +3371,18 @@ def process_markets(app_data):
                     w_post_low = float(df.loc[w_peak_idx:, 'low'].astype(float).min()) if w_peak_idx >= 0 else float(low_24h)
                 except Exception:
                     w_post_low = float(low_24h)
+                fast_exit_type = None
                 should_enter = (
                     entry_price > 0
                     and current_close <= entry_price
                     and current_close > tp_price
                     and w_post_low > tp_price
                 )
+                if (not should_enter) and entry_price > 0 and float(df['low'].iloc[-1]) <= entry_price:
+                    _f_ent, _f_ex = check_recent_1m_entry_and_exit(symbol, entry_price, tp_price, stop_price, lookback_minutes=8, trade_type='short')
+                    if _f_ent and _f_ex in ('tp', 'stop'):
+                        should_enter = True
+                        fast_exit_type = _f_ex
                 cat_release_tag = 'w'
                 rel_tags = {'w'}
             elif is_fixed:
@@ -3348,6 +3424,11 @@ def process_markets(app_data):
                                 stop_price = round_price(entry_price * (1 + 0.28))
                                 neg_pct = 25
                             should_enter = (current_close <= entry_price and current_close > tp_price)
+                            if (not should_enter) and entry_price > 0 and float(df['low'].iloc[-1]) <= entry_price:
+                                _f_ent100, _f_ex100 = check_recent_1m_entry_and_exit(symbol, entry_price, tp_price, stop_price, lookback_minutes=8, trade_type='short')
+                                if _f_ent100 and _f_ex100 in ('tp', 'stop'):
+                                    should_enter = True
+                                    fast_exit_type = _f_ex100
 
                             if should_enter:
                                 prev_tps = [
@@ -3512,6 +3593,11 @@ def process_markets(app_data):
                                         should_enter = False
                                 except Exception:
                                     pass
+                            if (not should_enter) and entry_price > 0 and float(df['low'].iloc[-1]) <= entry_price:
+                                _f_ent, _f_ex = check_recent_1m_entry_and_exit(symbol, entry_price, tp_price, stop_price, lookback_minutes=8, trade_type='short')
+                                if _f_ent and _f_ex in ('tp', 'stop'):
+                                    should_enter = True
+                                    fast_exit_type = _f_ex
                         else:
                             last_sub = prev_sub_trades[-1]
                             if last_sub.get('status') == 'tp':
@@ -3656,6 +3742,111 @@ def process_markets(app_data):
                 send_telegram_message(bot_token, [PERSONAL_ID, cat_info['entry_channel']], msg_main)
                 if cat_info.get('report_channel') and cat_info['report_channel'] != cat_info['entry_channel']:
                     send_telegram_message(bot_token, [cat_info['report_channel']], msg_cat)
+
+                if fast_exit_type in ('tp', 'stop') and trade_type == 'short':
+                    _f_close_p = tp_price if fast_exit_type == 'tp' else stop_price
+                    new_trade['status'] = fast_exit_type
+                    new_trade['close_time'] = today_str
+                    new_trade['close_timestamp'] = int(current_ts)
+                    new_trade['close_date_str'] = current_date_str
+                    new_trade['close_price'] = _f_close_p
+                    if fast_exit_type == 'tp':
+                        new_trade['tp_high'] = max(float(trade_high or 0), float(high_24h or 0))
+                    else:
+                        new_trade['stop_high'] = max(float(trade_high or 0), float(high_24h or 0), float(stop_price or 0))
+                        pending_cascades.pop(symbol.upper(), None)
+                    new_trade['duration_str'] = 'کمتر از ۵ دقیقه'
+                    if is_v_cat(cat_id) or is_w_cat(cat_id, new_trade.get('release_entry')):
+                        new_trade['pnl'] = get_closed_trade_pnl_rounded(cat_id, fast_exit_type, new_trade.get('release_entry'))
+                    else:
+                        new_trade['pnl'] = calculate_short_pnl(entry_price, _f_close_p, leverage=entry_leverage)
+
+                    _tc_fast = [
+                        t for t in trades
+                        if str(t.get('close_time') or '').replace(' ', '/') == today_str.replace(' ', '/')
+                        and t.get('status') in ['tp', 'stop']
+                    ]
+                    _f_exit_cnt = f"{len(_tc_fast)}"
+                    _f_tp_c = len([t for t in _tc_fast if t.get('status') == 'tp'])
+                    _f_st_c = len([t for t in _tc_fast if t.get('status') == 'stop'])
+                    _f_net_pnl = sum(get_closed_trade_pnl_rounded(t.get('category_id'), t.get('status'), t.get('release_entry')) for t in _tc_fast)
+
+                    _f_exit_msg = generate_exit_message(
+                        fast_exit_type, symbol, entry_level_cat_name(entry_price, trade_low, cat_id), trade_growth, neg_pct,
+                        trade_low, trade_high, entry_price, tp_price, stop_price,
+                        vol_str, current_date_str, current_date_str, 'کمتر از ۵ دقیقه', _f_exit_cnt, trade_type, coin_num,
+                        release_flag, daily_tp_count=_f_tp_c, daily_stop_count=_f_st_c, daily_net_pnl=_f_net_pnl
+                    )
+                    save_data(app_data)
+                    send_telegram_message(get_exit_token(), [PERSONAL_ID, CHANNEL_EXIT_MAIN], _f_exit_msg)
+                    if cat_info.get('report_channel') and cat_info['report_channel'] != CHANNEL_EXIT_MAIN:
+                        send_telegram_message(get_exit_token(), [cat_info['report_channel']], _f_exit_msg)
+
+                    # بررسی پله دوم در همان بازه ۵ دقیقه‌ای (فقط اگر پله اول TP خورده باشد و دسته بیش از ۱ تی‌پی داشته باشد)
+                    if fast_exit_type == 'tp' and not chain_cap_reached(trades, symbol, new_trade) and cat_id in CAT_ORDER and not is_w_cat(cat_id, new_trade.get('release_entry')):
+                        _fn2, _fcat2 = get_chain_info(trades, symbol, new_trade)
+                        _fstep2 = _fn2 + 1
+                        _fbump2 = cascade_bump(_fcat2, _fstep2, new_trade.get('release_entry'))
+                        _fcap2 = get_chain_tp_cap(_fcat2, new_trade.get('release_entry'))
+                        _frep2 = (_fbump2 <= 1.0001) and ((_fcap2 is not None and _fcap2 >= 2 and _fstep2 == _fcap2) or (_fcat2 == '90_100' and _fstep2 == 2))
+                        _f_ent2 = round_price(entry_price if _frep2 else (tp_price * _fbump2))
+                        _f_tp2 = round_price(_f_ent2 * (1 - cat_info['tp_drop']))
+                        _f_st2 = round_price(_f_ent2 * (1 + cat_info['stop_rise']))
+                        _f2_ent_ok, _f2_ex_type = check_recent_1m_entry_and_exit(symbol, _f_ent2, _f_tp2, _f_st2, lookback_minutes=8, trade_type='short')
+                        if _f2_ent_ok and _f2_ex_type in ('tp', 'stop'):
+                            _f2_close_p = _f_tp2 if _f2_ex_type == 'tp' else _f_st2
+                            _t2 = {
+                                'symbol': symbol, 'category_id': cat_id, 'growth': trade_growth,
+                                'low': trade_low, 'high': trade_high, 'leg': 'tp',
+                                'entry': _f_ent2, 'tp': _f_tp2, 'stop': _f_st2, 'neg_pct': neg_pct,
+                                'status': _f2_ex_type, 'open_time': today_str, 'open_timestamp': int(current_ts),
+                                'open_date_str': current_date_str, 'close_time': today_str,
+                                'close_timestamp': int(current_ts), 'close_date_str': current_date_str,
+                                'close_price': _f2_close_p,
+                                'duration_str': 'کمتر از ۵ دقیقه', 'leverage': entry_leverage,
+                                'pnl': get_closed_trade_pnl_rounded(cat_id, _f2_ex_type, new_trade.get('release_entry')) if is_v_cat(cat_id) else calculate_short_pnl(_f_ent2, _f2_close_p, leverage=entry_leverage),
+                            }
+                            if _f2_ex_type == 'tp':
+                                _t2['tp_high'] = max(float(trade_high or 0), float(high_24h or 0))
+                            else:
+                                _t2['stop_high'] = max(float(trade_high or 0), float(high_24h or 0), float(_f_st2 or 0))
+                                pending_cascades.pop(symbol.upper(), None)
+                            if new_trade.get('release_entry'):
+                                _t2['release_entry'] = new_trade['release_entry']
+                            trades.append(_t2)
+                            _f_g2 = global_entry_count + 1
+                            _f_c2 = cat_entry_count + 1
+                            _t2['global_entry_num'] = _f_g2
+                            _t2['cat_entry_num'] = _f_c2
+                            _f_cn2 = get_coin_day_number(trades, _t2, today_str)
+                            _t2['coin_trade_num'] = _f_cn2
+                            _f_m2 = generate_entry_message(
+                                'short', symbol, entry_level_cat_name(_f_ent2, trade_low, cat_id), trade_growth, neg_pct,
+                                trade_low, trade_high, _f_ent2, _f_tp2, _f_st2, vol_str, current_date_str,
+                                coin_num=_f_cn2, daily_count=_f_g2, release_flag=release_flag
+                            )
+                            send_telegram_message(SELL_BOT_TOKEN, [PERSONAL_ID, cat_info['entry_channel']], _f_m2)
+                            if cat_info.get('report_channel') and cat_info['report_channel'] != cat_info['entry_channel']:
+                                send_telegram_message(SELL_BOT_TOKEN, [cat_info['report_channel']], _f_m2)
+
+                            _tc_fast2 = [
+                                t for t in trades
+                                if str(t.get('close_time') or '').replace(' ', '/') == today_str.replace(' ', '/')
+                                and t.get('status') in ['tp', 'stop']
+                            ]
+                            _f_ex2 = generate_exit_message(
+                                _f2_ex_type, symbol, entry_level_cat_name(_f_ent2, trade_low, cat_id), trade_growth, neg_pct,
+                                trade_low, trade_high, _f_ent2, _f_tp2, _f_st2,
+                                vol_str, current_date_str, current_date_str, 'کمتر از ۵ دقیقه', f"{len(_tc_fast2)}", 'short', _f_cn2,
+                                release_flag,
+                                daily_tp_count=len([t for t in _tc_fast2 if t.get('status') == 'tp']),
+                                daily_stop_count=len([t for t in _tc_fast2 if t.get('status') == 'stop']),
+                                daily_net_pnl=sum(get_closed_trade_pnl_rounded(t.get('category_id'), t.get('status'), t.get('release_entry')) for t in _tc_fast2)
+                            )
+                            save_data(app_data)
+                            send_telegram_message(get_exit_token(), [PERSONAL_ID, CHANNEL_EXIT_MAIN], _f_ex2)
+                            if cat_info.get('report_channel') and cat_info['report_channel'] != CHANNEL_EXIT_MAIN:
+                                send_telegram_message(get_exit_token(), [cat_info['report_channel']], _f_ex2)
 
                 has_open_any = True
                 break
