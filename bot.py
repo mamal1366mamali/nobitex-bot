@@ -4393,8 +4393,6 @@ def generate_and_send_daily_report(app_data, target_date=None):
 
         chats = list(dict.fromkeys([c for c in [PERSONAL_ID, CHANNEL_REPORT_CATEGORIES, cat_info.get('report_channel')] if c]))
         send_telegram_message(REPORT_BOT_TOKEN, chats, msg)
-        if cat_id in U_CATS:
-            send_telegram_message(get_exit_token() or REPORT_BOT_TOKEN, [CHANNEL_EXIT_MAIN], msg)
 
     report_date_str = f"{target_date.replace('/', ' ')} ساعت {time_str} دقیقه"
     msg_rank = build_grouped_summary_report(
@@ -4525,8 +4523,6 @@ def generate_and_send_weekly_report(app_data):
 
         chats = list(dict.fromkeys([c for c in [PERSONAL_ID, CHANNEL_WEEKLY_REPORT_CATEGORIES, cat_info.get('report_channel')] if c]))
         send_telegram_message(WEEKLY_REPORT_BOT_TOKEN, chats, msg)
-        if cat_id in U_CATS:
-            send_telegram_message(get_exit_token() or WEEKLY_REPORT_BOT_TOKEN, [CHANNEL_EXIT_MAIN], msg)
 
     if total_all_transactions == 0:
         msg = f"گزارش هفتگی\nتعداد معاملات هفته 0\nتاریخ {current_date_str}"
