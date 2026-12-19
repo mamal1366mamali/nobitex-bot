@@ -784,6 +784,11 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     elif tag == 'w':
         parts.append("w")
         parts.append(str(word))
+    elif tag == 'v':
+        parts.append("v")
+        parts.append(str(word))
+        if coin_num and int(coin_num) > 1:
+            parts.append(str(int(coin_num)))
     elif tag:
         seq_num = int(coin_num) if (coin_num and int(coin_num) >= 1) else 1
         parts.append(f"{tag}{seq_num}")
@@ -793,6 +798,14 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
         if coin_num and int(coin_num) > 1:
             parts.append(str(int(coin_num)))
     return " ".join(parts)
+
+def get_display_tag(cat_id, release_flag=None):
+    """برگرداندن تگ نمایشی سرخط پیام: اگر معامله تگ خاص (w, u, x, y, z) نداشته باشد و جزو دسته v (30 تا 60%) باشد، تگ 'v' برمی‌گرداند."""
+    if release_flag:
+        return release_flag
+    if is_v_cat(cat_id):
+        return 'v'
+    return False
 
 def coin_is_z(trades, symbol, current_ts, today_str):
     sym = symbol.upper()
@@ -1277,7 +1290,7 @@ def has_normal_pumped_trade_24h(trades, symbol, current_ts):
     for t in trades:
         if (t.get('symbol') or '').upper() != sym:
             continue
-        if t.get('category_id') not in CAT_ORDER:
+        if t.get('category_id') not in NORMAL_60PLUS_CATS:
             continue
         if 'w' in parse_release_tags(t.get('release_entry')):
             continue
@@ -2879,14 +2892,14 @@ def process_markets(app_data):
                     exit_type, symbol, entry_level_cat_name(trade['entry'], trade['low'], cat_id), trade['growth'], neg_pct,
                     trade['low'], trade['high'], trade['entry'], trade['tp'], trade['stop'],
                     vol_str, start_date_str, end_date_str, duration_str, exit_label_global, trade_type, coin_num,
-                    trade.get('release_entry'), daily_tp_count=daily_tp_count, daily_stop_count=daily_stop_count, daily_net_pnl=daily_net_pnl
+                    get_display_tag(cat_id, trade.get('release_entry')), daily_tp_count=daily_tp_count, daily_stop_count=daily_stop_count, daily_net_pnl=daily_net_pnl
                 )
 
                 msg_cat = generate_exit_message(
                     exit_type, symbol, entry_level_cat_name(trade['entry'], trade['low'], cat_id), trade['growth'], neg_pct,
                     trade['low'], trade['high'], trade['entry'], trade['tp'], trade['stop'],
                     vol_str, start_date_str, end_date_str, duration_str, exit_label_cat, trade_type, coin_num,
-                    trade.get('release_entry'), daily_tp_count=daily_tp_count, daily_stop_count=daily_stop_count, daily_net_pnl=daily_net_pnl
+                    get_display_tag(cat_id, trade.get('release_entry')), daily_tp_count=daily_tp_count, daily_stop_count=daily_stop_count, daily_net_pnl=daily_net_pnl
                 )
 
                 save_data(app_data)
@@ -3011,7 +3024,7 @@ def process_markets(app_data):
                                         cascade_trade['global_entry_num'] = global_entry_count
                                         c_coin_num = get_coin_day_number(trades, cascade_trade, today_str)
                                         cascade_trade['coin_trade_num'] = c_coin_num
-                                        c_zflag = cascade_trade.get('release_entry')
+                                        c_zflag = get_display_tag(next_cat_id, cascade_trade.get('release_entry'))
 
                                         c_msg_main = generate_entry_message(
                                             'short', symbol, entry_level_cat_name(next_entry, cascade_trade['low'], next_cat_id),
@@ -3144,7 +3157,7 @@ def process_markets(app_data):
 
                             c_coin_num = get_coin_day_number(trades, cascade_trade, today_str)
                             cascade_trade['coin_trade_num'] = c_coin_num
-                            c_zflag = cascade_trade.get('release_entry')
+                            c_zflag = get_display_tag(p_cat_id, cascade_trade.get('release_entry'))
                             c_msg_main = generate_entry_message(
                                 'short', symbol, entry_level_cat_name(p_entry, cascade_trade['low'], p_cat_id),
                                 cascade_trade['growth'], cascade_trade['neg_pct'],
@@ -3187,6 +3200,19 @@ def process_markets(app_data):
             trades, symbol, current_ts, high_24h=high_24h, growth=growth, df=df)
         if locked:
             continue
+
+        # توضیحات بند 6 و نکته 3 دسته v: پس از TP دسته v، اگر قله جدید زد و رشد به 100%+ رسید وارد دسته y شود
+        if not release_tag and growth >= 100 and is_bottom_to_top_move(df):
+            for _vt in reversed(trades):
+                if (_vt.get('symbol') or '').upper() != symbol.upper():
+                    continue
+                if str(_vt.get('status') or '').lower() == 'tp' and is_v_cat(_vt.get('category_id')):
+                    _vts = float(_vt.get('close_timestamp') or _vt.get('open_timestamp') or 0)
+                    _vhi = float(_vt.get('high') or 0)
+                    if _vts > 0 and (current_ts - _vts) < 24 * 3600 and _vhi > 0 and high_24h > _vhi * 1.0001:
+                        release_tag = 'y'
+                        only_100plus = True
+                    break
 
         # بررسی قفل پس از TP دسته دابلیو (بند 8 و 9.2): تا 24 ساعت بدون قله جدید ورود دسته‌های شورت ممنوع است
         w_tp_locked, w_tp_new_peak, w_tp_peak_idx, had_recent_w_tp = get_w_tp_lock_state(
@@ -3520,6 +3546,14 @@ def process_markets(app_data):
                             stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
                             neg_pct = drop_to_percent(entry_drop)
                             should_enter = (current_close <= entry_price and current_close > tp_price)
+                            if should_enter and is_v_cat(cat_id):
+                                try:
+                                    _vh_idx = int(df['high'].astype(float).idxmax())
+                                    _v_post_low = float(df.loc[_vh_idx:, 'low'].astype(float).min())
+                                    if _v_post_low <= tp_price:
+                                        should_enter = False
+                                except Exception:
+                                    pass
                         else:
                             last_sub = prev_sub_trades[-1]
                             if last_sub.get('status') == 'tp':
@@ -3641,7 +3675,7 @@ def process_markets(app_data):
 
                 coin_num = get_coin_day_number(trades, new_trade, today_str)
                 new_trade['coin_trade_num'] = coin_num
-                release_flag = new_trade.get('release_entry')
+                release_flag = get_display_tag(cat_id, new_trade.get('release_entry'))
 
                 trade_growth = new_trade['growth']
                 trade_low = new_trade['low']
