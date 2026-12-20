@@ -797,8 +797,8 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     elif tag == 'w':
         parts.append("w")
         parts.append(str(word))
-    elif tag == 'v':
-        parts.append("v")
+    elif tag in ('v', 't'):
+        parts.append(tag)
         parts.append(str(word))
         if coin_num and int(coin_num) > 1:
             parts.append(str(int(coin_num)))
@@ -813,11 +813,13 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     return " ".join(parts)
 
 def get_display_tag(cat_id, release_flag=None):
-    """برگرداندن تگ نمایشی سرخط پیام: اگر معامله تگ خاص (w, u, x, y, z) نداشته باشد و جزو دسته v (30 تا 60%) باشد، تگ 'v' برمی‌گرداند."""
+    """برگرداندن تگ نمایشی سرخط پیام: اگر معامله تگ خاص نداشته باشد، برای 30-50% تگ 'v' و برای 60-1000+ تگ 't' برمی‌گرداند."""
     if release_flag:
         return release_flag
     if is_v_cat(cat_id):
         return 'v'
+    if is_t_cat(cat_id):
+        return 't'
     return False
 
 def coin_is_z(trades, symbol, current_ts, today_str):
@@ -1045,6 +1047,15 @@ def is_plus_100_cat(cat_id):
 
 def is_v_cat(cat_id):
     return cat_id in V_CATS
+
+T_CATS = {
+    "60_70", "70_80", "80_90", "90_100",
+    "100_200", "200_300", "300_400", "400_500", "500_600",
+    "600_700", "700_800", "800_900", "900_1000", "1000_plus"
+}
+
+def is_t_cat(cat_id):
+    return cat_id in T_CATS
 
 
 def is_w_cat(cat_id, release_flag=None):
@@ -2911,7 +2922,7 @@ def process_markets(app_data):
                                     if CAPITAL_MANAGEMENT_ENABLED:
                                         c_cap_ok, _c_cap_reason, c_cap_size = capital_check(
                                             symbol, next_entry, trades, leverage=c_leverage, app_data=app_data)
-                                    if c_cap_ok:
+                                    if c_cap_ok and not any((t.get('symbol') or '').upper() == symbol.upper() and t.get('status') == 'OPEN' for t in trades):
                                         cascade_trade = {
                                             'symbol': symbol,
                                             'category_id': next_cat_id,
@@ -3041,7 +3052,7 @@ def process_markets(app_data):
                             p_cap_ok, _p_cap_reason, p_cap_size = capital_check(
                                 symbol, p_entry, trades, leverage=p_lev, app_data=app_data)
 
-                        if p_cap_ok:
+                        if p_cap_ok and not any((t.get('symbol') or '').upper() == symbol.upper() and t.get('status') == 'OPEN' for t in trades):
                             cascade_trade = {
                                 'symbol': symbol,
                                 'category_id': p_cat_id,
@@ -3142,16 +3153,14 @@ def process_markets(app_data):
                         only_100plus = True
                     break
 
-        # بررسی قفل پس از TP دسته دابلیو (بند 8 و 9.2): تا 24 ساعت بدون قله جدید ورود دسته‌های شورت ممنوع است
-        w_tp_locked, w_tp_new_peak, w_tp_peak_idx, had_recent_w_tp = get_w_tp_lock_state(
-            trades, symbol, current_ts, df=df
-        )
+        # قفل زمانی پس از TP دسته w برداشته شده؛ ورود مجدد صرفاً با رعایت عدم معامله همزمان/تکراری انجام می‌شود
+        w_tp_locked, w_tp_new_peak, w_tp_peak_idx, had_recent_w_tp = (False, 0.0, -1, False)
 
         is_up_move = is_bottom_to_top_move(df)
         w_ref_high = float(high_24h)
         w_peak_idx = -1
         is_w_mode = False
-        if W_CATEGORY_ENABLED and not w_tp_locked:
+        if W_CATEGORY_ENABLED:
             # حالت 1: ورود اولیه دسته دابلیو (نوسان روزانه 1 تا 10 درصد و ریزش حداقل 15 درصد از سقف)
             if (
                 (not is_up_move)
@@ -3528,6 +3537,9 @@ def process_markets(app_data):
                     should_enter = False
 
             if should_enter:
+                if any((t.get('symbol') or '').upper() == symbol.upper() and t.get('status') == 'OPEN' for t in trades):
+                    should_enter = False
+                    break
                 if cascade_src and chain_cap_reached(trades, symbol, cascade_src):
                     should_enter = False
                     continue
@@ -3889,9 +3901,9 @@ def is_funding_stopped_open_trade(trade, cat_info, current_close, current_ts):
     except Exception:
         return False
 
-GROUP_ORDER = ("normal", "w", "v")
+GROUP_ORDER = ("t", "w", "v")
 GROUP_LABELS = {
-    "normal": "دسته عادی",
+    "t": "دسته t",
     "w": "دسته w",
     "v": "دسته v",
 }
@@ -3913,10 +3925,12 @@ def get_trade_group(cat_id, release_flag=None):
         return "w"
     tags = parse_release_tags(release_flag)
     if tags & {'y', 'x', 'z'}:
-        return "normal"
+        return "t"
     if is_v_cat(cat_id):
         return "v"
-    return "normal"
+    if is_t_cat(cat_id):
+        return "t"
+    return "t"
 
 def new_group_stats():
     return {
