@@ -241,32 +241,6 @@ CATEGORIES = {
         "leverage": 6,
         "enabled": True
     },
-    "u_drop": {
-        "name_fa": "ریزش منفی 25 %",
-        "entry_channel": "-1004290922830",
-        "report_channel": "",
-        "entry_drop": 0.25,
-        "tp_rise": 0.17,
-        "stop_drop": 0.145,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
-        "trade_type": "long",
-        "leverage": 6,
-        "enabled": False
-    },
-    "u_rise": {
-        "name_fa": "رشدی 1 الی 60 %",
-        "entry_channel": "-1004290922830",
-        "report_channel": "",
-        "entry_drop": 0.25,
-        "tp_rise": 0.17,
-        "stop_drop": 0.145,
-        "tp_drop": 0.17,
-        "stop_rise": 0.145,
-        "trade_type": "long",
-        "leverage": 6,
-        "enabled": False
-    }
 }
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -799,9 +773,6 @@ def parse_release_tags(val):
     for token in s.split():
         if token in ('w', 'x', 'y', 'z', 'u'):
             tags.add(token)
-        elif token in ('u_drop', 'u_rise'):
-            tags.add('u')
-            tags.add(token)
         elif token in ('wz', 'wx', 'wy'):
             tags.add('w')
             tags.add(token[1])
@@ -809,33 +780,7 @@ def parse_release_tags(val):
             tags.add(token)
     return tags
 
-def get_u_rise_entry_drop(growth):
-    try:
-        g = float(growth or 0)
-    except Exception:
-        g = 0.0
-    if g >= 50.0:
-        return 0.33
-    elif g >= 40.0:
-        return 0.30
-    return 0.25
 
-def format_u_rise_bracket(growth):
-    try:
-        g = float(growth or 0)
-    except Exception:
-        g = 0.0
-    if g < 10.0:
-        return "مثبت 1 الی 10 درصد"
-    elif g < 20.0:
-        return "مثبت 10 الی 20 درصد"
-    elif g < 30.0:
-        return "مثبت 20 الی 30 درصد"
-    elif g < 40.0:
-        return "مثبت 30 الی 40 درصد"
-    elif g < 50.0:
-        return "مثبت 40 الی 50 درصد"
-    return "مثبت 50 الی 60 درصد"
 
 def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     prefix = str(int(daily_count)) if (daily_count and int(daily_count) >= 1) else ""
@@ -849,13 +794,6 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     parts = []
     if prefix:
         parts.append(prefix)
-    if tag in ('u_drop', 'u_rise', 'u'):
-        w_str = str(word).strip().lower()
-        if w_str in ('tp', 'stop'):
-            parts.append(f"u خرید {word}")
-        else:
-            mode_fa = "ریزشی" if tag == 'u_drop' else "رشدی"
-            parts.append(f"u خرید {mode_fa}")
     elif tag == 'w':
         parts.append("w")
         parts.append(str(word))
@@ -971,11 +909,6 @@ def compute_w_context(symbol, df_24h, peak_idx, current_utc_ts=None):
 
 def format_growth_or_drop_line(cat_name, growth, low, high, release_flag=False, entry=None, tp=None, exit_price=None, w_info=None):
     tags = parse_release_tags(release_flag)
-    if 'u_drop' in tags:
-        return "دسته بندی ریزش منفی 25 %"
-    if 'u_rise' in tags:
-        bracket = format_u_rise_bracket(growth)
-        return f"دسته بندی رشد {bracket} میزان رشد +{float(growth or 0):.2f} %"
     if 'w' in tags:
         parts = []
         if isinstance(w_info, dict):
@@ -1113,7 +1046,6 @@ def is_plus_100_cat(cat_id):
 def is_v_cat(cat_id):
     return cat_id in V_CATS
 
-U_CATS = {"u_drop", "u_rise"}
 
 def is_w_cat(cat_id, release_flag=None):
     if cat_id == "w_drop":
@@ -1122,12 +1054,6 @@ def is_w_cat(cat_id, release_flag=None):
         return True
     return False
 
-def is_u_cat(cat_id, release_flag=None):
-    if cat_id in U_CATS:
-        return True
-    if release_flag and 'u' in parse_release_tags(release_flag):
-        return True
-    return False
 
 def get_closed_trade_pnl_rounded(cat_id, status, release_flag=None):
     """سود و ضرر گرد شده برای محاسبات و خروجی:
@@ -1312,13 +1238,11 @@ CATEGORY_TP_CAP = {
     '900_1000': 4,
     '1000_plus': 4,
     'w_drop': 1,
-    'u_drop': 1,
-    'u_rise': 1,
 }
 
 def get_chain_tp_cap(start_cat, release_flag=None):
     tags = parse_release_tags(release_flag)
-    if 'w' in tags or start_cat == 'w_drop' or 'u' in tags or start_cat in U_CATS:
+    if 'w' in tags or start_cat == 'w_drop':
         return 1
     return CATEGORY_TP_CAP.get(start_cat, 3)
 
@@ -1623,7 +1547,7 @@ def has_normal_60plus_trade_48h(trades, symbol, current_ts):
             continue
         if t.get('category_id') not in NORMAL_60PLUS_CATS:
             continue
-        if 'w' in parse_release_tags(t.get('release_entry')) or 'u' in parse_release_tags(t.get('release_entry')):
+        if 'w' in parse_release_tags(t.get('release_entry')):
             continue
         try:
             ref_ts = float(t.get('open_timestamp') or t.get('close_timestamp') or 0)
@@ -1656,130 +1580,7 @@ def is_real_48h_growth_over_limit(symbol, peak_ts_utc, high_val, max_growth=40.0
     except Exception:
         return False
 
-def detect_u_mode(df, symbol=None):
-    """تشخیص شرایط ورود دسته u (لانگ) در دو حالت:
-    حالت 1 (u_drop - ریزشی): ریزش حداقل 25% از سقف، در حالی که پیش از ریزش اختلاف سقف تا کف بین 1 تا 10 درصد بوده و از سقف به پایین محاسبه می‌شود.
-    حالت 2 (u_rise - رشدی): رشد واقعی از کف به سقف بین 1 تا 40 درصد (با کنترل کف 48 ساعته) و سپس ریزش حداقل 25% از سقف.
-    خروجی: (u_cat_id, ref_high, u_growth_pct, peak_idx) یا (None, 0.0, 0.0, -1)"""
-    try:
-        if df is None or len(df) < 2:
-            return None, 0.0, 0.0, -1
-        highs = df['high'].astype(float)
-        lows = df['low'].astype(float)
-        opens = df['open'].astype(float)
-        closes = df['close'].astype(float)
 
-        high_idx = int(highs.idxmax())
-        high_val = float(highs.loc[high_idx])
-        if high_val <= 0:
-            return None, 0.0, 0.0, -1
-
-        post_low = float(lows.loc[high_idx:].min())
-        if post_low <= 0:
-            return None, 0.0, 0.0, -1
-
-        drop_from_high = ((high_val - post_low) / high_val) * 100.0
-        if drop_from_high < 25.0:
-            return None, 0.0, 0.0, -1
-
-        # کف پیش از ریزش (بدون لحاظ کردن شدوی ریزش در خود کندل سقف)
-        if high_idx > 0:
-            pre_slice = df.loc[:high_idx - 1]
-            pre_low_idx = int(pre_slice['low'].astype(float).idxmin())
-            pre_low_candles = float(pre_slice.loc[pre_low_idx, 'low'])
-            high_open = float(opens.loc[high_idx])
-            if high_open > 0 and high_open < pre_low_candles:
-                pre_low = high_open
-            else:
-                pre_low = pre_low_candles
-            # اگر کندل سقف خودش رشد صعودی داشته و پس از آن ریزش کرده، کف خودش نیز قبل از سقف بوده است
-            if float(closes.loc[high_idx]) >= high_open and float(lows.loc[high_idx]) > 0:
-                if float(lows.loc[high_idx]) < pre_low:
-                    pre_low = float(lows.loc[high_idx])
-                    pre_low_idx = high_idx
-        else:
-            high_open = float(opens.loc[0])
-            c0_low = float(lows.loc[0])
-            c0_close = float(closes.loc[0])
-            pre_low_idx = 0
-            c0_drop_pct = ((high_val - c0_low) / high_val) * 100.0 if (c0_low > 0 and high_val > 0) else 0.0
-            # اگر در همان کندل اول ریزش شدید (حداقل 15% یا کندل قرمز بیش از 10%) شروع شده باشد،
-            # کف همان کندل جزئی از ریزش است و اوپن کندل اول مبنای قبل از ریزش قرار می‌گیرد
-            if c0_drop_pct >= 15.0 or (c0_close < high_open and c0_drop_pct > 10.0):
-                pre_low = high_open if high_open > 0 else c0_low
-            else:
-                pre_low = c0_low
-                if high_val > 0 and ((high_val - pre_low) / high_val) * 100.0 < 1.0:
-                    non_crash = lows[lows > high_val * 0.85]
-                    if len(non_crash) > 0:
-                        pre_low = min(pre_low, float(non_crash.min()))
-
-        if pre_low <= 0:
-            return None, 0.0, 0.0, -1
-
-        pre_rise_pct = ((high_val - pre_low) / pre_low) * 100.0
-        pre_drop_pct = ((high_val - pre_low) / high_val) * 100.0
-
-        if pre_rise_pct > 60.0:
-            return None, 0.0, 0.0, -1
-
-        # حالت 2 (u_rise - رشدی) برای بازه 10 تا 60 درصد (فیلتر رشد 48 ساعته فعلاً غیرفعال)
-        if pre_rise_pct > 10.0:
-            req_drop = get_u_rise_entry_drop(pre_rise_pct) * 100.0
-            if drop_from_high < req_drop:
-                return None, 0.0, 0.0, -1
-            if pre_low_idx < high_idx or (pre_low_idx == high_idx and float(closes.loc[high_idx]) >= float(opens.loc[high_idx])):
-                return "u_rise", high_val, pre_rise_pct, high_idx
-            return None, 0.0, 0.0, -1
-
-        # بازه 1 تا 10 درصد: تفکیک ریزشی (سقف به پایین) از رشدی (کف به سقف)
-        if 1.0 <= pre_drop_pct <= 10.0 or 1.0 <= pre_rise_pct <= 10.0:
-            is_pre_up = (
-                high_idx > 0
-                and pre_low_idx < high_idx
-                and float(closes.loc[high_idx - 1]) > float(opens.iloc[0]) * 1.005
-            )
-            if is_pre_up and 1.0 <= pre_rise_pct <= 10.0:
-                return "u_rise", high_val, pre_rise_pct, high_idx
-            if 1.0 <= pre_drop_pct <= 10.0 or 1.0 <= pre_rise_pct <= 10.0:
-                return "u_drop", high_val, drop_from_high, high_idx
-
-        return None, 0.0, 0.0, -1
-    except Exception:
-        return None, 0.0, 0.0, -1
-
-def get_u_tp_lock_state(trades, symbol, current_ts, df=None):
-    """جلوگیری از ورود مجدد و تکراری دسته u پس از TP در 24 ساعت اخیر مگر با ثبت قله جدید واقعی"""
-    sym = symbol.upper()
-    u_tps = []
-    last_stop_ts = 0.0
-    for t in trades:
-        if (t.get('symbol') or '').upper() != sym:
-            continue
-        st = str(t.get('status') or '').lower()
-        try:
-            cts = float(t.get('close_timestamp') or t.get('open_timestamp') or 0)
-        except Exception:
-            cts = 0.0
-        if st == 'stop' and cts > last_stop_ts:
-            last_stop_ts = cts
-        if st == 'tp' and is_u_cat(t.get('category_id'), t.get('release_entry')) and cts > 0:
-            u_tps.append((cts, t))
-    if not u_tps:
-        return False
-    u_tps.sort(key=lambda x: x[0])
-    last_ts, last_tp = u_tps[-1]
-    if last_stop_ts > last_ts:
-        return False
-    if (current_ts - last_ts) >= 24 * 3600:
-        return False
-    ref_high = max(
-        float(last_tp.get('tp_high') or 0),
-        float(last_tp.get('high') or 0),
-        float(last_tp.get('entry') or 0),
-    )
-    new_peak_val, _ = find_new_peak_after(df, last_ts - 12600.0, ref_high)
-    return new_peak_val <= 0
 
 def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None, df=None):
     sym = symbol.upper()
@@ -1874,7 +1675,6 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
 
     last_stop_tags = parse_release_tags(last_stop_trade.get('release_entry'))
     was_w_stop = is_w_cat(last_stop_trade.get('category_id'), last_stop_trade.get('release_entry'))
-    was_u_stop = is_u_cat(last_stop_trade.get('category_id'), last_stop_trade.get('release_entry'))
     has_w_origin = ('w' in last_stop_tags) or was_w_stop
 
     def _tag_with_origin(base_tag):
@@ -1887,30 +1687,23 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
         is_plus_100_cat(last_stop_trade.get('category_id'))
         or float(last_stop_trade.get('growth') or 0) >= 100
     )
-    was_v_stop = is_v_cat(last_stop_trade.get('category_id')) and (not was_w_stop) and (not was_u_stop)
+    was_v_stop = is_v_cat(last_stop_trade.get('category_id')) and (not was_w_stop)
     is_x_mode = (
         bool(last_stop_tags & {'y', 'z', 'x'})
         or prev_stop_within_24h
     )
 
-    # دسته یو (بند 6): اگر استاپ شد وارد دسته x می‌شود و تا 24 ساعت قفل است، پس از 24 ساعت وارد دسته‌های معاملات می‌شود
-    if was_u_stop:
-        if age < 24 * 3600:
-            return True, False, True, 'x', 0.0
-        return False, False, False, '', 0.0
 
-    # دسته دابلیو (بند 7): اگر استاپ شد جز دسته x قرار می‌گیرد و تا 24 ساعت آینده تحت هیچ شرایطی وارد معامله نمی‌شود؛
-    # پس از 24 ساعت فقط در صورت ثبت قله جدید مجاز به ورود به دسته رشدی یا مجدداً دسته دابلیو است
+    # دسته دابلیو: اگر یکبار استاپ خورد، به شرط زدن قله جدید وارد z یا y شود؛
+    # محدودیت تکرار فقط روی همان نقطه ورود/خروج است نه کل دسته‌های دیگر
     if was_w_stop:
-        if age < 24 * 3600:
-            return True, False, True, 'x', 0.0
-        if age >= 48 * 3600:
-            return False, False, False, '', 0.0
         ref_high = max(last_high, last_x_high)
-        np_val, _ = find_new_peak_after(df, max(last_ts, last_x_close_ts) - 12600.0, ref_high)
-        if np_val <= 0:
-            return True, False, True, 'x', 0.0
-        return False, False, True, '', 0.0
+        has_new_peak_w = (ref_high <= 0) or (cur_high > ref_high * 1.0001)
+        if not has_new_peak_w:
+            return True, False, True, 'w_same_lock', 0.0
+        if (not was_100plus_stop) and cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
+            return False, True, True, 'y', 0.0
+        return False, False, True, 'z', 0.0
 
     if is_x_mode:
         if age < 24 * 3600:
@@ -2377,7 +2170,6 @@ def check_delist_announcements(app_data, trades, current_ts):
 CAPITAL_MANAGEMENT_ENABLED = False
 CRITICAL_CLOSE_ENABLED = False
 W_CATEGORY_ENABLED = True
-U_CATEGORY_ENABLED = False
 CRITICAL_OPEN_LIMIT = 48
 CRITICAL_CLOSE_COUNT = 3
 
@@ -2996,7 +2788,7 @@ def process_markets(app_data):
                 trade['duration_str'] = duration_str
 
                 trade_lev = trade.get('leverage') or cat_info.get('leverage', 4)
-                if (is_v_cat(cat_id) or is_w_cat(cat_id, trade.get('release_entry')) or is_u_cat(cat_id, trade.get('release_entry'))) and exit_type in ('tp', 'stop'):
+                if (is_v_cat(cat_id) or is_w_cat(cat_id, trade.get('release_entry')) or False) and exit_type in ('tp', 'stop'):
                     pnl = get_closed_trade_pnl_rounded(cat_id, exit_type, trade.get('release_entry'))
                 elif trade_type == 'short':
                     pnl = calculate_short_pnl(trade['entry'], exit_price, leverage=trade_lev)
@@ -3386,15 +3178,6 @@ def process_markets(app_data):
                     except Exception:
                         pass
 
-        # تشخیص شرایط دسته u (لانگ ریزشی یا لانگ رشدی)
-        u_cat_id, u_ref_high, u_growth_pct, u_peak_idx = (None, 0.0, 0.0, -1)
-        if U_CATEGORY_ENABLED and (not only_100plus) and (not get_u_tp_lock_state(trades, symbol, current_ts, df=df)):
-            u_cat_id, u_ref_high, u_growth_pct, u_peak_idx = detect_u_mode(df, symbol=symbol)
-            # شرط ۳: جلوگیری از ورود ارزهای پامپ‌شده (رشد 24 ساعته بالای 60% یا معامله در دسته‌های عادی 60%+ در 48 ساعت اخیر) به دسته u رشدی
-            if u_cat_id == "u_rise":
-                if growth > 60.0 or has_normal_60plus_trade_48h(trades, symbol, current_ts):
-                    u_cat_id, u_ref_high, u_growth_pct, u_peak_idx = (None, 0.0, 0.0, -1)
-
         short_active_cats = []
         if not w_tp_locked and not in_pending_cascade:
             if is_w_mode:
@@ -3403,8 +3186,6 @@ def process_markets(app_data):
                 short_active_cats = list(valid_cats)
 
         active_cats = list(short_active_cats)
-        if u_cat_id:
-            active_cats.append(u_cat_id)
 
         if not active_cats:
             continue
@@ -3445,30 +3226,7 @@ def process_markets(app_data):
             rel_tags = parse_release_tags(cat_release_tag)
             is_fixed = cat_info.get('is_fixed', False)
             fast_exit_type = None
-            if cat_id in U_CATS:
-                u_hi = float(u_ref_high if u_ref_high > 0 else high_24h)
-                u_drop_val = get_u_rise_entry_drop(u_growth_pct) if cat_id == 'u_rise' else cat_info['entry_drop']
-                entry_price = round_price(u_hi * (1 - u_drop_val))
-                tp_price = round_price(entry_price * (1 + cat_info['tp_rise']))
-                stop_price = round_price(entry_price * (1 - cat_info['stop_drop']))
-                neg_pct = drop_to_percent(u_drop_val)
-                # شرط ۲: ورود فقط روی اولین ریزش از قله به سمت نقطه ورود (قبل از آن به استاپ یا پایین‌تر نرسیده باشد)
-                try:
-                    u_post_low = float(df.loc[u_peak_idx:, 'low'].astype(float).min()) if u_peak_idx >= 0 else float(low_24h)
-                except Exception:
-                    u_post_low = float(low_24h)
-                should_enter = (
-                    entry_price > 0
-                    and current_close <= entry_price
-                    and current_close > stop_price
-                    and current_close < tp_price
-                    and u_post_low > stop_price
-                )
-                cat_eff_high = u_hi
-                cat_eff_growth = float(u_growth_pct)
-                cat_release_tag = cat_id
-                rel_tags = parse_release_tags(cat_id)
-            elif is_w_mode and cat_id == 'w_drop':
+            if is_w_mode and cat_id == 'w_drop':
                 w_entry_drop = 0.15
                 w_tp_drop = cat_info['tp_drop']
                 w_stop_rise = cat_info['stop_rise']
@@ -3765,7 +3523,7 @@ def process_markets(app_data):
                     should_enter = (current_close >= entry_price and current_close < tp_price)
 
             # بررسی کراس واقعی نقطه ورود در کندل‌های ۱ دقیقه‌ای ۵–۶ دقیقه اخیر برای دسته‌های بعد از استاپ (y, z, x)
-            if should_enter and entry_price > 0 and equality_required and not (is_w_mode and cat_id == 'w_drop') and cat_id not in U_CATS:
+            if should_enter and entry_price > 0 and equality_required and not (is_w_mode and cat_id == 'w_drop'):
                 if not crossed_entry_in_recent_1m(symbol, entry_price, current_close=current_close, lookback_minutes=8):
                     should_enter = False
 
@@ -3778,7 +3536,7 @@ def process_markets(app_data):
                     handle_critical_open_trades(trades, market_overview, current_ts, pending_cascades=pending_cascades)
 
                 eff_rel_tags = rel_tags | (parse_release_tags(cascade_src.get('release_entry')) if cascade_src else set())
-                if 'w' in eff_rel_tags or 'u' in eff_rel_tags or cat_id in U_CATS:
+                if 'w' in eff_rel_tags:
                     entry_leverage = cat_info.get('leverage', 6)
                 elif 'x' in eff_rel_tags:
                     entry_leverage = 4
@@ -3859,7 +3617,7 @@ def process_markets(app_data):
                     w_info=new_trade.get('w_info')
                 )
 
-                bot_token = SELL_BOT_TOKEN if (trade_type == 'short' or cat_id in U_CATS) else (BUY_BOT_TOKEN or SELL_BOT_TOKEN)
+                bot_token = SELL_BOT_TOKEN if (trade_type == 'short') else (BUY_BOT_TOKEN or SELL_BOT_TOKEN)
 
                 save_data(app_data)
                 send_telegram_message(bot_token, [PERSONAL_ID, cat_info['entry_channel']], msg_main)
@@ -4016,8 +3774,6 @@ SHORT_CAT_NAMES = {
     "900_1000": "900 ٪",
     "1000_plus": "1000+ ٪",
     "w_drop": "w -15 ٪",
-    "u_drop": "u ریزشی -25 ٪",
-    "u_rise": "u رشدی 1 تا 60 ٪",
 }
 
 def cat_display_name(cat_id):
@@ -4153,8 +3909,6 @@ def get_trade_group(cat_id, release_flag=None):
     - w: دسته w (ریزش -15٪)
     - normal: دسته‌های عادی 60 تا 1000+ و همچنین دسته‌های y، x و z
     - v: دسته‌های 30، 40 و 50 درصد"""
-    if is_u_cat(cat_id, release_flag):
-        return "u"
     if is_w_cat(cat_id, release_flag):
         return "w"
     tags = parse_release_tags(release_flag)
@@ -4254,7 +4008,7 @@ def build_counts_categories(cat_stats, week=False, month=False):
 
     order_map = {cid: idx for idx, cid in enumerate(GROWTH_CAT_ORDER)}
     ranked = [(cid, st) for cid, st in cat_stats.items()
-              if cid not in U_CATS and (st['tp'] + st['stop'] + open_count(st)) > 0]
+              if (st['tp'] + st['stop'] + open_count(st)) > 0]
     ranked.sort(key=lambda x: order_map.get(x[0], 999))
 
     out = ''
@@ -4482,8 +4236,6 @@ def generate_and_send_daily_report(app_data, target_date=None):
     report_now_ts = get_iran_ts()
 
     for t in trades:
-        if is_u_cat(t.get('category_id'), t.get('release_entry')):
-            continue
         cat_id = 'w_drop' if is_w_cat(t.get('category_id'), t.get('release_entry')) else (t.get('category_id') or '30_40')
         if cat_id not in cat_stats:
             cat_id = '30_40'
@@ -4590,8 +4342,6 @@ def generate_and_send_daily_report(app_data, target_date=None):
     for t in trades:
         if t.get('status') not in ('tp', 'stop'):
             continue
-        if is_u_cat(t.get('category_id'), t.get('release_entry')):
-            continue
         cid = 'w_drop' if is_w_cat(t.get('category_id'), t.get('release_entry')) else (t.get('category_id') or '30_40')
         if cid not in cat_closed_history:
             cid = '30_40'
@@ -4607,8 +4357,6 @@ def generate_and_send_daily_report(app_data, target_date=None):
         hist['count'] += 1
 
     for cat_id, stats in cat_stats.items():
-        if cat_id in U_CATS:
-            continue
         total = stats['tp'] + stats['stop'] + stats['opening']
         total_all_transactions += total
         cat_info = CATEGORIES[cat_id]
@@ -4623,10 +4371,6 @@ def generate_and_send_daily_report(app_data, target_date=None):
 
         if cat_id == 'w_drop':
             cat_title = f"دسته w ({cat_info['name_fa']})"
-        elif cat_id == 'u_drop':
-            cat_title = f"دسته u خرید ریزشی ({cat_info['name_fa']})"
-        elif cat_id == 'u_rise':
-            cat_title = f"دسته u خرید رشدی ({cat_info['name_fa']})"
         else:
             cat_title = f"میزان رشد مثبت {cat_info['name_fa'].replace('+','')}"
         msg = f"گزارش روز {cat_title}\n"
@@ -4701,8 +4445,6 @@ def generate_and_send_weekly_report(app_data):
     group_stats = new_group_stats()
 
     for t in trades:
-        if is_u_cat(t.get('category_id'), t.get('release_entry')):
-            continue
         cat_id = 'w_drop' if is_w_cat(t.get('category_id'), t.get('release_entry')) else (t.get('category_id') or '30_40')
         if cat_id not in cat_stats:
             cat_id = '30_40'
@@ -4778,8 +4520,6 @@ def generate_and_send_weekly_report(app_data):
 
     total_all_transactions = 0
     for cat_id, stats in cat_stats.items():
-        if cat_id in U_CATS:
-            continue
         total = stats['tp'] + stats['stop'] + stats['opening']
         total_all_transactions += total
         if total == 0:
@@ -4790,10 +4530,6 @@ def generate_and_send_weekly_report(app_data):
 
         if cat_id == 'w_drop':
             cat_title = f"دسته w ({cat_info['name_fa']})"
-        elif cat_id == 'u_drop':
-            cat_title = f"دسته u خرید ریزشی ({cat_info['name_fa']})"
-        elif cat_id == 'u_rise':
-            cat_title = f"دسته u خرید رشدی ({cat_info['name_fa']})"
         else:
             cat_title = f"میزان رشد مثبت {cat_info['name_fa'].replace('+','')}"
         msg = f"گزارش هفتگی\n{cat_title}\n"
@@ -4831,8 +4567,6 @@ def generate_and_send_monthly_report(app_data):
     group_stats = new_group_stats()
 
     for t in trades:
-        if is_u_cat(t.get('category_id'), t.get('release_entry')):
-            continue
         cat_id = 'w_drop' if is_w_cat(t.get('category_id'), t.get('release_entry')) else (t.get('category_id') or '30_40')
         if cat_id not in cat_stats:
             cat_id = '30_40'
