@@ -32,7 +32,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797812142
+            "last_seen_ts": 1797812445
         },
         {
             "symbol": "CYS_USDT",
@@ -56,7 +56,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797812142
+            "last_seen_ts": 1797812445
         },
         {
             "symbol": "0G_USDT",
@@ -85,7 +85,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797812142
+            "last_seen_ts": 1797812445
         },
         {
             "symbol": "GENIUS_USDT",
@@ -114,7 +114,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797812142
+            "last_seen_ts": 1797812445
         },
         {
             "symbol": "EDEN_USDT",
@@ -143,7 +143,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797812142
+            "last_seen_ts": 1797812445
         },
         {
             "symbol": "JELLYJELLY_USDT",
@@ -167,14 +167,42 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797812142
+            "last_seen_ts": 1797812445
+        },
+        {
+            "symbol": "SAPIEN_USDT",
+            "category_id": "w_drop",
+            "growth": 19.099590723055933,
+            "low": 0.03665,
+            "high": 0.04365,
+            "leg": null,
+            "entry": 0.0371,
+            "tp": 0.03395,
+            "stop": 0.04248,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/30",
+            "open_timestamp": 1797812445,
+            "open_date_str": "1405 09 30 ساعت 00 : 20 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "release_entry": "w",
+            "w_info": {
+                "pre_trend": "خرسی -4.81٪",
+                "drop_duration": "23 ساعت و 50 دقیقه"
+            },
+            "cat_entry_num": 1,
+            "global_entry_num": 2,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 221,
-        "down": 566,
-        "ts": 1797798671.0501425,
+        "up": 213,
+        "down": 574,
+        "ts": 1797799854.8403578,
         "total": 790,
         "counted": 787
     }
