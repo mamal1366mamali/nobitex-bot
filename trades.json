@@ -32,7 +32,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "CYS_USDT",
@@ -56,7 +56,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "0G_USDT",
@@ -85,7 +85,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "GENIUS_USDT",
@@ -114,7 +114,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "EDEN_USDT",
@@ -143,7 +143,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "JELLYJELLY_USDT",
@@ -167,7 +167,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "SAPIEN_USDT",
@@ -196,7 +196,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797816344
+            "last_seen_ts": 1797816668
         },
         {
             "symbol": "ONDO_USDT",
@@ -224,15 +224,39 @@
             },
             "cat_entry_num": 2,
             "global_entry_num": 3,
+            "coin_trade_num": 1,
+            "last_seen_ts": 1797816668
+        },
+        {
+            "symbol": "RESOLV_USDT",
+            "category_id": "60_70",
+            "growth": 61.14942528735633,
+            "low": 0.0087,
+            "high": 0.01402,
+            "leg": null,
+            "entry": 0.01122,
+            "tp": 0.008864,
+            "stop": 0.01346,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/30",
+            "open_timestamp": 1797816668,
+            "open_date_str": "1405 09 30 ساعت 01 : 31 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 4,
             "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 139,
-        "down": 646,
-        "ts": 1797803747.899334,
+        "up": 130,
+        "down": 656,
+        "ts": 1797804070.6163273,
         "total": 790,
-        "counted": 785
+        "counted": 786
     }
 }
