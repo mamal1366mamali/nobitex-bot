@@ -56,7 +56,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "BLESS_USDT",
@@ -80,7 +80,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "CLO_USDT",
@@ -162,7 +162,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "O1_USDT",
@@ -271,7 +271,7 @@
             "cat_entry_num": 6,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "MMT_USDT",
@@ -411,7 +411,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "EDEN_USDT",
@@ -435,7 +435,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "LISTA_USDT",
@@ -515,7 +515,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "PIEVERSE_USDT",
@@ -540,7 +540,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "HANA_USDT",
@@ -678,7 +678,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 12,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "JELLYJELLY_USDT",
@@ -902,7 +902,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "JCT_USDT",
@@ -927,7 +927,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "AKE_USDT",
@@ -980,7 +980,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "ZIL_USDT",
@@ -1034,7 +1034,7 @@
             "cat_entry_num": 7,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         },
         {
             "symbol": "HANA_USDT",
@@ -1088,28 +1088,10 @@
             "cat_entry_num": 9,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797795344
+            "last_seen_ts": 1797795654
         }
     ],
-    "pending_cascades": {
-        "MMT_USDT": {
-            "symbol": "MMT_USDT",
-            "category_id": "50_60",
-            "start_cat": "50_60",
-            "step": 2,
-            "growth": 52.2911051212938,
-            "low": 0.1484,
-            "high": 0.226,
-            "entry": 0.1808,
-            "tp": 0.1573,
-            "stop": 0.217,
-            "neg_pct": 20,
-            "leverage": 4,
-            "release_entry": "",
-            "tp_close_ts": 1797752146,
-            "expires_ts": 1797795346
-        }
-    },
+    "pending_cascades": {},
     "market_state": {
         "up": 149,
         "down": 638,
