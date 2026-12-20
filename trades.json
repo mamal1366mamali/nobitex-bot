@@ -32,7 +32,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797808250
+            "last_seen_ts": 1797808550
         },
         {
             "symbol": "CYS_USDT",
@@ -56,7 +56,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797808250
+            "last_seen_ts": 1797808550
         },
         {
             "symbol": "0G_USDT",
@@ -85,7 +85,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797808250
+            "last_seen_ts": 1797808550
         },
         {
             "symbol": "GENIUS_USDT",
@@ -114,15 +114,43 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797808250
+            "last_seen_ts": 1797808550
+        },
+        {
+            "symbol": "EDEN_USDT",
+            "category_id": "w_drop",
+            "growth": 19.59303221828272,
+            "low": 0.06487,
+            "high": 0.07758,
+            "leg": null,
+            "entry": 0.06594,
+            "tp": 0.06034,
+            "stop": 0.0755,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/29",
+            "open_timestamp": 1797808550,
+            "open_date_str": "1405 09 29 ساعت 23 : 15 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "release_entry": "w",
+            "w_info": {
+                "pre_trend": "گاوی +21.66٪",
+                "drop_duration": "23 ساعت و 45 دقیقه"
+            },
+            "cat_entry_num": 4,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 203,
-        "down": 579,
-        "ts": 1797793278.8831506,
+        "up": 200,
+        "down": 586,
+        "ts": 1797795956.0960495,
         "total": 790,
-        "counted": 782
+        "counted": 786
     }
 }
