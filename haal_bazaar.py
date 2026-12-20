@@ -583,6 +583,28 @@ def _pnl_text(val):
         return f"ضرر {abs(iv)} ٪"
     return "0 ٪"
 
+V_CATS = {"30_40", "40_50", "50_60"}
+
+def _is_v_or_w_trade(trade):
+    cat_id = str(trade.get("category_id") or "").strip()
+    if cat_id in V_CATS or cat_id == "w_drop":
+        return True
+    rel = trade.get("release_entry")
+    if rel and rel is not True:
+        tokens = str(rel).strip().lower().split()
+        for tok in tokens:
+            if tok == "w" or tok in ("wz", "wx", "wy"):
+                return True
+    return False
+
+def _closed_trade_pnl_rounded(trade):
+    st = str(trade.get("status") or "").lower()
+    if st == "tp":
+        return 50.0 if _is_v_or_w_trade(trade) else 100.0
+    if st == "stop":
+        return -100.0
+    return 0.0
+
 def get_trades_status_message(prices, stats_data):
     t_data = load_trades_data()
     trades = t_data.get("trades", [])
@@ -592,6 +614,7 @@ def get_trades_status_message(prices, stats_data):
 
     tp_today = 0
     stop_today = 0
+    daily_net_pnl = 0.0
     open_today = 0
     open_today_pnl = 0.0
 
@@ -609,6 +632,7 @@ def get_trades_status_message(prices, stats_data):
                     tp_today += 1
                 else:
                     stop_today += 1
+                daily_net_pnl += _closed_trade_pnl_rounded(t)
         elif status == "OPEN":
             sym = str(t.get("symbol") or "").lower().replace("_usdt", "").replace("usdt", "")
             cur_price = prices.get(sym) or stats_data.get(sym, {}).get("lastPrice", 0)
@@ -631,11 +655,14 @@ def get_trades_status_message(prices, stats_data):
                     oldest_date = o_date
 
     total_today = tp_today + stop_today + open_today
-    diff = tp_today - stop_today
-    if diff > 0:
-        diff_str = f"tp {diff}"
-    elif diff < 0:
-        diff_str = f"stop {abs(diff)}"
+    diff_units = round(daily_net_pnl / 100.0, 2)
+    if diff_units > 0:
+        val_str = str(int(diff_units)) if float(diff_units).is_integer() else f"{diff_units:g}"
+        diff_str = f"tp {val_str}"
+    elif diff_units < 0:
+        abs_u = abs(diff_units)
+        val_str = str(int(abs_u)) if float(abs_u).is_integer() else f"{abs_u:g}"
+        diff_str = f"stop {val_str}"
     else:
         diff_str = "0"
 
@@ -643,7 +670,7 @@ def get_trades_status_message(prices, stats_data):
     msg = (
         f"وضعیت ربات: {bot_state}\n"
         f"تعداد معاملات امروز تا این لحظه {total_today}\n"
-        f"tp {tp_today} stop {stop_today} خروجی {diff_str}\n"
+        f"tp {tp_today} stop {stop_today} خروجی {diff_str} ({_pnl_text(daily_net_pnl)})\n"
         f"open {open_today} {_pnl_text(open_today_pnl)}\n"
     )
 
