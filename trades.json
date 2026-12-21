@@ -32,7 +32,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "CYS_USDT",
@@ -56,7 +56,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "0G_USDT",
@@ -85,7 +85,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "GENIUS_USDT",
@@ -114,7 +114,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "EDEN_USDT",
@@ -143,7 +143,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "JELLYJELLY_USDT",
@@ -200,7 +200,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "ONDO_USDT",
@@ -229,7 +229,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "RESOLV_USDT",
@@ -253,7 +253,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "FORM_USDT",
@@ -282,7 +282,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "ZIL_USDT",
@@ -311,7 +311,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "TAC_USDT",
@@ -406,7 +406,7 @@
             "cat_entry_num": 7,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "SKYAI_USDT",
@@ -430,7 +430,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "MMT_USDT",
@@ -459,7 +459,7 @@
             "cat_entry_num": 8,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "EGLD_USDT",
@@ -488,7 +488,7 @@
             "cat_entry_num": 9,
             "global_entry_num": 12,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797844847
+            "last_seen_ts": 1797845144
         },
         {
             "symbol": "CLO_USDT",
@@ -521,14 +521,42 @@
             "close_date_str": "1405 09 30 ساعت 08 : 45 دقیقه",
             "tp_high": 0.05258,
             "duration_str": "5 دقیقه"
+        },
+        {
+            "symbol": "GRVT_USDT",
+            "category_id": "w_drop",
+            "growth": 17.92452830188681,
+            "low": 0.1166,
+            "high": 0.1375,
+            "leg": null,
+            "entry": 0.1169,
+            "tp": 0.107,
+            "stop": 0.1339,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/30",
+            "open_timestamp": 1797845144,
+            "open_date_str": "1405 09 30 ساعت 09 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "release_entry": "w",
+            "w_info": {
+                "pre_trend": "گاوی +12.44٪",
+                "drop_duration": "5 ساعت و 55 دقیقه"
+            },
+            "cat_entry_num": 11,
+            "global_entry_num": 14,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 265,
-        "down": 524,
-        "ts": 1797830159.930263,
+        "up": 281,
+        "down": 507,
+        "ts": 1797832546.9273064,
         "total": 790,
-        "counted": 789
+        "counted": 788
     }
 }
