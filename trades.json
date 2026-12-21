@@ -60,7 +60,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "0G_USDT",
@@ -89,7 +89,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "GENIUS_USDT",
@@ -118,7 +118,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "EDEN_USDT",
@@ -147,7 +147,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "JELLYJELLY_USDT",
@@ -265,7 +265,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "FORM_USDT",
@@ -327,7 +327,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "TAC_USDT",
@@ -422,7 +422,7 @@
             "cat_entry_num": 7,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "SKYAI_USDT",
@@ -479,7 +479,7 @@
             "cat_entry_num": 8,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "EGLD_USDT",
@@ -573,7 +573,7 @@
             "cat_entry_num": 11,
             "global_entry_num": 14,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "ICNT_USDT",
@@ -635,7 +635,7 @@
             "cat_entry_num": 13,
             "global_entry_num": 16,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "EIGEN_USDT",
@@ -664,7 +664,7 @@
             "cat_entry_num": 14,
             "global_entry_num": 17,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "AKE_USDT",
@@ -693,7 +693,7 @@
             "cat_entry_num": 15,
             "global_entry_num": 18,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "DRIFT_USDT",
@@ -717,7 +717,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 19,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "HOME_USDT",
@@ -806,7 +806,7 @@
             "cat_entry_num": 17,
             "global_entry_num": 22,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "INIT_USDT",
@@ -1023,7 +1023,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 29,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "ONDO_USDT",
@@ -1118,7 +1118,7 @@
             "cat_entry_num": 25,
             "global_entry_num": 32,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "CKB_USDT",
@@ -1147,7 +1147,7 @@
             "cat_entry_num": 26,
             "global_entry_num": 33,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "ONDO_USDT",
@@ -1209,7 +1209,7 @@
             "cat_entry_num": 28,
             "global_entry_num": 35,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "ANUU_USDT",
@@ -1238,7 +1238,7 @@
             "cat_entry_num": 29,
             "global_entry_num": 36,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "IDOL_USDT",
@@ -1267,7 +1267,7 @@
             "cat_entry_num": 30,
             "global_entry_num": 37,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797880249
+            "last_seen_ts": 1797880554
         },
         {
             "symbol": "ALGO_USDT",
@@ -1295,15 +1295,12 @@
             },
             "cat_entry_num": 31,
             "global_entry_num": 38,
-            "coin_trade_num": 1
-        }
-    ],
-    "pending_cascades": {
-        "SKYAI_USDT": {
+            "coin_trade_num": 1,
+            "last_seen_ts": 1797880554
+        },
+        {
             "symbol": "SKYAI_USDT",
             "category_id": "70_80",
-            "start_cat": "70_80",
-            "step": 2,
             "growth": 72.34525837592275,
             "low": 0.07044,
             "high": 0.1214,
@@ -1311,11 +1308,21 @@
             "tp": 0.07273,
             "stop": 0.1105,
             "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/09/30",
+            "open_timestamp": 1797880554,
+            "open_date_str": "1405 09 30 ساعت 19 : 15 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
             "leverage": 4,
-            "release_entry": "",
-            "tp_close_ts": 1797856852,
-            "expires_ts": 1797900052
-        },
+            "leg": "tp",
+            "cat_entry_num": 2,
+            "global_entry_num": 39,
+            "coin_trade_num": 2
+        }
+    ],
+    "pending_cascades": {
         "BTW_USDT": {
             "symbol": "BTW_USDT",
             "category_id": "80_90",
@@ -1335,10 +1342,10 @@
         }
     },
     "market_state": {
-        "up": 225,
-        "down": 563,
-        "ts": 1797867662.7492373,
+        "up": 227,
+        "down": 562,
+        "ts": 1797867962.4378986,
         "total": 790,
-        "counted": 788
+        "counted": 789
     }
 }
