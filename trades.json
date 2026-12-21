@@ -60,7 +60,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "0G_USDT",
@@ -89,7 +89,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "GENIUS_USDT",
@@ -118,7 +118,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "EDEN_USDT",
@@ -147,7 +147,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "JELLYJELLY_USDT",
@@ -265,7 +265,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "FORM_USDT",
@@ -294,7 +294,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "ZIL_USDT",
@@ -323,7 +323,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "TAC_USDT",
@@ -418,7 +418,7 @@
             "cat_entry_num": 7,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "SKYAI_USDT",
@@ -475,7 +475,7 @@
             "cat_entry_num": 8,
             "global_entry_num": 11,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "EGLD_USDT",
@@ -569,7 +569,7 @@
             "cat_entry_num": 11,
             "global_entry_num": 14,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "ICNT_USDT",
@@ -631,7 +631,7 @@
             "cat_entry_num": 13,
             "global_entry_num": 16,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "EIGEN_USDT",
@@ -660,7 +660,7 @@
             "cat_entry_num": 14,
             "global_entry_num": 17,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "AKE_USDT",
@@ -689,7 +689,7 @@
             "cat_entry_num": 15,
             "global_entry_num": 18,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "DRIFT_USDT",
@@ -713,7 +713,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 19,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "HOME_USDT",
@@ -802,7 +802,7 @@
             "cat_entry_num": 17,
             "global_entry_num": 22,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "INIT_USDT",
@@ -897,7 +897,7 @@
             "cat_entry_num": 20,
             "global_entry_num": 25,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "JCT_USDT",
@@ -1015,7 +1015,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 29,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "ONDO_USDT",
@@ -1110,7 +1110,7 @@
             "cat_entry_num": 25,
             "global_entry_num": 32,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
         },
         {
             "symbol": "CKB_USDT",
@@ -1139,7 +1139,35 @@
             "cat_entry_num": 26,
             "global_entry_num": 33,
             "coin_trade_num": 1,
-            "last_seen_ts": 1797873958
+            "last_seen_ts": 1797874270
+        },
+        {
+            "symbol": "ONDO_USDT",
+            "category_id": "w_drop",
+            "growth": 25.165562913907287,
+            "low": 0.1661,
+            "high": 0.2079,
+            "leg": null,
+            "entry": 0.1767,
+            "tp": 0.1617,
+            "stop": 0.2023,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/09/30",
+            "open_timestamp": 1797874270,
+            "open_date_str": "1405 09 30 ساعت 17 : 31 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "release_entry": "w",
+            "w_info": {
+                "pre_trend": "خرسی -9.29٪",
+                "drop_duration": "23 ساعت و 1 دقیقه"
+            },
+            "cat_entry_num": 27,
+            "global_entry_num": 34,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -1179,9 +1207,9 @@
         }
     },
     "market_state": {
-        "up": 247,
-        "down": 541,
-        "ts": 1797860154.4141967,
+        "up": 251,
+        "down": 537,
+        "ts": 1797861675.7996333,
         "total": 790,
         "counted": 788
     }
