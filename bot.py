@@ -794,7 +794,7 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     parts = []
     if prefix:
         parts.append(prefix)
-    elif tag == 'w':
+    if tag == 'w':
         parts.append("w")
         parts.append(str(word))
     elif tag in ('v', 't'):
@@ -4771,3 +4771,4 @@ if __name__ == '__main__':
             )
         finally:
             release_process_lock()
+a
