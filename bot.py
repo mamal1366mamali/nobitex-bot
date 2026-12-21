@@ -633,9 +633,10 @@ def check_recent_1m_entry_and_exit(symbol, entry_price, tp_price, stop_price, lo
             return False, None
         cutoff = time.time() - (int(lookback_minutes) * 60) - 60
         entered = False
+        entry_idx = None
         prev_hi = None
         prev_lo = None
-        for _, row in df_1m.iterrows():
+        for idx_pos, (_, row) in enumerate(df_1m.iterrows()):
             t_val = float(row['time'])
             lo = float(row['low'])
             hi = float(row['high'])
@@ -649,27 +650,41 @@ def check_recent_1m_entry_and_exit(symbol, entry_price, tp_price, stop_price, lo
                 if trade_type == 'short':
                     if (lo <= ep <= hi) or (prev_hi is not None and prev_hi >= ep and lo <= ep):
                         entered = True
+                        entry_idx = idx_pos
                 else:
                     if (lo <= ep <= hi) or (prev_lo is not None and prev_lo <= ep and hi >= ep):
                         entered = True
+                        entry_idx = idx_pos
             if entered:
                 if trade_type == 'short':
                     hit_tp = (lo <= tp)
                     hit_st = (hi >= st)
                     if hit_tp and hit_st:
+                        if entry_idx is not None and (idx_pos - entry_idx) < 1:
+                            return False, None
                         return True, ('tp' if cl <= op else 'stop')
                     if hit_tp:
+                        if entry_idx is not None and (idx_pos - entry_idx) < 1:
+                            return False, None
                         return True, 'tp'
                     if hit_st:
+                        if entry_idx is not None and (idx_pos - entry_idx) < 1:
+                            return False, None
                         return True, 'stop'
                 else:
                     hit_tp = (hi >= tp)
                     hit_st = (lo <= st)
                     if hit_tp and hit_st:
+                        if entry_idx is not None and (idx_pos - entry_idx) < 1:
+                            return False, None
                         return True, ('tp' if cl >= op else 'stop')
                     if hit_tp:
+                        if entry_idx is not None and (idx_pos - entry_idx) < 1:
+                            return False, None
                         return True, 'tp'
                     if hit_st:
+                        if entry_idx is not None and (idx_pos - entry_idx) < 1:
+                            return False, None
                         return True, 'stop'
             prev_hi = hi
             prev_lo = lo
@@ -3153,8 +3168,9 @@ def process_markets(app_data):
                         only_100plus = True
                     break
 
-        # قفل زمانی پس از TP دسته w برداشته شده؛ ورود مجدد صرفاً با رعایت عدم معامله همزمان/تکراری انجام می‌شود
-        w_tp_locked, w_tp_new_peak, w_tp_peak_idx, had_recent_w_tp = (False, 0.0, -1, False)
+        # پس از TP دسته w: هیچ قفل زمانی ۲۴ ساعته نیست؛ فقط برای جلوگیری از قله کاهشی، ورود مجدد به w (یا سایر دسته‌ها) نیازمند قله جدید افزایشی/صعودی است
+        _w_dummy_lock, w_tp_new_peak, w_tp_peak_idx, had_recent_w_tp = get_w_tp_lock_state(trades, symbol, current_ts, df=df)
+        w_tp_locked = False
 
         is_up_move = is_bottom_to_top_move(df)
         w_ref_high = float(high_24h)
@@ -3162,8 +3178,10 @@ def process_markets(app_data):
         is_w_mode = False
         if W_CATEGORY_ENABLED:
             # حالت 1: ورود اولیه دسته دابلیو (نوسان روزانه 1 تا 10 درصد و ریزش حداقل 15 درصد از سقف)
+            # اگر اخیراً در دسته w تی‌پی خورده، قله کاهشی نباید وارد شود (فقط از حالت 2 با قله جدید صعودی/افزایشی)
             if (
-                (not is_up_move)
+                (not had_recent_w_tp)
+                and (not is_up_move)
                 and (not has_normal_pumped_trade_24h(trades, symbol, current_ts))
                 and is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=10.0, min_drop=15.0)
             ):
@@ -4771,4 +4789,3 @@ if __name__ == '__main__':
             )
         finally:
             release_process_lock()
-a
