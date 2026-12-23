@@ -812,7 +812,7 @@ def format_head_line(daily_count, word, coin_num=1, release_flag=False):
     if tag == 'w':
         parts.append("w")
         parts.append(str(word))
-    elif tag in ('v', 't'):
+    elif tag in ('v', 'u'):
         parts.append(tag)
         parts.append(str(word))
         if coin_num and int(coin_num) > 1:
@@ -834,7 +834,7 @@ def get_display_tag(cat_id, release_flag=None):
     if is_v_cat(cat_id):
         return 'v'
     if is_t_cat(cat_id):
-        return 't'
+        return 'u'
     return False
 
 def coin_is_z(trades, symbol, current_ts, today_str):
@@ -1474,18 +1474,23 @@ def find_new_peak_after(df, since_ts_utc, ref_high):
     except Exception:
         return 0.0, -1
 
-def is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=10.0, min_drop=15.0):
+def is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=29.99, min_drop=15.0):
     """شرایط ورود اولیه دسته دابلیو:
-    ریزش حداقل 15 درصد از سقف (بیشترین قیمت) به پایین بدون محدودیت دایره نوسان"""
+    اختلاف کمترین تا بیشترین قیمت (کف تا سقف) بین 1% تا 29.99% (زیر 30%)
+    و ریزش حداقل 15 درصد از سقف به پایین بدون محدودیت سقف به کف"""
     try:
         if df is None or len(df) < 2:
             return False
         highs = df['high'].astype(float)
         lows = df['low'].astype(float)
+        low_24h = float(lows.min())
         high_idx = int(highs.idxmax())
         high_val = float(highs.loc[high_idx])
         post_low = float(lows.loc[high_idx:].min())
-        if high_val <= 0 or post_low <= 0:
+        if low_24h <= 0 or high_val <= 0 or post_low <= 0:
+            return False
+        growth_pct = ((high_val - low_24h) / low_24h) * 100.0
+        if not (min_pre_range <= growth_pct < 30.0):
             return False
         drop_pct = ((high_val - post_low) / high_val) * 100.0
         return drop_pct >= min_drop
@@ -3176,14 +3181,14 @@ def process_markets(app_data):
         w_ref_high = float(high_24h)
         w_peak_idx = -1
         is_w_mode = False
-        if W_CATEGORY_ENABLED:
-            # حالت 1: ورود اولیه دسته دابلیو (نوسان روزانه 1 تا 10 درصد و ریزش حداقل 15 درصد از سقف)
+        if W_CATEGORY_ENABLED and (1.0 <= growth < 30.0):
+            # حالت 1: ورود اولیه دسته دابلیو (اختلاف کف تا سقف 1 تا 29.99% و ریزش حداقل 15% از سقف)
             # اگر اخیراً در دسته w تی‌پی خورده، قله کاهشی نباید وارد شود (فقط از حالت 2 با قله جدید صعودی/افزایشی)
             if (
                 (not had_recent_w_tp)
                 and (not is_up_move)
                 and (not has_normal_pumped_trade_24h(trades, symbol, current_ts))
-                and is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=10.0, min_drop=15.0)
+                and is_w_sudden_drop(df, min_pre_range=1.0, max_pre_range=29.99, min_drop=15.0)
             ):
                 is_w_mode = True
                 w_ref_high = float(high_24h)
@@ -3193,7 +3198,7 @@ def process_markets(app_data):
                     w_peak_idx = 0
             else:
                 # حالت 2: ورود مجدد دسته دابلیو روی قله جدید (پس از TP یا پس از قفل 24 ساعته STOP)
-                # فقط ریزش 15 درصدی از سقف جدید بدون محاسبه کف (در صورتی که شرایط دسته رشدی نداشته باشد)
+                # فقط در صورت اینکه رشد کلی زیر 30% باشد (اگر >= 30% شود وارد دسته v/رشدی می‌شود)
                 re_peak_val, re_peak_idx = (w_tp_new_peak, w_tp_peak_idx) if had_recent_w_tp else get_recent_w_stop_new_peak(trades, symbol, current_ts, df=df)
                 if re_peak_val > 0 and re_peak_idx >= 0 and (not (is_up_move and valid_cats)):
                     try:
@@ -3287,7 +3292,7 @@ def process_markets(app_data):
                 stop_price = round_price(entry_price * (1 + cat_info['stop_rise']))
                 should_enter = (current_close >= entry_price)
             else:
-                entry_drop = 0.20 if (('z' in rel_tags or 'x' in rel_tags) and not is_plus_100_cat(cat_id)) else cat_info['entry_drop']
+                entry_drop = 0.20 if (('x' in rel_tags or ('z' in rel_tags and not is_v_cat(cat_id))) and not is_plus_100_cat(cat_id)) else cat_info['entry_drop']
                 if trade_type == 'short':
                     cat_order = CAT_ORDER
 
@@ -3919,9 +3924,9 @@ def is_funding_stopped_open_trade(trade, cat_info, current_close, current_ts):
     except Exception:
         return False
 
-GROUP_ORDER = ("t", "w", "v")
+GROUP_ORDER = ("u", "w", "v")
 GROUP_LABELS = {
-    "t": "دسته t",
+    "u": "دسته u",
     "w": "دسته w",
     "v": "دسته v",
 }
@@ -3934,21 +3939,22 @@ GROWTH_CAT_ORDER = [
 ]
 
 def get_trade_group(cat_id, release_flag=None):
-    """دسته‌بندی هر معامله در یکی از ۴ گروه اصلی گزارش:
-    - u: دسته u (ریزشی و رشدی)
+    """دسته‌بندی هر معامله در یکی از ۳ گروه اصلی گزارش:
     - w: دسته w (ریزش -15٪)
-    - normal: دسته‌های عادی 60 تا 1000+ و همچنین دسته‌های y، x و z
-    - v: دسته‌های 30، 40 و 50 درصد"""
+    - v: دسته‌های 30، 40 و 50 درصد (حتی با تگ z)
+    - u: دسته‌های 60 تا 1000+ و همچنین تگ‌های y، x و z بالای 60%"""
     if is_w_cat(cat_id, release_flag):
         return "w"
     tags = parse_release_tags(release_flag)
+    if 'z' in tags and is_v_cat(cat_id):
+        return "v"
     if tags & {'y', 'x', 'z'}:
-        return "t"
+        return "u"
     if is_v_cat(cat_id):
         return "v"
     if is_t_cat(cat_id):
-        return "t"
-    return "t"
+        return "u"
+    return "u"
 
 def new_group_stats():
     return {
