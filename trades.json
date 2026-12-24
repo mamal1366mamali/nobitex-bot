@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798149939
+            "last_seen_ts": 1798150259
         },
         {
             "symbol": "DIA_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798149939
+            "last_seen_ts": 1798150259
         },
         {
             "symbol": "ARPA_USDT",
@@ -75,7 +75,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798149939
+            "last_seen_ts": 1798150259
         },
         {
             "symbol": "BMT_USDT",
@@ -99,7 +99,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798149939
+            "last_seen_ts": 1798150259
         },
         {
             "symbol": "ZIL_USDT",
@@ -123,15 +123,38 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798149939
+            "last_seen_ts": 1798150259
+        },
+        {
+            "symbol": "BABY_USDT",
+            "category_id": "20_30",
+            "growth": 28.76502732240438,
+            "low": 0.004575,
+            "high": 0.005891,
+            "leg": null,
+            "entry": 0.005007,
+            "tp": 0.004581,
+            "stop": 0.005733,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/03",
+            "open_timestamp": 1798150259,
+            "open_date_str": "1405 10 03 ساعت 22 : 10 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 3,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 686,
-        "down": 104,
-        "ts": 1798133750.7337258,
+        "up": 558,
+        "down": 229,
+        "ts": 1798137660.0405827,
         "total": 790,
-        "counted": 790
+        "counted": 787
     }
 }
