@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
         },
         {
             "symbol": "DIA_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
         },
         {
             "symbol": "ARPA_USDT",
@@ -75,7 +75,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
         },
         {
             "symbol": "BMT_USDT",
@@ -99,7 +99,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
         },
         {
             "symbol": "ZIL_USDT",
@@ -123,7 +123,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
         },
         {
             "symbol": "BABY_USDT",
@@ -147,7 +147,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
         },
         {
             "symbol": "CAPAPP_USDT",
@@ -171,15 +171,38 @@
             "cat_entry_num": 4,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798153548
+            "last_seen_ts": 1798153849
+        },
+        {
+            "symbol": "FIGHT_USDT",
+            "category_id": "20_30",
+            "growth": 23.53022675841686,
+            "low": 0.021653,
+            "high": 0.026748,
+            "leg": null,
+            "entry": 0.02274,
+            "tp": 0.02081,
+            "stop": 0.02604,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/03",
+            "open_timestamp": 1798153849,
+            "open_date_str": "1405 10 03 ساعت 23 : 10 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 5,
+            "global_entry_num": 8,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 556,
-        "down": 233,
-        "ts": 1798137962.5310233,
+        "up": 519,
+        "down": 266,
+        "ts": 1798141251.4032714,
         "total": 790,
-        "counted": 789
+        "counted": 785
     }
 }
