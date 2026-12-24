@@ -35,13 +35,13 @@ CATEGORIES = {
     "20_30": {
         "name_fa": "+20 الی 30 %",
         "entry_channel": "-1004290922830",
-        "report_channel": "-1003914385862",
-        "entry_drop": 0.14,
-        "tp_drop": 0.075,
-        "stop_rise": 0.14,
+        "report_channel": "-1003733086854",
+        "entry_drop": 0.15,
+        "tp_drop": 0.085,
+        "stop_rise": 0.145,
         "trade_type": "short",
-        "leverage": 7,
-        "enabled": False
+        "leverage": 6,
+        "enabled": True
     },
     "30_40": {
         "name_fa": "+30 الی 40 %",
@@ -239,7 +239,7 @@ CATEGORIES = {
         "stop_rise": 0.145,
         "trade_type": "short",
         "leverage": 6,
-        "enabled": True
+        "enabled": False
     },
 }
 
@@ -1050,7 +1050,7 @@ PLUS_100_CATS = {
     "100_200", "200_300", "300_400", "400_500", "500_600",
     "600_700", "700_800", "800_900", "900_1000", "1000_plus"
 }
-V_CATS = {"30_40", "40_50", "50_60"}
+V_CATS = {"20_30", "30_40", "40_50", "50_60"}
 CASCADE_TIMEOUT_SECONDS = 12 * 3600  # فیلتر تایم ۱۲ ساعته برای فعال شدن تی‌پی‌های دوم به بعد
 V_CASCADE_TIMEOUT_SECONDS = 12 * 3600  # فیلتر تایم ۱۲ ساعته برای معامله دوم در دسته‌های v (30 تا 60%)
 
@@ -1113,7 +1113,7 @@ def get_100plus_cat(growth):
         return "200_300"
     return "100_200"
 
-_SUB_100_ORDER = ["90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+_SUB_100_ORDER = ["90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40", "20_30"]
 _PLUS_100_LADDER = [
     (1000, "1000_plus"), (900, "900_1000"), (800, "800_900"), (700, "700_800"),
     (600, "600_700"), (500, "500_600"), (400, "400_500"), (300, "300_400"),
@@ -1125,19 +1125,21 @@ def get_valid_categories(growth):
         top_cats = [cid for thresh, cid in _PLUS_100_LADDER if growth >= thresh]
         return top_cats + _SUB_100_ORDER
     elif 90 <= growth < 100:
-        return ["90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+        return ["90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40", "20_30"]
     elif 80 <= growth < 90:
-        return ["80_90", "70_80", "60_70", "50_60", "40_50", "30_40"]
+        return ["80_90", "70_80", "60_70", "50_60", "40_50", "30_40", "20_30"]
     elif 70 <= growth < 80:
-        return ["70_80", "60_70", "50_60", "40_50", "30_40"]
+        return ["70_80", "60_70", "50_60", "40_50", "30_40", "20_30"]
     elif 60 <= growth < 70:
-        return ["60_70", "50_60", "40_50", "30_40"]
+        return ["60_70", "50_60", "40_50", "30_40", "20_30"]
     elif 50 <= growth < 60:
-        return ["50_60", "40_50", "30_40"]
+        return ["50_60", "40_50", "30_40", "20_30"]
     elif 40 <= growth < 50:
-        return ["40_50", "30_40"]
+        return ["40_50", "30_40", "20_30"]
     elif 30 <= growth < 40:
-        return ["30_40"]
+        return ["30_40", "20_30"]
+    elif 20 <= growth < 30:
+        return ["20_30"]
     return []
 
 def get_category_for_growth(growth_val):
@@ -1155,12 +1157,14 @@ def get_category_for_growth(growth_val):
         return "50_60"
     elif growth_val >= 40:
         return "40_50"
-    return "30_40"
+    elif growth_val >= 30:
+        return "30_40"
+    return "20_30"
 
 CAT_ORDER = [
     "1000_plus", "900_1000", "800_900", "700_800", "600_700", "500_600",
     "400_500", "300_400", "200_300", "100_200",
-    "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40"
+    "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40", "20_30"
 ]
 
 def get_tp_blocked_categories(trades, symbol, current_ts, cur_high=None):
@@ -1246,8 +1250,9 @@ def entry_level_cat_name(entry_price, low_24h, cat_id):
 # 30-40, 40-50, 50-60, 60-70: 1 | 70-80, 80-90, 90-100, 100-200: 2 (+20% روی پله آخر)
 # 200-300: 2 (پشتبندی بدون +20%) | 300-400: 3 | 400-500, 500-600: 4 | 600-700 تا 1000+: 5
 CATEGORY_TP_CAP = {
-    '30_40': 2,
-    '40_50': 2,
+    '20_30': 1,
+    '30_40': 1,
+    '40_50': 1,
     '50_60': 2,
     '60_70': 2,
     '70_80': 2,
@@ -1419,7 +1424,7 @@ def is_bottom_to_top_move(df):
         if high_idx > 0:
             pre_low = float(lows.loc[:high_idx - 1].min())
             high_val = float(highs.loc[high_idx])
-            if pre_low > 0 and (((high_val - pre_low) / pre_low) * 100.0) >= 30.0:
+            if pre_low > 0 and (((high_val - pre_low) / pre_low) * 100.0) >= 20.0:
                 return True
         return False
     except Exception:
@@ -1734,7 +1739,7 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
             return True, False, True, 'w_same_lock', 0.0
         if (not was_100plus_stop) and cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
             return False, True, True, 'y', 0.0
-        return False, False, True, 'z', 0.0
+        return True, False, True, 'w_same_lock', 0.0
 
     if is_x_mode:
         if age < 24 * 3600:
@@ -1753,12 +1758,8 @@ def get_symbol_stop_state(trades, symbol, current_ts, high_24h=None, growth=None
     if (not was_100plus_stop) and cur_growth >= 100 and (df is None or is_bottom_to_top_move(df)):
         return False, True, True, 'y', 0.0
 
-    # دسته z برای تمامی دسته‌های 30 تا 100 درصد و 100 درصد به بالا روی استاپ اول فعال است
-    has_new_peak = (last_high <= 0) or (cur_high > last_high * 1.0001)
-    if not has_new_peak:
-        return True, False, True, '', 0.0
-
-    return False, False, True, 'z', 0.0
+    # دسته z به کلی غیرفعال است و فقط دسته y (رشد بالای 100 درصد) و دسته x فعال هستند
+    return True, False, True, '', 0.0
 
 def price_returned_to_level(df, since_ts_utc, level):
     try:
@@ -2200,7 +2201,7 @@ def check_delist_announcements(app_data, trades, current_ts):
 # ================== مدیریت سرمایه جدید (۱۸ دسته - ۵۰ پله‌ای - فعلاً غیرفعال) ==================
 CAPITAL_MANAGEMENT_ENABLED = False
 CRITICAL_CLOSE_ENABLED = False
-W_CATEGORY_ENABLED = True
+W_CATEGORY_ENABLED = False
 CRITICAL_OPEN_LIMIT = 48
 CRITICAL_CLOSE_COUNT = 3
 
@@ -3406,8 +3407,6 @@ def process_markets(app_data):
                                     chain_reset = True
 
                             if chain_reset:
-                                if cat_id == '20_30':
-                                    continue
                                 if cat_id != first_cascade_cat:
                                     continue
 
@@ -3484,8 +3483,6 @@ def process_markets(app_data):
                                 chain_reset = True
 
                         if chain_reset:
-                            if cat_id == '20_30':
-                                continue
                             if cat_id != valid_cats[0]:
                                 continue
                             entry_price = round_price(high_24h * (1 - entry_drop))
