@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798146057
+            "last_seen_ts": 1798146343
         },
         {
             "symbol": "DIA_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798146057
+            "last_seen_ts": 1798146343
         },
         {
             "symbol": "ARPA_USDT",
@@ -75,7 +75,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798146057
+            "last_seen_ts": 1798146343
         },
         {
             "symbol": "BMT_USDT",
@@ -99,14 +99,37 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798146057
+            "last_seen_ts": 1798146343
+        },
+        {
+            "symbol": "ZIL_USDT",
+            "category_id": "40_50",
+            "growth": 41.217354675652906,
+            "low": 0.0009496,
+            "high": 0.001341,
+            "leg": null,
+            "entry": 0.001113,
+            "tp": 0.0009683,
+            "stop": 0.001336,
+            "neg_pct": 17,
+            "status": "OPEN",
+            "open_time": "1405/10/03",
+            "open_timestamp": 1798146343,
+            "open_date_str": "1405 10 03 ساعت 21 : 05 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 690,
-        "down": 100,
-        "ts": 1798123864.175145,
+        "up": 686,
+        "down": 104,
+        "ts": 1798133750.7337258,
         "total": 790,
         "counted": 790
     }
