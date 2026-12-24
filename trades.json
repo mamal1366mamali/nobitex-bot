@@ -26,7 +26,8 @@
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 1,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798136747
         },
         {
             "symbol": "DIA_USDT",
@@ -49,7 +50,8 @@
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 2,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798136747
         },
         {
             "symbol": "ARPA_USDT",
@@ -72,7 +74,8 @@
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 3,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798136747
         },
         {
             "symbol": "BMT_USDT",
@@ -95,7 +98,8 @@
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 4,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798136747
         }
     ],
     "pending_cascades": {},
