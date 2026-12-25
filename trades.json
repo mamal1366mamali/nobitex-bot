@@ -26,14 +26,38 @@
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 1,
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798215946
+        },
+        {
+            "symbol": "POWR_USDT",
+            "category_id": "30_40",
+            "growth": 33.118332919871,
+            "low": 0.04031,
+            "high": 0.05366,
+            "leg": null,
+            "entry": 0.04561,
+            "tp": 0.04173,
+            "stop": 0.05222,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/04",
+            "open_timestamp": 1798215946,
+            "open_date_str": "1405 10 04 ساعت 16 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 2,
+            "global_entry_num": 2,
             "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 540,
-        "down": 247,
-        "ts": 1798203050.9556355,
+        "up": 538,
+        "down": 249,
+        "ts": 1798203347.4805615,
         "total": 790,
         "counted": 787
     }
