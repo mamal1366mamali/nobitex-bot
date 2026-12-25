@@ -41,7 +41,7 @@ CATEGORIES = {
         "stop_rise": 0.145,
         "trade_type": "short",
         "leverage": 6,
-        "enabled": True
+        "enabled": False
     },
     "30_40": {
         "name_fa": "+30 الی 40 %",
