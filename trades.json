@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "DIA_USDT",
@@ -40,18 +40,22 @@
             "tp": 0.1628,
             "stop": 0.2037,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/03",
             "open_timestamp": 1798136461,
             "open_date_str": "1405 10 03 ساعت 18 : 21 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/04",
+            "close_price": 0.1628,
+            "pnl": 50.0,
             "leverage": 6,
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798170944,
+            "close_timestamp": 1798171262,
+            "close_date_str": "1405 10 04 ساعت 04 : 01 دقیقه",
+            "tp_high": 0.2093,
+            "duration_str": "9 ساعت و 40 دقیقه"
         },
         {
             "symbol": "ARPA_USDT",
@@ -75,7 +79,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "BMT_USDT",
@@ -99,7 +103,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "ZIL_USDT",
@@ -123,7 +127,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "BABY_USDT",
@@ -147,7 +151,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "CAPAPP_USDT",
@@ -171,7 +175,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "FIGHT_USDT",
@@ -195,7 +199,7 @@
             "cat_entry_num": 5,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798170944
+            "last_seen_ts": 1798171262
         },
         {
             "symbol": "POWR_USDT",
@@ -227,10 +231,10 @@
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 602,
-        "down": 187,
-        "ts": 1798157146.8492992,
+        "up": 584,
+        "down": 204,
+        "ts": 1798158666.8708622,
         "total": 790,
-        "counted": 789
+        "counted": 788
     }
 }
