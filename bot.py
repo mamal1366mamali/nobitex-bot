@@ -1167,6 +1167,14 @@ CAT_ORDER = [
     "90_100", "80_90", "70_80", "60_70", "50_60", "40_50", "30_40", "20_30"
 ]
 
+def get_next_lower_cat(cat_id):
+    """برگرداندن یک دسته پایین‌تر از دسته فعلی بر اساس CAT_ORDER"""
+    if cat_id in CAT_ORDER:
+        idx = CAT_ORDER.index(cat_id)
+        if idx + 1 < len(CAT_ORDER):
+            return CAT_ORDER[idx + 1]
+    return cat_id
+
 def get_tp_blocked_categories(trades, symbol, current_ts, cur_high=None):
     sym = symbol.upper()
     last_stop_ts = 0.0
@@ -2880,7 +2888,8 @@ def process_markets(app_data):
                             # دسته دابلیو فقط 1 تی‌پی دارد و پشتبند ندارد
                             next_cat_id = None
                         else:
-                            next_cat_id = cat_id
+                            # هر معامله بعدی زنجیره یک دسته پایین‌تر از دسته قبلی ثبت می‌شود
+                            next_cat_id = get_next_lower_cat(cat_id)
 
                         if next_cat_id:
                             next_already_traded = any(
@@ -3228,6 +3237,27 @@ def process_markets(app_data):
         eff_growth = float(growth)
         active_growth = growth
 
+        # اگر زنجیره تی‌پی‌های مجاز یک ارز در ۲۴ ساعت اخیر تکمیل شده (مثلاً هر ۲ معامله دسته 60_70 انجام شده)،
+        # تا وقتی قله جدید/افزایشی نزند حق ورود به هیچ دسته پایین‌تری ندارد؛
+        # اما در طول همان زنجیره (مثلاً برای ورود معامله دوم)، محدودیت کاهش قله اعمال نمی‌شود.
+        sym_recent_tps = [
+            _t for _t in trades
+            if (_t.get('symbol') or '').upper() == symbol.upper()
+            and str(_t.get('status') or '').lower() in ('tp', 'critical_tp')
+            and float(_t.get('close_timestamp') or _t.get('open_timestamp') or 0) > 0
+            and (current_ts - float(_t.get('close_timestamp') or _t.get('open_timestamp') or 0)) < (24 * 3600)
+        ]
+        if sym_recent_tps and not in_pending_cascade:
+            sym_recent_tps.sort(key=lambda _x: float(_x.get('close_timestamp') or _x.get('open_timestamp') or 0))
+            _last_tp_t = sym_recent_tps[-1]
+            if chain_cap_reached(trades, symbol, _last_tp_t):
+                _recent_tp_high = max(
+                    max(float(_t.get('tp_high') or 0), float(_t.get('high') or 0))
+                    for _t in sym_recent_tps
+                )
+                if _recent_tp_high > 0 and high_24h <= _recent_tp_high * 1.0001:
+                    continue
+
         tp_blocked_cats = get_tp_blocked_categories(trades, symbol, current_ts, cur_high=high_24h)
         for cat_id in active_cats:
             cascade_src = None
@@ -3434,7 +3464,7 @@ def process_markets(app_data):
                                         if cat_id != get_category_for_growth(growth):
                                             continue
                                     else:
-                                        if cat_id != last_cat:
+                                        if cat_id != get_next_lower_cat(last_cat):
                                             continue
                                     _cn2, _start_cat = get_chain_info(trades, symbol, last_sub)
                                     _next_step2 = _cn2 + 1
