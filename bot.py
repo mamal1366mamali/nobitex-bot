@@ -1175,6 +1175,29 @@ def get_next_lower_cat(cat_id):
             return CAT_ORDER[idx + 1]
     return cat_id
 
+def is_prev_24h_peak_higher(symbol, current_high_24h):
+    """بررسی قله ۲۴ ساعت قبل‌تر (کندل‌های ساعت ۴۸ تا ۲۴ پیش) نسبت به قله ۲۴ ساعت اخیر:
+    - اگر ارز تازه لیست شده باشد یا دیتای ۲۴ ساعت قبل موجود نباشد -> False (ورود آزاد)
+    - اگر قله ۲۴ ساعت قبل‌تر بزرگ‌تر از قله فعلی باشد -> True (قله کاهشی است و ورود اول رد می‌شود)
+    - اگر قله فعلی بزرگ‌تر یا برابر باشد -> False (مجاز به ورود)"""
+    try:
+        ch = float(current_high_24h or 0)
+        if ch <= 0:
+            return False
+        df_48 = get_candles(symbol, resolution=60, num_candles=48)
+        if df_48 is None or len(df_48) <= 24:
+            # ارز تازه لیست شده یا دیتای ۲۴ ساعت قبل ناقص است -> ورود آزاد
+            return False
+        prev_df = df_48.iloc[:-24]
+        if len(prev_df) == 0:
+            return False
+        prev_high = float(prev_df['high'].astype(float).max())
+        if prev_high > ch * 1.0001:
+            return True
+        return False
+    except Exception:
+        return False
+
 def get_tp_blocked_categories(trades, symbol, current_ts, cur_high=None):
     sym = symbol.upper()
     last_stop_ts = 0.0
@@ -3584,6 +3607,13 @@ def process_markets(app_data):
             # بررسی کراس واقعی نقطه ورود در کندل‌های ۱ دقیقه‌ای ۵–۶ دقیقه اخیر برای دسته‌های بعد از استاپ (y, z, x)
             if should_enter and entry_price > 0 and equality_required and not (is_w_mode and cat_id == 'w_drop'):
                 if not crossed_entry_in_recent_1m(symbol, entry_price, current_close=current_close, lookback_minutes=8):
+                    should_enter = False
+
+            # گیت قله ۲۴ ساعت قبل فقط برای ورود اول زنجیره (cascade_src is None)
+            # - معامله دوم/سوم/چهارم زنجیره (cascade_src is not None) بدون محدودیت قله کاهشی انجام می‌شود
+            # - ارزهای تازه لیست شده یا بدون دیتای ۲۴ ساعت قبل مجاز به ورود هستند
+            if should_enter and cascade_src is None and not in_pending_cascade and not (is_w_mode and cat_id == 'w_drop'):
+                if is_prev_24h_peak_higher(symbol, high_24h):
                     should_enter = False
 
             if should_enter:
