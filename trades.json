@@ -4,13 +4,37 @@
     "last_monthly_report_date": "",
     "monthly_period_start_ts": 1797046200,
     "monthly_week_counter": 1,
-    "trades": [],
+    "trades": [
+        {
+            "symbol": "BTW_USDT",
+            "category_id": "30_40",
+            "growth": 39.740325865580466,
+            "low": 0.7856,
+            "high": 1.0978,
+            "leg": null,
+            "entry": 0.9331,
+            "tp": 0.8538,
+            "stop": 1.0684,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/04",
+            "open_timestamp": 1798211453,
+            "open_date_str": "1405 10 04 ساعت 15 : 10 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 1,
+            "global_entry_num": 1,
+            "coin_trade_num": 1
+        }
+    ],
     "pending_cascades": {},
     "market_state": {
-        "up": 130,
-        "down": 657,
-        "ts": 1797785451.5783348,
+        "up": 555,
+        "down": 229,
+        "ts": 1798198854.8102262,
         "total": 790,
-        "counted": 787
+        "counted": 784
     }
 }
