@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798310753
+            "last_seen_ts": 1798311052
         },
         {
             "symbol": "SUPER_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798310753
+            "last_seen_ts": 1798311052
         },
         {
             "symbol": "CATI_USDT",
@@ -75,7 +75,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798310753
+            "last_seen_ts": 1798311052
         },
         {
             "symbol": "BTW_USDT",
@@ -116,18 +116,22 @@
             "tp": 0.006811,
             "stop": 0.008523,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/10/05",
             "open_timestamp": 1798272075,
             "open_date_str": "1405 10 05 ساعت 08 : 01 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/05",
+            "close_price": 0.008523,
+            "pnl": -100.0,
             "leverage": 6,
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798310753
+            "last_seen_ts": 1798310753,
+            "close_timestamp": 1798311052,
+            "close_date_str": "1405 10 05 ساعت 18 : 50 دقیقه",
+            "stop_high": 0.008758,
+            "duration_str": "10 ساعت و 49 دقیقه"
         },
         {
             "symbol": "AT_USDT",
@@ -151,15 +155,15 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798310753
+            "last_seen_ts": 1798311052
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 203,
-        "down": 579,
-        "ts": 1798272073.164685,
+        "up": 396,
+        "down": 384,
+        "ts": 1798298454.7429175,
         "total": 790,
-        "counted": 782
+        "counted": 780
     }
 }
