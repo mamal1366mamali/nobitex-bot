@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798255545
+            "last_seen_ts": 1798255874
         },
         {
             "symbol": "SUPER_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798255545
+            "last_seen_ts": 1798255874
         },
         {
             "symbol": "CATI_USDT",
@@ -74,7 +74,8 @@
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 1,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798255874
         }
     ],
     "pending_cascades": {},
