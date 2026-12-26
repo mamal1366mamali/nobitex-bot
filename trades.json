@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798284345
+            "last_seen_ts": 1798284667
         },
         {
             "symbol": "SUPER_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798284345
+            "last_seen_ts": 1798284667
         },
         {
             "symbol": "CATI_USDT",
@@ -75,7 +75,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798284345
+            "last_seen_ts": 1798284667
         },
         {
             "symbol": "BTW_USDT",
@@ -127,15 +127,38 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798284345
+            "last_seen_ts": 1798284667
+        },
+        {
+            "symbol": "AT_USDT",
+            "category_id": "30_40",
+            "growth": 38.60402078156766,
+            "low": 0.04427,
+            "high": 0.06136,
+            "leg": null,
+            "entry": 0.05216,
+            "tp": 0.04773,
+            "stop": 0.05972,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/05",
+            "open_timestamp": 1798284667,
+            "open_date_str": "1405 10 05 ساعت 11 : 31 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 3,
+            "global_entry_num": 4,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 249,
-        "down": 536,
-        "ts": 1798261850.9085684,
+        "up": 203,
+        "down": 579,
+        "ts": 1798272073.164685,
         "total": 790,
-        "counted": 785
+        "counted": 782
     }
 }
