@@ -1,5 +1,5 @@
 {
-    "last_report_date": "1405/10/05",
+    "last_report_date": "1405/10/06",
     "last_weekly_report_date": "1405/10/04",
     "last_monthly_report_date": "",
     "monthly_period_start_ts": 1797046200,
@@ -27,7 +27,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798415743
+            "last_seen_ts": 1798416063
         },
         {
             "symbol": "SUPER_USDT",
@@ -51,7 +51,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798415743
+            "last_seen_ts": 1798416063
         },
         {
             "symbol": "CATI_USDT",
@@ -159,7 +159,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798415743
+            "last_seen_ts": 1798416063
         },
         {
             "symbol": "PIPPIN_USDT",
@@ -183,7 +183,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798415743
+            "last_seen_ts": 1798416063
         }
     ],
     "pending_cascades": {},
