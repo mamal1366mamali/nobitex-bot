@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798503653
+            "last_seen_ts": 1798503944
         },
         {
             "symbol": "THE_USDT",
@@ -358,7 +358,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798503653
+            "last_seen_ts": 1798503944
         },
         {
             "symbol": "BANANA_USDT",
@@ -386,14 +386,37 @@
             "close_date_str": "1405 10 07 ساعت 22 : 35 دقیقه",
             "stop_high": 3.354,
             "duration_str": "کمتر از ۵ دقیقه"
+        },
+        {
+            "symbol": "FRAX_USDT",
+            "category_id": "60_70",
+            "growth": 67.39491150442477,
+            "low": 0.3616,
+            "high": 0.6053,
+            "leg": null,
+            "entry": 0.4842,
+            "tp": 0.3825,
+            "stop": 0.581,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/10/08",
+            "open_timestamp": 1798503944,
+            "open_date_str": "1405 10 08 ساعت 00 : 25 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 1,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 113,
-        "down": 674,
-        "ts": 1798484752.2906241,
+        "up": 127,
+        "down": 659,
+        "ts": 1798491354.7614512,
         "total": 789,
-        "counted": 787
+        "counted": 786
     }
 }
