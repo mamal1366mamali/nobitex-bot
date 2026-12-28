@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798494348
+            "last_seen_ts": 1798494649
         },
         {
             "symbol": "THE_USDT",
@@ -335,14 +335,37 @@
             "close_date_str": "1405 10 07 ساعت 21 : 15 دقیقه",
             "stop_high": 1.17295,
             "duration_str": "کمتر از ۵ دقیقه"
+        },
+        {
+            "symbol": "HOME_USDT",
+            "category_id": "80_90",
+            "growth": 85.88365650969529,
+            "low": 0.009025,
+            "high": 0.016776,
+            "leg": null,
+            "entry": 0.01342,
+            "tp": 0.0106,
+            "stop": 0.0161,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/10/07",
+            "open_timestamp": 1798494649,
+            "open_date_str": "1405 10 07 ساعت 21 : 50 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 104,
-        "down": 683,
-        "ts": 1798479955.318602,
+        "up": 103,
+        "down": 685,
+        "ts": 1798482051.9583411,
         "total": 789,
-        "counted": 787
+        "counted": 788
     }
 }
