@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798503944
+            "last_seen_ts": 1798504275
         },
         {
             "symbol": "THE_USDT",
@@ -358,7 +358,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798503944
+            "last_seen_ts": 1798504275
         },
         {
             "symbol": "BANANA_USDT",
@@ -408,7 +408,8 @@
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 1,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798504275
         }
     ],
     "pending_cascades": {},
