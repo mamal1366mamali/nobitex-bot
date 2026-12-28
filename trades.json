@@ -195,7 +195,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798453546
+            "last_seen_ts": 1798453870
         },
         {
             "symbol": "BIGTIME_USDT",
@@ -219,7 +219,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798453546
+            "last_seen_ts": 1798453870
         },
         {
             "symbol": "THE_USDT",
@@ -243,14 +243,41 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798453546
+            "last_seen_ts": 1798453870
+        },
+        {
+            "symbol": "MAGMA_USDT",
+            "category_id": "70_80",
+            "growth": 78.884516216583,
+            "low": 0.36845,
+            "high": 0.6591,
+            "leg": null,
+            "entry": 0.5273,
+            "tp": 0.4166,
+            "stop": 0.6328,
+            "neg_pct": 20,
+            "status": "stop",
+            "open_time": "1405/10/07",
+            "open_timestamp": 1798453870,
+            "open_date_str": "1405 10 07 ساعت 10 : 31 دقیقه",
+            "close_time": "1405/10/07",
+            "close_price": 0.6328,
+            "pnl": -80.03,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 3,
+            "coin_trade_num": 1,
+            "close_timestamp": 1798453870,
+            "close_date_str": "1405 10 07 ساعت 10 : 31 دقیقه",
+            "stop_high": 0.6591,
+            "duration_str": "کمتر از ۵ دقیقه"
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 176,
-        "down": 610,
-        "ts": 1798421150.7877493,
+        "up": 109,
+        "down": 677,
+        "ts": 1798441271.8741927,
         "total": 790,
         "counted": 786
     }
