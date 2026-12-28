@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798488654
+            "last_seen_ts": 1798488956
         },
         {
             "symbol": "THE_USDT",
@@ -302,7 +302,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798488654
+            "last_seen_ts": 1798488956
         }
     ],
     "pending_cascades": {},
