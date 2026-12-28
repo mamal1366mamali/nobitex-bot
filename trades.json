@@ -156,18 +156,22 @@
             "tp": 0.04773,
             "stop": 0.05972,
             "neg_pct": 15,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/05",
             "open_timestamp": 1798284667,
             "open_date_str": "1405 10 05 ساعت 11 : 31 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/07",
+            "close_price": 0.04773,
+            "pnl": 50.0,
             "leverage": 6,
             "cat_entry_num": 3,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798431943
+            "last_seen_ts": 1798431943,
+            "close_timestamp": 1798432273,
+            "close_date_str": "1405 10 07 ساعت 04 : 31 دقیقه",
+            "tp_high": 0.06136,
+            "duration_str": "1 روز و 17 ساعت"
         },
         {
             "symbol": "PIPPIN_USDT",
@@ -191,7 +195,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798431943
+            "last_seen_ts": 1798432273
         },
         {
             "symbol": "BIGTIME_USDT",
@@ -215,15 +219,15 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798431943
+            "last_seen_ts": 1798432273
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 247,
-        "down": 530,
-        "ts": 1798414274.0352974,
+        "up": 260,
+        "down": 522,
+        "ts": 1798419677.7367265,
         "total": 790,
-        "counted": 777
+        "counted": 782
     }
 }
