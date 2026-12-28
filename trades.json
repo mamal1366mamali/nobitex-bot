@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798469454
+            "last_seen_ts": 1798469743
         },
         {
             "symbol": "THE_USDT",
@@ -247,7 +247,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798469454
+            "last_seen_ts": 1798469743
         },
         {
             "symbol": "MAGMA_USDT",
