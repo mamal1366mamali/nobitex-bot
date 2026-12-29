@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798553448
+            "last_seen_ts": 1798553745
         },
         {
             "symbol": "THE_USDT",
@@ -358,7 +358,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798553448
+            "last_seen_ts": 1798553745
         },
         {
             "symbol": "BANANA_USDT",
@@ -464,7 +464,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798553448
+            "last_seen_ts": 1798553745
         },
         {
             "symbol": "BANK_USDT",
@@ -488,7 +488,30 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798553448
+            "last_seen_ts": 1798553745
+        },
+        {
+            "symbol": "ZRX_USDT",
+            "category_id": "30_40",
+            "growth": 30.4201680672269,
+            "low": 0.0595,
+            "high": 0.0776,
+            "leg": null,
+            "entry": 0.06596,
+            "tp": 0.06035,
+            "stop": 0.07552,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/08",
+            "open_timestamp": 1798553745,
+            "open_date_str": "1405 10 08 ساعت 14 : 15 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 1,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -511,10 +534,10 @@
         }
     },
     "market_state": {
-        "up": 582,
-        "down": 204,
-        "ts": 1798532463.192613,
+        "up": 506,
+        "down": 275,
+        "ts": 1798541156.111018,
         "total": 789,
-        "counted": 786
+        "counted": 781
     }
 }
