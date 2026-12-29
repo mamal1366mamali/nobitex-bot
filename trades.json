@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798568450
+            "last_seen_ts": 1798568741
         },
         {
             "symbol": "THE_USDT",
@@ -457,18 +457,22 @@
             "tp": 0.084,
             "stop": 0.1159,
             "neg_pct": 17,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/08",
             "open_timestamp": 1798544452,
             "open_date_str": "1405 10 08 ساعت 11 : 40 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/08",
+            "close_price": 0.084,
+            "pnl": 50.0,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798568450
+            "last_seen_ts": 1798568450,
+            "close_timestamp": 1798568741,
+            "close_date_str": "1405 10 08 ساعت 18 : 25 دقیقه",
+            "tp_high": 0.11632,
+            "duration_str": "6 ساعت و 44 دقیقه"
         },
         {
             "symbol": "BANK_USDT",
@@ -492,7 +496,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798568450
+            "last_seen_ts": 1798568741
         },
         {
             "symbol": "ZRX_USDT",
@@ -516,7 +520,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798568450
+            "last_seen_ts": 1798568741
         },
         {
             "symbol": "KMNO_USDT",
@@ -540,7 +544,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798568450
+            "last_seen_ts": 1798568741
         }
     ],
     "pending_cascades": {
@@ -563,10 +567,10 @@
         }
     },
     "market_state": {
-        "up": 454,
-        "down": 326,
-        "ts": 1798553758.085496,
+        "up": 469,
+        "down": 314,
+        "ts": 1798556142.437323,
         "total": 789,
-        "counted": 780
+        "counted": 783
     }
 }
