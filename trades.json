@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798532451
+            "last_seen_ts": 1798532755
         },
         {
             "symbol": "THE_USDT",
@@ -358,7 +358,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798532451
+            "last_seen_ts": 1798532755
         },
         {
             "symbol": "BANANA_USDT",
@@ -409,15 +409,42 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798532451
+            "last_seen_ts": 1798532755
+        },
+        {
+            "symbol": "ICNT_USDT",
+            "category_id": "90_100",
+            "growth": 94.97000461467465,
+            "low": 0.2167,
+            "high": 0.4225,
+            "leg": null,
+            "entry": 0.338,
+            "tp": 0.267,
+            "stop": 0.4056,
+            "neg_pct": 20,
+            "status": "stop",
+            "open_time": "1405/10/08",
+            "open_timestamp": 1798532755,
+            "open_date_str": "1405 10 08 ساعت 08 : 25 دقیقه",
+            "close_time": "1405/10/08",
+            "close_price": 0.4056,
+            "pnl": -80.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 2,
+            "coin_trade_num": 1,
+            "close_timestamp": 1798532755,
+            "close_date_str": "1405 10 08 ساعت 08 : 25 دقیقه",
+            "stop_high": 0.4225,
+            "duration_str": "کمتر از ۵ دقیقه"
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 127,
-        "down": 659,
-        "ts": 1798491354.7614512,
+        "up": 542,
+        "down": 243,
+        "ts": 1798520163.0183203,
         "total": 789,
-        "counted": 786
+        "counted": 785
     }
 }
