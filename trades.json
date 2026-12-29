@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798572948
+            "last_seen_ts": 1798573251
         },
         {
             "symbol": "THE_USDT",
@@ -496,7 +496,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798572948
+            "last_seen_ts": 1798573251
         },
         {
             "symbol": "ZRX_USDT",
@@ -520,7 +520,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798572948
+            "last_seen_ts": 1798573251
         },
         {
             "symbol": "KMNO_USDT",
@@ -544,7 +544,57 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798572948
+            "last_seen_ts": 1798573251
+        },
+        {
+            "symbol": "BTW_USDT",
+            "category_id": "60_70",
+            "growth": 63.625123639960435,
+            "low": 0.4044,
+            "high": 0.6617,
+            "leg": null,
+            "entry": 0.5294,
+            "tp": 0.4182,
+            "stop": 0.6353,
+            "neg_pct": 20,
+            "status": "OPEN",
+            "open_time": "1405/10/08",
+            "open_timestamp": 1798573251,
+            "open_date_str": "1405 10 08 ساعت 19 : 40 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 2,
+            "global_entry_num": 7,
+            "coin_trade_num": 1
+        },
+        {
+            "symbol": "CETUS_USDT",
+            "category_id": "60_70",
+            "growth": 60.93502377179083,
+            "low": 0.01262,
+            "high": 0.02031,
+            "leg": null,
+            "entry": 0.01625,
+            "tp": 0.01284,
+            "stop": 0.0195,
+            "neg_pct": 20,
+            "status": "stop",
+            "open_time": "1405/10/08",
+            "open_timestamp": 1798573251,
+            "open_date_str": "1405 10 08 ساعت 19 : 40 دقیقه",
+            "close_time": "1405/10/08",
+            "close_price": 0.0195,
+            "pnl": -80.0,
+            "leverage": 4,
+            "cat_entry_num": 3,
+            "global_entry_num": 8,
+            "coin_trade_num": 1,
+            "close_timestamp": 1798573251,
+            "close_date_str": "1405 10 08 ساعت 19 : 40 دقیقه",
+            "stop_high": 0.02031,
+            "duration_str": "کمتر از ۵ دقیقه"
         }
     ],
     "pending_cascades": {
@@ -567,10 +617,10 @@
         }
     },
     "market_state": {
-        "up": 469,
-        "down": 314,
-        "ts": 1798556142.437323,
+        "up": 455,
+        "down": 330,
+        "ts": 1798560655.1221333,
         "total": 789,
-        "counted": 783
+        "counted": 785
     }
 }
