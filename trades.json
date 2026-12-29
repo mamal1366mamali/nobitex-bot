@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798579247
+            "last_seen_ts": 1798579544
         },
         {
             "symbol": "THE_USDT",
@@ -496,7 +496,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798579247
+            "last_seen_ts": 1798579544
         },
         {
             "symbol": "ZRX_USDT",
@@ -520,7 +520,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798579247
+            "last_seen_ts": 1798579544
         },
         {
             "symbol": "KMNO_USDT",
@@ -544,7 +544,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798579247
+            "last_seen_ts": 1798579544
         },
         {
             "symbol": "BTW_USDT",
@@ -602,23 +602,6 @@
         }
     ],
     "pending_cascades": {
-        "FRAX_USDT": {
-            "symbol": "FRAX_USDT",
-            "category_id": "50_60",
-            "start_cat": "60_70",
-            "step": 2,
-            "growth": 67.39491150442477,
-            "low": 0.3616,
-            "high": 0.6053,
-            "entry": 0.4667,
-            "tp": 0.406,
-            "stop": 0.56,
-            "neg_pct": 20,
-            "leverage": 4,
-            "release_entry": "",
-            "tp_close_ts": 1798536050,
-            "expires_ts": 1798579250
-        },
         "BTW_USDT": {
             "symbol": "BTW_USDT",
             "category_id": "50_60",
