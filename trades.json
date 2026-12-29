@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798566055
+            "last_seen_ts": 1798566355
         },
         {
             "symbol": "THE_USDT",
@@ -347,18 +347,22 @@
             "tp": 0.0106,
             "stop": 0.0161,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/10/07",
             "open_timestamp": 1798494649,
             "open_date_str": "1405 10 07 ساعت 21 : 50 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/08",
+            "close_price": 0.0161,
+            "pnl": -79.88,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798566055
+            "last_seen_ts": 1798566055,
+            "close_timestamp": 1798566355,
+            "close_date_str": "1405 10 08 ساعت 17 : 45 دقیقه",
+            "stop_high": 0.016776,
+            "duration_str": "19 ساعت و 55 دقیقه"
         },
         {
             "symbol": "BANANA_USDT",
@@ -464,7 +468,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798566055
+            "last_seen_ts": 1798566355
         },
         {
             "symbol": "BANK_USDT",
@@ -488,7 +492,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798566055
+            "last_seen_ts": 1798566355
         },
         {
             "symbol": "ZRX_USDT",
@@ -512,7 +516,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798566055
+            "last_seen_ts": 1798566355
         },
         {
             "symbol": "KMNO_USDT",
@@ -536,7 +540,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798566055
+            "last_seen_ts": 1798566355
         }
     ],
     "pending_cascades": {
@@ -559,10 +563,10 @@
         }
     },
     "market_state": {
-        "up": 429,
-        "down": 352,
-        "ts": 1798543260.3676693,
+        "up": 454,
+        "down": 326,
+        "ts": 1798553758.085496,
         "total": 789,
-        "counted": 781
+        "counted": 780
     }
 }
