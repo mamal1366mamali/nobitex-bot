@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798535746
+            "last_seen_ts": 1798536050
         },
         {
             "symbol": "THE_USDT",
@@ -358,7 +358,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798535746
+            "last_seen_ts": 1798536050
         },
         {
             "symbol": "BANANA_USDT",
@@ -398,18 +398,22 @@
             "tp": 0.3825,
             "stop": 0.581,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/08",
             "open_timestamp": 1798503944,
             "open_date_str": "1405 10 08 ساعت 00 : 25 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/08",
+            "close_price": 0.3825,
+            "pnl": 84.01,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798535746
+            "last_seen_ts": 1798535746,
+            "close_timestamp": 1798536050,
+            "close_date_str": "1405 10 08 ساعت 09 : 20 دقیقه",
+            "tp_high": 0.6053,
+            "duration_str": "8 ساعت و 55 دقیقه"
         },
         {
             "symbol": "ICNT_USDT",
@@ -439,12 +443,30 @@
             "duration_str": "کمتر از ۵ دقیقه"
         }
     ],
-    "pending_cascades": {},
+    "pending_cascades": {
+        "FRAX_USDT": {
+            "symbol": "FRAX_USDT",
+            "category_id": "50_60",
+            "start_cat": "60_70",
+            "step": 2,
+            "growth": 67.39491150442477,
+            "low": 0.3616,
+            "high": 0.6053,
+            "entry": 0.4667,
+            "tp": 0.406,
+            "stop": 0.56,
+            "neg_pct": 20,
+            "leverage": 4,
+            "release_entry": "",
+            "tp_close_ts": 1798536050,
+            "expires_ts": 1798579250
+        }
+    },
     "market_state": {
-        "up": 542,
-        "down": 243,
-        "ts": 1798520163.0183203,
+        "up": 532,
+        "down": 251,
+        "ts": 1798523459.4387105,
         "total": 789,
-        "counted": 785
+        "counted": 783
     }
 }
