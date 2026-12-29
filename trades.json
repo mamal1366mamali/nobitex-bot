@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798555560
+            "last_seen_ts": 1798555855
         },
         {
             "symbol": "THE_USDT",
@@ -358,7 +358,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798555560
+            "last_seen_ts": 1798555855
         },
         {
             "symbol": "BANANA_USDT",
@@ -464,7 +464,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798555560
+            "last_seen_ts": 1798555855
         },
         {
             "symbol": "BANK_USDT",
@@ -488,7 +488,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798555560
+            "last_seen_ts": 1798555855
         },
         {
             "symbol": "ZRX_USDT",
@@ -512,7 +512,30 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798555560
+            "last_seen_ts": 1798555855
+        },
+        {
+            "symbol": "KMNO_USDT",
+            "category_id": "30_40",
+            "growth": 30.773918342474094,
+            "low": 0.01641,
+            "high": 0.02146,
+            "leg": null,
+            "entry": 0.01824,
+            "tp": 0.01669,
+            "stop": 0.02088,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/08",
+            "open_timestamp": 1798555855,
+            "open_date_str": "1405 10 08 ساعت 14 : 50 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 2,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -535,9 +558,9 @@
         }
     },
     "market_state": {
-        "up": 506,
-        "down": 275,
-        "ts": 1798541156.111018,
+        "up": 429,
+        "down": 352,
+        "ts": 1798543260.3676693,
         "total": 789,
         "counted": 781
     }
