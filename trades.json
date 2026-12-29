@@ -223,7 +223,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798573251
+            "last_seen_ts": 1798573551
         },
         {
             "symbol": "THE_USDT",
@@ -496,7 +496,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798573251
+            "last_seen_ts": 1798573551
         },
         {
             "symbol": "ZRX_USDT",
@@ -520,7 +520,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798573251
+            "last_seen_ts": 1798573551
         },
         {
             "symbol": "KMNO_USDT",
@@ -544,7 +544,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798573251
+            "last_seen_ts": 1798573551
         },
         {
             "symbol": "BTW_USDT",
@@ -557,17 +557,21 @@
             "tp": 0.4182,
             "stop": 0.6353,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/08",
             "open_timestamp": 1798573251,
             "open_date_str": "1405 10 08 ساعت 19 : 40 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/08",
+            "close_price": 0.4182,
+            "pnl": 84.02,
             "leverage": 4,
             "cat_entry_num": 2,
             "global_entry_num": 7,
-            "coin_trade_num": 1
+            "coin_trade_num": 1,
+            "close_timestamp": 1798573551,
+            "close_date_str": "1405 10 08 ساعت 19 : 45 دقیقه",
+            "tp_high": 0.6617,
+            "duration_str": "5 دقیقه"
         },
         {
             "symbol": "CETUS_USDT",
@@ -614,13 +618,30 @@
             "release_entry": "",
             "tp_close_ts": 1798536050,
             "expires_ts": 1798579250
+        },
+        "BTW_USDT": {
+            "symbol": "BTW_USDT",
+            "category_id": "50_60",
+            "start_cat": "60_70",
+            "step": 2,
+            "growth": 63.625123639960435,
+            "low": 0.4044,
+            "high": 0.6617,
+            "entry": 0.5102,
+            "tp": 0.4439,
+            "stop": 0.6122,
+            "neg_pct": 20,
+            "leverage": 4,
+            "release_entry": "",
+            "tp_close_ts": 1798573551,
+            "expires_ts": 1798616751
         }
     },
     "market_state": {
-        "up": 455,
-        "down": 330,
-        "ts": 1798560655.1221333,
+        "up": 482,
+        "down": 302,
+        "ts": 1798560954.0805218,
         "total": 789,
-        "counted": 785
+        "counted": 784
     }
 }
