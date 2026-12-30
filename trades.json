@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798630285
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798630285
         },
         {
             "symbol": "BTW_USDT",
@@ -619,18 +619,22 @@
             "tp": 0.02007,
             "stop": 0.02768,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/08",
             "open_timestamp": 1798581056,
             "open_date_str": "1405 10 08 ساعت 21 : 50 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/09",
+            "close_price": 0.02007,
+            "pnl": 50.0,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798629948,
+            "close_timestamp": 1798630285,
+            "close_date_str": "1405 10 09 ساعت 11 : 31 دقیقه",
+            "tp_high": 0.028843,
+            "duration_str": "13 ساعت و 40 دقیقه"
         },
         {
             "symbol": "FHE_USDT",
@@ -710,7 +714,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798630285
         },
         {
             "symbol": "MAGMA_USDT",
@@ -735,7 +739,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798630285
         },
         {
             "symbol": "ON_USDT",
@@ -759,7 +763,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798630285
         },
         {
             "symbol": "BANANA_USDT",
@@ -783,7 +787,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798629948
+            "last_seen_ts": 1798630285
         }
     ],
     "pending_cascades": {
@@ -820,13 +824,30 @@
             "release_entry": "",
             "tp_close_ts": 1798623072,
             "expires_ts": 1798666272
+        },
+        "FIGHT_USDT": {
+            "symbol": "FIGHT_USDT",
+            "category_id": "40_50",
+            "start_cat": "50_60",
+            "step": 2,
+            "growth": 52.28616684266105,
+            "low": 0.01894,
+            "high": 0.028843,
+            "entry": 0.02248,
+            "tp": 0.01956,
+            "stop": 0.02698,
+            "neg_pct": 17,
+            "leverage": 4,
+            "release_entry": "",
+            "tp_close_ts": 1798630285,
+            "expires_ts": 1798673485
         }
     },
     "market_state": {
-        "up": 362,
-        "down": 421,
-        "ts": 1798614354.288003,
+        "up": 464,
+        "down": 321,
+        "ts": 1798617687.2736425,
         "total": 789,
-        "counted": 783
+        "counted": 785
     }
 }
