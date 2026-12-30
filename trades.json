@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798636259
+            "last_seen_ts": 1798636554
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798636259
+            "last_seen_ts": 1798636554
         },
         {
             "symbol": "BTW_USDT",
@@ -714,7 +714,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798636259
+            "last_seen_ts": 1798636554
         },
         {
             "symbol": "MAGMA_USDT",
@@ -739,7 +739,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798636259
+            "last_seen_ts": 1798636554
         },
         {
             "symbol": "ON_USDT",
@@ -763,7 +763,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798636259
+            "last_seen_ts": 1798636554
         },
         {
             "symbol": "BANANA_USDT",
@@ -787,7 +787,30 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798636259
+            "last_seen_ts": 1798636554
+        },
+        {
+            "symbol": "YB_USDT",
+            "category_id": "40_50",
+            "growth": 48.43627834245504,
+            "low": 0.05116,
+            "high": 0.07594,
+            "leg": null,
+            "entry": 0.06303,
+            "tp": 0.05484,
+            "stop": 0.07564,
+            "neg_pct": 17,
+            "status": "OPEN",
+            "open_time": "1405/10/09",
+            "open_timestamp": 1798636554,
+            "open_date_str": "1405 10 09 ساعت 13 : 15 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 1,
+            "global_entry_num": 6,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -844,10 +867,10 @@
         }
     },
     "market_state": {
-        "up": 464,
-        "down": 321,
-        "ts": 1798617687.2736425,
+        "up": 468,
+        "down": 318,
+        "ts": 1798623962.7390232,
         "total": 789,
-        "counted": 785
+        "counted": 786
     }
 }
