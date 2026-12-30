@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "BTW_USDT",
@@ -714,7 +714,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "MAGMA_USDT",
@@ -767,7 +767,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "BANANA_USDT",
@@ -791,7 +791,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "YB_USDT",
@@ -804,18 +804,22 @@
             "tp": 0.05484,
             "stop": 0.07564,
             "neg_pct": 17,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/10/09",
             "open_timestamp": 1798636554,
             "open_date_str": "1405 10 09 ساعت 13 : 15 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/09",
+            "close_price": 0.07564,
+            "pnl": -100.0,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798664749,
+            "close_timestamp": 1798665052,
+            "close_date_str": "1405 10 09 ساعت 21 : 10 دقیقه",
+            "stop_high": 0.07594,
+            "duration_str": "7 ساعت و 54 دقیقه"
         },
         {
             "symbol": "AIO_USDT",
@@ -839,7 +843,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "COW_USDT",
@@ -890,7 +894,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         },
         {
             "symbol": "RED_USDT",
@@ -914,7 +918,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798664749
+            "last_seen_ts": 1798665052
         }
     ],
     "pending_cascades": {
@@ -954,10 +958,10 @@
         }
     },
     "market_state": {
-        "up": 497,
-        "down": 288,
-        "ts": 1798646150.1021242,
+        "up": 425,
+        "down": 362,
+        "ts": 1798652462.506835,
         "total": 789,
-        "counted": 785
+        "counted": 787
     }
 }
