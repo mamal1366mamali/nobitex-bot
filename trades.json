@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "BTW_USDT",
@@ -630,7 +630,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "FHE_USDT",
@@ -654,7 +654,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "PLAY_USDT",
@@ -678,7 +678,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "CLO_USDT",
@@ -702,7 +702,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "MAGMA_USDT",
@@ -727,7 +727,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
         },
         {
             "symbol": "ON_USDT",
@@ -751,7 +751,30 @@
             "cat_entry_num": 1,
             "global_entry_num": 4,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798621546
+            "last_seen_ts": 1798621851
+        },
+        {
+            "symbol": "BANANA_USDT",
+            "category_id": "100_200",
+            "growth": 191.12871287128718,
+            "low": 2.525,
+            "high": 7.351,
+            "leg": null,
+            "entry": 5.5133,
+            "tp": 3.6388,
+            "stop": 7.057,
+            "neg_pct": 25,
+            "status": "OPEN",
+            "open_time": "1405/10/09",
+            "open_timestamp": 1798621851,
+            "open_date_str": "1405 10 09 ساعت 09 : 10 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 3,
+            "cat_entry_num": 2,
+            "global_entry_num": 5,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {
@@ -774,10 +797,10 @@
         }
     },
     "market_state": {
-        "up": 369,
-        "down": 415,
-        "ts": 1798607759.2422926,
+        "up": 363,
+        "down": 422,
+        "ts": 1798609255.89003,
         "total": 789,
-        "counted": 784
+        "counted": 785
     }
 }
