@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "BTW_USDT",
@@ -714,7 +714,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "MAGMA_USDT",
@@ -795,7 +795,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "YB_USDT",
@@ -847,7 +847,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "COW_USDT",
@@ -898,7 +898,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "RED_USDT",
@@ -922,7 +922,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "KGEN_USDT",
@@ -946,7 +946,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
         },
         {
             "symbol": "ENJ_USDT",
@@ -970,15 +970,38 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798697456
+            "last_seen_ts": 1798697754
+        },
+        {
+            "symbol": "SOMI_USDT",
+            "category_id": "30_40",
+            "growth": 31.637717121588082,
+            "low": 0.1612,
+            "high": 0.2122,
+            "leg": null,
+            "entry": 0.1804,
+            "tp": 0.1651,
+            "stop": 0.2066,
+            "neg_pct": 15,
+            "status": "OPEN",
+            "open_time": "1405/10/10",
+            "open_timestamp": 1798697754,
+            "open_date_str": "1405 10 10 ساعت 06 : 15 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 6,
+            "cat_entry_num": 2,
+            "global_entry_num": 3,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 499,
-        "down": 288,
-        "ts": 1798677974.1209614,
+        "up": 522,
+        "down": 267,
+        "ts": 1798685161.9737406,
         "total": 789,
-        "counted": 787
+        "counted": 789
     }
 }
