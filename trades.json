@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "BTW_USDT",
@@ -714,7 +714,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "MAGMA_USDT",
@@ -795,7 +795,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "YB_USDT",
@@ -847,7 +847,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "COW_USDT",
@@ -898,7 +898,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "RED_USDT",
@@ -922,7 +922,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "KGEN_USDT",
@@ -946,7 +946,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "ENJ_USDT",
@@ -959,18 +959,22 @@
             "tp": 0.01631,
             "stop": 0.02477,
             "neg_pct": 20,
-            "status": "OPEN",
+            "status": "stop",
             "open_time": "1405/10/10",
             "open_timestamp": 1798686062,
             "open_date_str": "1405 10 10 ساعت 03 : 01 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/10",
+            "close_price": 0.02477,
+            "pnl": -80.04,
             "leverage": 4,
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709466,
+            "close_timestamp": 1798709743,
+            "close_date_str": "1405 10 10 ساعت 09 : 35 دقیقه",
+            "stop_high": 0.02601,
+            "duration_str": "6 ساعت و 34 دقیقه"
         },
         {
             "symbol": "SOMI_USDT",
@@ -994,7 +998,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "POPCAT_USDT",
@@ -1045,7 +1049,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         },
         {
             "symbol": "BAN_USDT",
@@ -1069,15 +1073,15 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798709466
+            "last_seen_ts": 1798709743
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 453,
-        "down": 333,
-        "ts": 1798695352.7542872,
+        "up": 450,
+        "down": 334,
+        "ts": 1798697154.3056726,
         "total": 789,
-        "counted": 786
+        "counted": 784
     }
 }
