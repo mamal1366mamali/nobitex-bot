@@ -528,7 +528,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "KMNO_USDT",
@@ -552,7 +552,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "BTW_USDT",
@@ -799,7 +799,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "YB_USDT",
@@ -851,7 +851,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "COW_USDT",
@@ -902,7 +902,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "RED_USDT",
@@ -926,7 +926,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "KGEN_USDT",
@@ -1006,7 +1006,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "POPCAT_USDT",
@@ -1057,7 +1057,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "BAN_USDT",
@@ -1081,7 +1081,7 @@
             "cat_entry_num": 4,
             "global_entry_num": 6,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "FLUID_USDT",
@@ -1133,7 +1133,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 8,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "COLLECT_USDT",
@@ -1185,7 +1185,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798754755
+            "last_seen_ts": 1798755055
         },
         {
             "symbol": "KOMA_USDT",
@@ -1213,14 +1213,37 @@
             "close_date_str": "1405 10 10 ساعت 21 : 01 دقیقه",
             "stop_high": 0.015833,
             "duration_str": "کمتر از ۵ دقیقه"
+        },
+        {
+            "symbol": "TRIA_USDT",
+            "category_id": "100_200",
+            "growth": 110.28336380255944,
+            "low": 0.002188,
+            "high": 0.004601,
+            "leg": null,
+            "entry": 0.003451,
+            "tp": 0.002278,
+            "stop": 0.004417,
+            "neg_pct": 25,
+            "status": "OPEN",
+            "open_time": "1405/10/10",
+            "open_timestamp": 1798755055,
+            "open_date_str": "1405 10 10 ساعت 22 : 10 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 3,
+            "cat_entry_num": 1,
+            "global_entry_num": 12,
+            "coin_trade_num": 1
         }
     ],
     "pending_cascades": {},
     "market_state": {
-        "up": 242,
-        "down": 545,
-        "ts": 1798738264.1676722,
+        "up": 278,
+        "down": 507,
+        "ts": 1798742470.2753527,
         "total": 789,
-        "counted": 787
+        "counted": 785
     }
 }
