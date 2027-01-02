@@ -807,7 +807,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "YB_USDT",
@@ -859,7 +859,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "COW_USDT",
@@ -910,7 +910,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "RED_USDT",
@@ -934,7 +934,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "KGEN_USDT",
@@ -1014,7 +1014,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "POPCAT_USDT",
@@ -1205,7 +1205,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "KOMA_USDT",
@@ -1256,7 +1256,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 12,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "C98_USDT",
@@ -1307,7 +1307,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "US_USDT",
@@ -1331,7 +1331,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "POPCAT_USDT",
@@ -1355,7 +1355,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "SKYAI_USDT",
@@ -1379,7 +1379,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798899939
+            "last_seen_ts": 1798900260
         },
         {
             "symbol": "BAN_USDT",
@@ -1430,6 +1430,30 @@
             "leverage": 4,
             "cat_entry_num": 2,
             "global_entry_num": 4,
+            "coin_trade_num": 1,
+            "last_seen_ts": 1798900260
+        },
+        {
+            "symbol": "PRL_USDT",
+            "category_id": "40_50",
+            "growth": 42.740906190172296,
+            "low": 0.06268,
+            "high": 0.08947,
+            "leg": null,
+            "entry": 0.07426,
+            "tp": 0.06461,
+            "stop": 0.08911,
+            "neg_pct": 17,
+            "status": "OPEN",
+            "open_time": "1405/10/12",
+            "open_timestamp": 1798900260,
+            "open_date_str": "1405 10 12 ساعت 14 : 30 دقیقه",
+            "close_time": "",
+            "close_price": 0.0,
+            "pnl": 0.0,
+            "leverage": 4,
+            "cat_entry_num": 2,
+            "global_entry_num": 5,
             "coin_trade_num": 1
         }
     ],
@@ -1470,9 +1494,9 @@
         }
     },
     "market_state": {
-        "up": 70,
-        "down": 717,
-        "ts": 1798887354.7209678,
+        "up": 72,
+        "down": 715,
+        "ts": 1798887666.2217088,
         "total": 789,
         "counted": 787
     }
