@@ -807,7 +807,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "YB_USDT",
@@ -859,7 +859,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 7,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "COW_USDT",
@@ -910,7 +910,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 9,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "RED_USDT",
@@ -934,7 +934,7 @@
             "cat_entry_num": 3,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "KGEN_USDT",
@@ -1014,7 +1014,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "POPCAT_USDT",
@@ -1194,18 +1194,22 @@
             "tp": 0.03693,
             "stop": 0.05094,
             "neg_pct": 17,
-            "status": "OPEN",
+            "status": "tp",
             "open_time": "1405/10/10",
             "open_timestamp": 1798744252,
             "open_date_str": "1405 10 10 ساعت 19 : 10 دقیقه",
-            "close_time": "",
-            "close_price": 0.0,
-            "pnl": 0.0,
+            "close_time": "1405/10/12",
+            "close_price": 0.03693,
+            "pnl": 50.0,
             "leverage": 4,
             "cat_entry_num": 2,
             "global_entry_num": 10,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911340,
+            "close_timestamp": 1798911643,
+            "close_date_str": "1405 10 12 ساعت 17 : 40 دقیقه",
+            "tp_high": 0.05115,
+            "duration_str": "1 روز و 22 ساعت و 29 دقیقه"
         },
         {
             "symbol": "KOMA_USDT",
@@ -1256,7 +1260,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 12,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "C98_USDT",
@@ -1307,7 +1311,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "US_USDT",
@@ -1331,7 +1335,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 3,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "POPCAT_USDT",
@@ -1355,7 +1359,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 1,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "SKYAI_USDT",
@@ -1379,7 +1383,7 @@
             "cat_entry_num": 1,
             "global_entry_num": 2,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         },
         {
             "symbol": "BAN_USDT",
@@ -1459,7 +1463,7 @@
             "cat_entry_num": 2,
             "global_entry_num": 5,
             "coin_trade_num": 1,
-            "last_seen_ts": 1798911340
+            "last_seen_ts": 1798911643
         }
     ],
     "pending_cascades": {
@@ -1499,10 +1503,10 @@
         }
     },
     "market_state": {
-        "up": 70,
-        "down": 719,
-        "ts": 1798893962.6678963,
+        "up": 63,
+        "down": 725,
+        "ts": 1798899055.3650389,
         "total": 789,
-        "counted": 789
+        "counted": 788
     }
 }
